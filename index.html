@@ -928,6 +928,36 @@
         margin-block-end: 0.65rem;
       }
 
+      .viz-head-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .viz-legend-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      .viz-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .viz-swatch-outline {
+        width: 0.6rem;
+        height: 0.6rem;
+        display: inline-block;
+        background: var(--bg);
+        border: 1.5px dashed var(--accent);
+      }
+
       .viz-kicker {
         font-family: var(--font-mono);
         font-size: 0.72rem;
@@ -1112,6 +1142,17 @@
         stroke-width: 1.5;
       }
 
+      .gantt-bar-personal rect {
+        fill: var(--bg);
+        stroke: var(--accent);
+        stroke-width: 1.4;
+        stroke-dasharray: 4 2;
+      }
+
+      .gantt-bar-personal text {
+        fill: var(--accent);
+      }
+
       .sw-xp-row.is-highlighted {
         background: var(--surface-hover);
         box-shadow: inset 3px 0 0 var(--accent);
@@ -1121,11 +1162,18 @@
         fill: none;
         stroke: var(--rule);
         stroke-width: 1.4;
-        transition: stroke 0.14s ease, stroke-width 0.14s ease, opacity 0.14s ease;
+        transition: stroke 0.16s ease, stroke-width 0.16s ease, opacity 0.16s ease;
       }
 
       .flow-node {
         cursor: pointer;
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-node {
+          transition: none;
+        }
       }
 
       .flow-node rect {
@@ -1198,10 +1246,14 @@
       }
 
       .viz-cloud.has-focus .cloud-word {
-        opacity: 0.3;
+        opacity: 0.22;
       }
 
       .viz-cloud.has-focus .cloud-word.is-active {
+        opacity: 1;
+      }
+
+      .viz-cloud.has-focus .cloud-word.is-hovered {
         opacity: 1;
         fill: var(--accent);
       }
@@ -1809,7 +1861,7 @@
         <a href="#experience" data-i18n="navExperience">Experience</a>
         <a href="#stack" data-i18n="navStack">Stack</a>
         <a href="#credentials" data-i18n="navCredentials">Credentials</a>
-        <a href="#interests" data-i18n="navInterests">Geek DNA</a>
+        <a href="#interests" data-i18n="navInterests">Interests</a>
       </nav>
       <div class="sw-topbar-actions">
         <div class="sw-lang-switch" role="group" aria-label="Language">
@@ -2193,9 +2245,9 @@
 
         <p class="sw-crown-summary" data-i18n="crownSummary">Modular enterprise operations suite designed to run either as standalone Google Apps Script + Google Sheets apps or unified inside a Strict TypeScript + PostgreSQL 16 multi-user server with MVCC sessions, OIDC SSO, TOTP MFA, 15 RBAC role presets, and 59-route cross-module sync.</p>
 
-        <div class="viz-panel viz-data-bar" aria-label="19-build architecture distribution">
+        <div class="viz-panel viz-data-bar" aria-label="Architecture across 19 builds">
           <div class="viz-head">
-            <span class="viz-kicker" data-i18n="dataVizTitle">Suite Distribution · 19 Builds Across 4 Domains (Click Domain to Filter)</span>
+            <span class="viz-kicker" data-i18n="dataVizTitle">Architecture · 19 Builds</span>
             <button type="button" class="viz-reset-btn" data-domain-filter="all" aria-pressed="true" data-i18n="dataFilterAll">All 19</button>
           </div>
           <div class="viz-stackbar" role="group" aria-label="Filter DatA domains">
@@ -2415,72 +2467,100 @@
         </div>
       </div>
 
-      <div class="viz-panel viz-gantt" aria-label="Career progression timeline">
+      <div class="viz-panel viz-gantt" aria-label="Career and engineering timeline">
         <div class="viz-head">
-          <span class="viz-kicker" data-i18n="ganttTitle">Career Swimlanes · 2018 to 2026 (Hover for Details, Click to Jump)</span>
+          <span class="viz-kicker" data-i18n="ganttTitle">Timeline · 2016 to 2026</span>
+          <div class="viz-legend-inline">
+            <span class="viz-legend-item"><span class="viz-swatch s1"></span><span data-i18n="ganttLegWork">Work</span></span>
+            <span class="viz-legend-item"><span class="viz-swatch-outline"></span><span data-i18n="ganttLegPersonal">Personal</span></span>
+          </div>
         </div>
-        <svg class="viz-svg" viewBox="0 0 920 206" role="img" aria-label="Three-track career timeline from 2018 to 2026">
-          <line class="gantt-gridline" x1="196" y1="26" x2="196" y2="188" />
-          <line class="gantt-gridline" x1="274" y1="26" x2="274" y2="188" />
-          <line class="gantt-gridline" x1="352" y1="26" x2="352" y2="188" />
-          <line class="gantt-gridline" x1="431" y1="26" x2="431" y2="188" />
-          <line class="gantt-gridline" x1="509" y1="26" x2="509" y2="188" />
-          <line class="gantt-gridline" x1="587" y1="26" x2="587" y2="188" />
-          <line class="gantt-gridline" x1="665" y1="26" x2="665" y2="188" />
-          <line class="gantt-gridline" x1="744" y1="26" x2="744" y2="188" />
-          <line class="gantt-gridline" x1="822" y1="26" x2="822" y2="188" />
-          <line class="gantt-gridline" x1="900" y1="26" x2="900" y2="188" />
+        <svg class="viz-svg viz-gantt-svg" viewBox="0 0 920 228" role="img" aria-label="Three-track work and personal engineering timeline from 2016 to 2026">
+          <line class="gantt-gridline" x1="160" y1="24" x2="160" y2="210" />
+          <line class="gantt-gridline" x1="227" y1="24" x2="227" y2="210" />
+          <line class="gantt-gridline" x1="295" y1="24" x2="295" y2="210" />
+          <line class="gantt-gridline" x1="362" y1="24" x2="362" y2="210" />
+          <line class="gantt-gridline" x1="429" y1="24" x2="429" y2="210" />
+          <line class="gantt-gridline" x1="496" y1="24" x2="496" y2="210" />
+          <line class="gantt-gridline" x1="564" y1="24" x2="564" y2="210" />
+          <line class="gantt-gridline" x1="631" y1="24" x2="631" y2="210" />
+          <line class="gantt-gridline" x1="698" y1="24" x2="698" y2="210" />
+          <line class="gantt-gridline" x1="765" y1="24" x2="765" y2="210" />
+          <line class="gantt-gridline" x1="833" y1="24" x2="833" y2="210" />
+          <line class="gantt-gridline" x1="900" y1="24" x2="900" y2="210" />
 
-          <text class="gantt-axis-label tabnums" x="196" y="17" text-anchor="middle">2018</text>
-          <text class="gantt-axis-label tabnums" x="274" y="17" text-anchor="middle">2019</text>
-          <text class="gantt-axis-label tabnums" x="352" y="17" text-anchor="middle">2020</text>
-          <text class="gantt-axis-label tabnums" x="431" y="17" text-anchor="middle">2021</text>
-          <text class="gantt-axis-label tabnums" x="509" y="17" text-anchor="middle">2022</text>
-          <text class="gantt-axis-label tabnums" x="587" y="17" text-anchor="middle">2023</text>
-          <text class="gantt-axis-label tabnums" x="665" y="17" text-anchor="middle">2024</text>
-          <text class="gantt-axis-label tabnums" x="744" y="17" text-anchor="middle">2025</text>
-          <text class="gantt-axis-label tabnums" x="822" y="17" text-anchor="middle">2026</text>
+          <text class="gantt-axis-label tabnums" x="160" y="16" text-anchor="middle">2016</text>
+          <text class="gantt-axis-label tabnums" x="227" y="16" text-anchor="middle">2017</text>
+          <text class="gantt-axis-label tabnums" x="295" y="16" text-anchor="middle">2018</text>
+          <text class="gantt-axis-label tabnums" x="362" y="16" text-anchor="middle">2019</text>
+          <text class="gantt-axis-label tabnums" x="429" y="16" text-anchor="middle">2020</text>
+          <text class="gantt-axis-label tabnums" x="496" y="16" text-anchor="middle">2021</text>
+          <text class="gantt-axis-label tabnums" x="564" y="16" text-anchor="middle">2022</text>
+          <text class="gantt-axis-label tabnums" x="631" y="16" text-anchor="middle">2023</text>
+          <text class="gantt-axis-label tabnums" x="698" y="16" text-anchor="middle">2024</text>
+          <text class="gantt-axis-label tabnums" x="765" y="16" text-anchor="middle">2025</text>
+          <text class="gantt-axis-label tabnums" x="833" y="16" text-anchor="middle">2026</text>
 
-          <line class="gantt-gridline" x1="0" y1="80" x2="900" y2="80" />
-          <line class="gantt-gridline" x1="0" y1="132" x2="900" y2="132" />
-          <line class="gantt-gridline" x1="0" y1="184" x2="900" y2="184" />
+          <line class="gantt-gridline" x1="0" y1="90" x2="900" y2="90" />
+          <line class="gantt-gridline" x1="0" y1="136" x2="900" y2="136" />
+          <line class="gantt-gridline" x1="0" y1="210" x2="900" y2="210" />
 
-          <text class="gantt-track-label" x="0" y="58" data-i18n="ganttTrack1">BI, WFM &amp; Automation</text>
-          <text class="gantt-track-label" x="0" y="110" data-i18n="ganttTrack2">Global Ops &amp; Leadership</text>
-          <text class="gantt-track-label" x="0" y="162" data-i18n="ganttTrack3">Hardware &amp; Industrial</text>
+          <text class="gantt-track-label" x="0" y="62" data-i18n="ganttTrack1">BI &amp; Software</text>
+          <text class="gantt-track-label" x="0" y="117" data-i18n="ganttTrack2">Operations</text>
+          <text class="gantt-track-label" x="0" y="177" data-i18n="ganttTrack3">Hardware &amp; R&amp;D</text>
 
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-3" data-gantt-key="g3">
-            <rect x="730" y="42" width="22" height="24" style="fill: var(--viz-s4);" />
-            <text x="741" y="58" text-anchor="middle" style="fill: var(--viz-s4-ink);">DA</text>
+            <rect x="754" y="32" width="20" height="22" style="fill: var(--viz-s4);" />
+            <text x="764" y="47" text-anchor="middle" style="fill: var(--viz-s4-ink);">DA</text>
           </g>
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-1" data-gantt-key="g1">
-            <rect x="796" y="42" width="104" height="24" style="fill: var(--viz-s1);" />
-            <text x="848" y="58" text-anchor="middle" style="fill: var(--viz-s1-ink);">POC · BI &amp; WFM</text>
+            <rect x="810" y="32" width="90" height="22" style="fill: var(--viz-s1);" />
+            <text x="855" y="47" text-anchor="middle" style="fill: var(--viz-s1-ink);">POC &amp; BI</text>
+          </g>
+          <g class="gantt-bar gantt-bar-personal" tabindex="0" role="button" data-xp="work" data-gantt-key="pScripts">
+            <rect x="362" y="60" width="335" height="22" />
+            <text x="529" y="75" text-anchor="middle" data-i18n="gBarScripts">Scripts &amp; Tools</text>
+          </g>
+          <g class="gantt-bar gantt-bar-personal" tabindex="0" role="button" data-xp="work" data-gantt-key="pSuite">
+            <rect x="701" y="60" width="199" height="22" />
+            <text x="800" y="75" text-anchor="middle" data-i18n="gBarSuite">DatA Suite &amp; Open Source</text>
           </g>
 
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-6" data-gantt-key="g6a">
-            <rect x="274" y="94" width="287" height="24" style="fill: var(--viz-s2);" />
-            <text x="417" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">Airbnb Case Mgr</text>
+            <rect x="362" y="102" width="245" height="24" style="fill: var(--viz-s2);" />
+            <text x="484" y="118" text-anchor="middle" style="fill: var(--viz-s2-ink);">Case Manager (Airbnb)</text>
           </g>
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-5" data-gantt-key="g5">
-            <rect x="563" y="94" width="76" height="24" style="fill: var(--viz-s2);" />
-            <text x="601" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">835 Ops</text>
+            <rect x="609" y="102" width="66" height="24" style="fill: var(--viz-s2);" />
+            <text x="642" y="118" text-anchor="middle" style="fill: var(--viz-s2-ink); font-size: 9px;">Coordinator</text>
           </g>
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-4" data-gantt-key="g4">
-            <rect x="641" y="94" width="87" height="24" style="fill: var(--viz-s2);" />
-            <text x="684" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">Trainer</text>
+            <rect x="677" y="102" width="76" height="24" style="fill: var(--viz-s2);" />
+            <text x="715" y="118" text-anchor="middle" style="fill: var(--viz-s2-ink);">Trainer</text>
           </g>
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-2" data-gantt-key="g2">
-            <rect x="754" y="94" width="40" height="24" style="fill: var(--viz-s3);" />
-            <text x="774" y="110" text-anchor="middle" style="fill: var(--viz-s3-ink);">PM</text>
+            <rect x="776" y="102" width="33" height="24" style="fill: var(--viz-s3);" />
+            <text x="792" y="118" text-anchor="middle" style="fill: var(--viz-s3-ink);">PM</text>
           </g>
 
           <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-6" data-gantt-key="g6b">
-            <rect x="196" y="146" width="76" height="24" style="fill: var(--viz-s3);" />
-            <text x="234" y="162" text-anchor="middle" style="fill: var(--viz-s3-ink);">SPIE E&amp;I</text>
+            <rect x="295" y="146" width="66" height="22" style="fill: var(--viz-s3);" />
+            <text x="328" y="161" text-anchor="middle" style="fill: var(--viz-s3-ink);">SPIE E&amp;I</text>
+          </g>
+          <g class="gantt-bar gantt-bar-personal" tabindex="0" role="button" data-xp="work" data-gantt-key="pEtla">
+            <rect x="160" y="176" width="134" height="22" />
+            <text x="227" y="191" text-anchor="middle" data-i18n="gBarEtla">ETLA &amp; PLCs</text>
+          </g>
+          <g class="gantt-bar gantt-bar-personal" tabindex="0" role="button" data-xp="work" data-gantt-key="pLab">
+            <rect x="429" y="176" width="268" height="22" />
+            <text x="563" y="191" text-anchor="middle" data-i18n="gBarLab">Linux &amp; Home Lab</text>
+          </g>
+          <g class="gantt-bar gantt-bar-personal" tabindex="0" role="button" data-xp="work" data-gantt-key="pRnd">
+            <rect x="701" y="176" width="199" height="22" />
+            <text x="800" y="191" text-anchor="middle" data-i18n="gBarRnd">ESP32 &amp; Telemetry</text>
           </g>
         </svg>
-        <div id="gantt-readout" class="viz-readout is-idle" data-i18n="ganttDefault">Hover any bar to inspect scope; click to jump to role details below.</div>
+        <div id="gantt-readout" class="viz-readout is-idle" data-i18n="ganttDefault">Hover any bar to view work or personal scope; click to jump below.</div>
       </div>
 
       <div>
@@ -2593,63 +2673,44 @@
         </div>
       </div>
 
-      <div class="viz-panel viz-flow" aria-label="End-to-end data architecture pipeline flow">
+      <div class="viz-panel viz-flow" aria-label="End-to-end data pipeline flow">
         <div class="viz-head">
-          <span class="viz-kicker" data-i18n="flowTitle">Architecture Flow · Sources to Delivered Outputs (Hover or Click Node to Trace)</span>
+          <span class="viz-kicker" data-i18n="flowTitle">Data Pipeline</span>
+          <div class="viz-head-actions" role="group" aria-label="Filter pipeline flow">
+            <button type="button" class="viz-reset-btn" data-flow-preset="all" aria-pressed="true" data-i18n="flowPresetAll">All</button>
+            <button type="button" class="viz-reset-btn" data-flow-preset="telemetry" aria-pressed="false" data-i18n="flowPresetTelemetry">Telemetry</button>
+            <button type="button" class="viz-reset-btn" data-flow-preset="bi" aria-pressed="false" data-i18n="flowPresetBi">BI &amp; Decks</button>
+            <button type="button" class="viz-reset-btn" data-flow-preset="apps" aria-pressed="false" data-i18n="flowPresetApps">DatA Apps</button>
+          </div>
         </div>
-        <svg class="viz-svg" viewBox="0 0 960 284" role="img" aria-label="Four-stage data pipeline diagram from operational sources to delivered BI outputs">
-          <text class="flow-stage-label" x="10" y="22" data-i18n="flowStage1">01 · SOURCES</text>
-          <text class="flow-stage-label" x="258" y="22" data-i18n="flowStage2">02 · AUTOMATION</text>
-          <text class="flow-stage-label" x="506" y="22" data-i18n="flowStage3">03 · MODELS &amp; STORAGE</text>
-          <text class="flow-stage-label" x="754" y="22" data-i18n="flowStage4">04 · OUTPUTS</text>
+        <svg id="flow-svg" class="viz-svg" viewBox="0 0 960 284" role="img" aria-label="Four-stage data pipeline organized by telemetry, BI models, and operations apps">
+          <text class="flow-stage-label" x="10" y="22" data-i18n="flowStage1">Sources</text>
+          <text class="flow-stage-label" x="258" y="22" data-i18n="flowStage2">Automation</text>
+          <text class="flow-stage-label" x="506" y="22" data-i18n="flowStage3">Storage &amp; Models</text>
+          <text class="flow-stage-label" x="754" y="22" data-i18n="flowStage4">Outputs</text>
 
-          <path class="flow-edge" data-from="src-ccaas" data-to="ing-gas" d="M 206,64 C 232,64 232,88 258,88" />
-          <path class="flow-edge" data-from="src-ccaas" data-to="ing-py" d="M 206,64 C 232,64 232,154 258,154" />
-          <path class="flow-edge" data-from="src-ccaas" data-to="ing-fab" d="M 206,64 C 232,64 232,220 258,220" />
-          <path class="flow-edge" data-from="src-crm" data-to="ing-py" d="M 206,122 C 232,122 232,154 258,154" />
-          <path class="flow-edge" data-from="src-crm" data-to="ing-gas" d="M 206,122 C 232,122 232,88 258,88" />
-          <path class="flow-edge" data-from="src-collab" data-to="ing-gas" d="M 206,180 C 232,180 232,88 258,88" />
-          <path class="flow-edge" data-from="src-collab" data-to="ing-py" d="M 206,180 C 232,180 232,154 258,154" />
-          <path class="flow-edge" data-from="src-portal" data-to="ing-py" d="M 206,238 C 232,238 232,154 258,154" />
-          <path class="flow-edge" data-from="src-portal" data-to="ing-gas" d="M 206,238 C 232,238 232,88 258,88" />
+          <g id="flow-edges"></g>
 
-          <path class="flow-edge" data-from="ing-gas" data-to="mod-pbi" d="M 454,88 C 480,88 480,64 506,64" />
-          <path class="flow-edge" data-from="ing-gas" data-to="mod-kql" d="M 454,88 C 480,88 480,122 506,122" />
-          <path class="flow-edge" data-from="ing-gas" data-to="mod-pg" d="M 454,88 C 480,88 480,238 506,238" />
-          <path class="flow-edge" data-from="ing-py" data-to="mod-pbi" d="M 454,154 C 480,154 480,64 506,64" />
-          <path class="flow-edge" data-from="ing-py" data-to="mod-bq" d="M 454,154 C 480,154 480,180 506,180" />
-          <path class="flow-edge" data-from="ing-py" data-to="mod-pg" d="M 454,154 C 480,154 480,238 506,238" />
-          <path class="flow-edge" data-from="ing-fab" data-to="mod-kql" d="M 454,220 C 480,220 480,122 506,122" />
+          <g class="flow-node" tabindex="0" role="button" data-node="src-ccaas" data-col="0" transform="translate(10,42)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnSrcCcaas">Five9 SOAP &amp; Genesys</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-crm" data-col="0" transform="translate(10,100)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnSrcCrm">Salesforce &amp; Dynamics 365</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-collab" data-col="0" transform="translate(10,158)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnSrcCollab">SharePoint &amp; Workspace</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-portal" data-col="0" transform="translate(10,216)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnSrcPortal">Client Portals (No API)</text></g>
 
-          <path class="flow-edge" data-from="mod-pbi" data-to="out-bi" d="M 702,64 C 728,64 728,64 754,64" />
-          <path class="flow-edge" data-from="mod-pbi" data-to="out-deck" d="M 702,64 C 728,64 728,180 754,180" />
-          <path class="flow-edge" data-from="mod-kql" data-to="out-tv" d="M 702,122 C 728,122 728,122 754,122" />
-          <path class="flow-edge" data-from="mod-kql" data-to="out-bi" d="M 702,122 C 728,122 728,64 754,64" />
-          <path class="flow-edge" data-from="mod-bq" data-to="out-bi" d="M 702,180 C 728,180 728,64 754,64" />
-          <path class="flow-edge" data-from="mod-bq" data-to="out-deck" d="M 702,180 C 728,180 728,180 754,180" />
-          <path class="flow-edge" data-from="mod-pg" data-to="out-app" d="M 702,238 C 728,238 728,238 754,238" />
-          <path class="flow-edge" data-from="mod-pg" data-to="out-bi" d="M 702,238 C 728,238 728,64 754,64" />
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-fab" data-col="1" transform="translate(258,42)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnIngFab">Fabric Eventstream</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-py" data-col="1" transform="translate(258,116)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnIngPy">Python ETL &amp; Scrapers</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-gas" data-col="1" transform="translate(258,198)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnIngGas">Google Apps Script (clasp)</text></g>
 
-          <g class="flow-node" tabindex="0" role="button" data-node="src-ccaas"><rect x="10" y="42" width="196" height="44" /><text x="108" y="68" text-anchor="middle" data-i18n="fnSrcCcaas">Five9 SOAP &amp; Genesys</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="src-crm"><rect x="10" y="100" width="196" height="44" /><text x="108" y="126" text-anchor="middle" data-i18n="fnSrcCrm">Salesforce &amp; Dynamics 365</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="src-collab"><rect x="10" y="158" width="196" height="44" /><text x="108" y="184" text-anchor="middle" data-i18n="fnSrcCollab">SharePoint &amp; Workspace</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="src-portal"><rect x="10" y="216" width="196" height="44" /><text x="108" y="242" text-anchor="middle" data-i18n="fnSrcPortal">API-less Client Portals</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-kql" data-col="2" transform="translate(506,42)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnModKql">Fabric Eventhouse (KQL)</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-pbi" data-col="2" transform="translate(506,100)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnModPbi">Power BI (PBIP / TMDL)</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-bq" data-col="2" transform="translate(506,158)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnModBq">BigQuery Warehouse</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-pg" data-col="2" transform="translate(506,216)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnModPg">PostgreSQL 16 (DatA)</text></g>
 
-          <g class="flow-node" tabindex="0" role="button" data-node="ing-gas"><rect x="258" y="66" width="196" height="44" /><text x="356" y="92" text-anchor="middle" data-i18n="fnIngGas">Google Apps Script (clasp)</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="ing-py"><rect x="258" y="132" width="196" height="44" /><text x="356" y="158" text-anchor="middle" data-i18n="fnIngPy">Python ETL &amp; Scrapers</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="ing-fab"><rect x="258" y="198" width="196" height="44" /><text x="356" y="224" text-anchor="middle" data-i18n="fnIngFab">Fabric Eventstream</text></g>
-
-          <g class="flow-node" tabindex="0" role="button" data-node="mod-pbi"><rect x="506" y="42" width="196" height="44" /><text x="604" y="68" text-anchor="middle" data-i18n="fnModPbi">Power BI (PBIP / TMDL)</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="mod-kql"><rect x="506" y="100" width="196" height="44" /><text x="604" y="126" text-anchor="middle" data-i18n="fnModKql">Fabric Eventhouse (KQL)</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="mod-bq"><rect x="506" y="158" width="196" height="44" /><text x="604" y="184" text-anchor="middle" data-i18n="fnModBq">BigQuery Warehouse</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="mod-pg"><rect x="506" y="216" width="196" height="44" /><text x="604" y="242" text-anchor="middle" data-i18n="fnModPg">PostgreSQL 16 (DatA)</text></g>
-
-          <g class="flow-node" tabindex="0" role="button" data-node="out-bi"><rect x="754" y="42" width="196" height="44" /><text x="852" y="68" text-anchor="middle" data-i18n="fnOutBi">Executive BI &amp; WFM</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="out-tv"><rect x="754" y="100" width="196" height="44" /><text x="852" y="126" text-anchor="middle" data-i18n="fnOutTv">1080p Live Floor TVs</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="out-deck"><rect x="754" y="158" width="196" height="44" /><text x="852" y="184" text-anchor="middle" data-i18n="fnOutDeck">16-Slide MBR Decks</text></g>
-          <g class="flow-node" tabindex="0" role="button" data-node="out-app"><rect x="754" y="216" width="196" height="44" /><text x="852" y="242" text-anchor="middle" data-i18n="fnOutApp">20+ Ops Web Apps</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-tv" data-col="3" transform="translate(754,42)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutTv">1080p Live Floor TVs</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-bi" data-col="3" transform="translate(754,100)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutBi">Executive BI &amp; WFM</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-deck" data-col="3" transform="translate(754,158)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutDeck">16-Slide MBR Decks</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-app" data-col="3" transform="translate(754,216)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutApp">20+ Ops Web Apps</text></g>
         </svg>
-        <div id="flow-readout" class="viz-readout is-idle" data-i18n="flowDefault">Hover or click any node to trace upstream sources and downstream deliverables.</div>
+        <div id="flow-readout" class="viz-readout is-idle" data-i18n="flowDefault">Click any node or track above to self-organize connected sources and outputs.</div>
       </div>
 
       <div class="sw-stack-grid">
@@ -2676,7 +2737,7 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">04</span>
-          <h2 id="credentials-heading" class="sw-sec-title" data-i18n="secCertTitle">Verified Credentials</h2>
+          <h2 id="credentials-heading" class="sw-sec-title" data-i18n="secCertTitle">Credentials</h2>
         </div>
       </div>
 
@@ -2772,32 +2833,22 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">05</span>
-          <h2 id="interests-heading" class="sw-sec-title" data-i18n="secInterestsTitle">Geek DNA &amp; Builder Interests</h2>
+          <h2 id="interests-heading" class="sw-sec-title" data-i18n="secInterestsTitle">Interests</h2>
         </div>
       </div>
 
-      <div class="viz-panel viz-cloud" aria-label="Personal builder and engineering interests word cloud">
+      <div class="viz-panel viz-cloud" aria-label="Personal and technical interests word cloud">
         <div class="viz-head">
-          <span class="viz-kicker" data-i18n="cloudTitle">Off-Hours Builder Fuel (Hover or Click Any Interest)</span>
+          <span class="viz-kicker" data-i18n="cloudTitle">Tech &amp; Personal</span>
+          <div class="viz-head-actions" role="group" aria-label="Filter interests">
+            <button type="button" class="viz-reset-btn" data-cloud-cat="all" aria-pressed="true" data-i18n="cloudCatAll">All</button>
+            <button type="button" class="viz-reset-btn" data-cloud-cat="code" aria-pressed="false" data-i18n="cloudCatCode">Data &amp; Code</button>
+            <button type="button" class="viz-reset-btn" data-cloud-cat="hw" aria-pressed="false" data-i18n="cloudCatHw">Hardware</button>
+            <button type="button" class="viz-reset-btn" data-cloud-cat="life" aria-pressed="false" data-i18n="cloudCatLife">Personal</button>
+          </div>
         </div>
-        <svg class="viz-svg viz-cloud-svg" viewBox="0 0 920 225" role="img" aria-label="Word cloud of core technical passions and personal hobbies">
-          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw1" x="185" y="50" text-anchor="middle" font-size="28" data-i18n="cw1">Programming</text>
-          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw2" x="490" y="50" text-anchor="middle" font-size="38" data-i18n="cw2">Automation</text>
-          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw3" x="765" y="50" text-anchor="middle" font-size="28" data-i18n="cw3">Linux</text>
-
-          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw4" x="140" y="104" text-anchor="middle" font-size="26" data-i18n="cw4">Arduino</text>
-          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw5" x="345" y="104" text-anchor="middle" font-size="26" data-i18n="cw5">Gaming</text>
-          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw6" x="640" y="104" text-anchor="middle" font-size="25" data-i18n="cw6">ADV Motorcycling</text>
-
-          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw7" x="150" y="154" text-anchor="middle" font-size="19" data-i18n="cw7">Hardware DIY</text>
-          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw8" x="395" y="154" text-anchor="middle" font-size="21" data-i18n="cw8">Self-Hosting</text>
-          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw9" x="640" y="154" text-anchor="middle" font-size="20" data-i18n="cw9">Open Source</text>
-          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw10" x="825" y="154" text-anchor="middle" font-size="18" data-i18n="cw10">Home Lab</text>
-
-          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw11" x="290" y="198" text-anchor="middle" font-size="17" data-i18n="cw11">Raspberry Pi</text>
-          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw12" x="595" y="198" text-anchor="middle" font-size="17" data-i18n="cw12">Problem Solving</text>
-        </svg>
-        <div id="cloud-readout" class="viz-readout is-idle" data-i18n="cloudDefault">Hover or select any topic to see how it shapes my engineering workflow.</div>
+        <svg id="cloud-svg" class="viz-svg viz-cloud-svg" viewBox="0 0 920 310" role="img" aria-label="Spiral-packed word cloud of software, hardware, and personal interests"></svg>
+        <div id="cloud-readout" class="viz-readout is-idle" data-i18n="cloudDefault">Hover or select any topic to see how it shapes how I build.</div>
       </div>
     </section>
   </main>
@@ -2836,7 +2887,7 @@
           navExperience: 'Experiência',
           navStack: 'Stack',
           navCredentials: 'Credenciais',
-          navInterests: 'ADN Geek',
+          navInterests: 'Interesses',
           topPdf: 'Descarregar PDF',
           heroRole: 'Data Solutions Developer',
           heroTagline: '(Preguiçoso por defeito, por isso automatizo tudo)',
@@ -2956,7 +3007,7 @@
           stack2Title: 'Pipelines de Dados, Previsão & Scripting',
           stack3Title: 'Integrações Empresariais & Conectores Ops',
           stack4Title: 'Sistemas, Web & Engenharia Embebida',
-          secCertTitle: 'Credenciais Verificadas',
+          secCertTitle: 'Credenciais',
           cert1Name: 'COPC® High Performance Management Techniques: Certified Professional Manager',
           cert2Name: 'Google Data Analytics Specialization',
           cert3Name: 'Data Analysis with R Programming',
@@ -2971,7 +3022,7 @@
           cert9Org: 'Certificação',
           certVerify: 'Verificar',
           certIssued: 'Emitido',
-          dataVizTitle: 'Distribuição da Suite · 19 Builds em 4 Domínios (Clique num Domínio para Filtrar)',
+          dataVizTitle: 'Arquitetura · 19 Builds',
           dataFilterAll: 'Todos 19',
           dataDom1Short: 'WFM & Margem',
           dataDom2Short: 'Qualidade, Pessoas & CRM',
@@ -2981,20 +3032,31 @@
           dataLeg2: 'Qualidade, Pessoas & CRM (7)',
           dataLeg3: 'ETL & Hubs BI (4)',
           dataLeg4: 'Core & Docs (4)',
-          ganttTitle: 'Percurso por Áreas · 2018 a 2026 (Passe para Detalhes, Clique para Ir)',
-          ganttTrack1: 'BI, WFM & Automação',
-          ganttTrack2: 'Operações & Liderança',
-          ganttTrack3: 'Hardware & Industrial',
-          ganttDefault: 'Passe o rato por qualquer barra para ver o âmbito; clique para saltar para o detalhe abaixo.',
-          flowTitle: 'Fluxo de Arquitetura · Fontes até Entregas Finais (Passe ou Clique num Nó)',
-          flowStage1: '01 · FONTES',
-          flowStage2: '02 · AUTOMAÇÃO',
-          flowStage3: '03 · MODELOS & STORAGE',
-          flowStage4: '04 · ENTREGAS',
+          ganttTitle: 'Cronologia · 2016 a 2026',
+          ganttLegWork: 'Trabalho',
+          ganttLegPersonal: 'Pessoal',
+          ganttTrack1: 'BI & Software',
+          ganttTrack2: 'Operações',
+          ganttTrack3: 'Hardware & I&D',
+          gBarScripts: 'Scripts & Ferramentas',
+          gBarSuite: 'Suite DatA & Open Source',
+          gBarEtla: 'ETLA & PLCs',
+          gBarLab: 'Linux & Home Lab',
+          gBarRnd: 'ESP32 & Telemetria',
+          ganttDefault: 'Passe o rato por qualquer barra para ver o âmbito; clique para saltar abaixo.',
+          flowTitle: 'Pipeline de Dados',
+          flowPresetAll: 'Todos',
+          flowPresetTelemetry: 'Telemetria',
+          flowPresetBi: 'BI & Decks',
+          flowPresetApps: 'Apps DatA',
+          flowStage1: 'Fontes',
+          flowStage2: 'Automação',
+          flowStage3: 'Storage & Modelos',
+          flowStage4: 'Entregas',
           fnSrcCcaas: 'Five9 SOAP & Genesys',
           fnSrcCrm: 'Salesforce & Dynamics 365',
           fnSrcCollab: 'SharePoint & Workspace',
-          fnSrcPortal: 'Portais sem API',
+          fnSrcPortal: 'Portais Clientes (Sem API)',
           fnIngGas: 'Google Apps Script (clasp)',
           fnIngPy: 'Python ETL & Scrapers',
           fnIngFab: 'Fabric Eventstream',
@@ -3006,22 +3068,15 @@
           fnOutTv: 'TVs de Piso 1080p em Direto',
           fnOutDeck: 'Decks MBR (16 Diapositivos)',
           fnOutApp: '20+ Apps Web Operacionais',
-          flowDefault: 'Passe ou clique num nó para rastrear origens a montante e entregas finais.',
-          secInterestsTitle: 'ADN Geek & Interesses de Construção',
-          cloudTitle: 'Combustível Técnico Fora de Horas (Passe ou Clique num Tema)',
-          cw1: 'Programação',
-          cw2: 'Automação',
-          cw3: 'Linux',
-          cw4: 'Arduino',
-          cw5: 'Gaming',
-          cw6: 'Motos ADV',
-          cw7: 'Hardware DIY',
-          cw8: 'Self-Hosting',
-          cw9: 'Código Aberto',
-          cw10: 'Home Lab',
-          cw11: 'Raspberry Pi',
-          cw12: 'Resolução de Problemas',
-          cloudDefault: 'Passe ou selecione qualquer tema para ver como molda o meu fluxo de engenharia.'
+          flowDefault: 'Clique em qualquer nó ou vista acima para organizar origens e entregas ligadas.',
+          secCertTitle: 'Credenciais',
+          secInterestsTitle: 'Interesses',
+          cloudTitle: 'Tecnologia & Pessoal',
+          cloudCatAll: 'Todos',
+          cloudCatCode: 'Dados & Código',
+          cloudCatHw: 'Hardware',
+          cloudCatLife: 'Pessoal',
+          cloudDefault: 'Passe ou selecione qualquer tema para ver como influencia a forma como construo.'
         },
         es: {
           langAttr: 'es',
@@ -3036,7 +3091,7 @@
           navExperience: 'Experiencia',
           navStack: 'Stack',
           navCredentials: 'Credenciales',
-          navInterests: 'ADN Geek',
+          navInterests: 'Intereses',
           topPdf: 'Descargar PDF',
           heroRole: 'Data Solutions Developer',
           heroTagline: '(Perezoso por defecto, así que lo automatizo todo)',
@@ -3156,7 +3211,7 @@
           stack2Title: 'Pipelines de Datos, Pronóstico y Scripting',
           stack3Title: 'Integraciones Empresariales y Conectores Ops',
           stack4Title: 'Sistemas, Web e Ingeniería Embebida',
-          secCertTitle: 'Credenciales Verificadas',
+          secCertTitle: 'Credenciales',
           cert1Name: 'COPC® High Performance Management Techniques: Certified Professional Manager',
           cert2Name: 'Google Data Analytics Specialization',
           cert3Name: 'Data Analysis with R Programming',
@@ -3171,7 +3226,7 @@
           cert9Org: 'Certificación',
           certVerify: 'Verificar',
           certIssued: 'Emitido',
-          dataVizTitle: 'Distribución de la Suite · 19 Builds en 4 Dominios (Clic en un Dominio para Filtrar)',
+          dataVizTitle: 'Arquitectura · 19 Builds',
           dataFilterAll: 'Todos 19',
           dataDom1Short: 'WFM y Margen',
           dataDom2Short: 'Calidad, Personas y CRM',
@@ -3181,20 +3236,31 @@
           dataLeg2: 'Calidad, Personas y CRM (7)',
           dataLeg3: 'ETL y Hubs BI (4)',
           dataLeg4: 'Core y Docs (4)',
-          ganttTitle: 'Líneas de Carrera · 2018 a 2026 (Pase para Detalles, Clic para Ir)',
-          ganttTrack1: 'BI, WFM y Autom.',
-          ganttTrack2: 'Operaciones y Lider.',
-          ganttTrack3: 'Hardware e Industrial',
-          ganttDefault: 'Pase el ratón por cualquier barra para ver el alcance; haga clic para ir al detalle.',
-          flowTitle: 'Flujo de Arquitectura · Fuentes a Entregables (Pase o Clic en un Nodo)',
-          flowStage1: '01 · FUENTES',
-          flowStage2: '02 · AUTOMATIZACIÓN',
-          flowStage3: '03 · MODELOS Y STORAGE',
-          flowStage4: '04 · ENTREGABLES',
+          ganttTitle: 'Cronología · 2016 a 2026',
+          ganttLegWork: 'Trabajo',
+          ganttLegPersonal: 'Personal',
+          ganttTrack1: 'BI y Software',
+          ganttTrack2: 'Operaciones',
+          ganttTrack3: 'Hardware e I+D',
+          gBarScripts: 'Scripts y Herramientas',
+          gBarSuite: 'Suite DatA y Open Source',
+          gBarEtla: 'ETLA y PLCs',
+          gBarLab: 'Linux y Home Lab',
+          gBarRnd: 'ESP32 y Telemetría',
+          ganttDefault: 'Pase el ratón por cualquier barra para ver el alcance; clic para ir al detalle.',
+          flowTitle: 'Pipeline de Datos',
+          flowPresetAll: 'Todos',
+          flowPresetTelemetry: 'Telemetría',
+          flowPresetBi: 'BI y Decks',
+          flowPresetApps: 'Apps DatA',
+          flowStage1: 'Fuentes',
+          flowStage2: 'Automatización',
+          flowStage3: 'Storage y Modelos',
+          flowStage4: 'Entregas',
           fnSrcCcaas: 'Five9 SOAP y Genesys',
           fnSrcCrm: 'Salesforce y Dynamics 365',
           fnSrcCollab: 'SharePoint y Workspace',
-          fnSrcPortal: 'Portales sin API',
+          fnSrcPortal: 'Portales Clientes (Sin API)',
           fnIngGas: 'Google Apps Script (clasp)',
           fnIngPy: 'Python ETL y Scrapers',
           fnIngFab: 'Fabric Eventstream',
@@ -3206,150 +3272,229 @@
           fnOutTv: 'TVs de Planta 1080p en Vivo',
           fnOutDeck: 'Decks MBR (16 Diapositivas)',
           fnOutApp: '20+ Apps Web Operativas',
-          flowDefault: 'Pase o haga clic en un nodo para rastrear fuentes de origen y entregas finales.',
-          secInterestsTitle: 'ADN Geek e Intereses de Construcción',
-          cloudTitle: 'Intereses Técnicos y Personales (Pase o Clic en un Tema)',
-          cw1: 'Programación',
-          cw2: 'Automatización',
-          cw3: 'Linux',
-          cw4: 'Arduino',
-          cw5: 'Gaming',
-          cw6: 'Moto ADV',
-          cw7: 'Hardware DIY',
-          cw8: 'Self-Hosting',
-          cw9: 'Código Abierto',
-          cw10: 'Home Lab',
-          cw11: 'Raspberry Pi',
-          cw12: 'Resolución de Problemas',
-          cloudDefault: 'Pase o seleccione cualquier tema para ver cómo impulsa mi forma de construir.'
+          flowDefault: 'Haga clic en un nodo o vista superior para organizar fuentes y entregas.',
+          secInterestsTitle: 'Intereses',
+          cloudTitle: 'Tecnología y Personal',
+          cloudCatAll: 'Todos',
+          cloudCatCode: 'Datos y Código',
+          cloudCatHw: 'Hardware',
+          cloudCatLife: 'Personal',
+          cloudDefault: 'Pase o seleccione cualquier tema para ver cómo impulsa lo que construyo.'
         }
       };
 
       var VIZ_I18N = {
         en: {
           gantt: {
-            g1: 'Senior Data Analyst & POC (Sep 2025 – Present): Konecta Iberia · Medallion Power BI, Microsoft Fabric KQL, Python forecasting, 20+ Apps Script & DatA builds.',
-            g2: 'Training Specialist & People Manager (Feb 2025 – Sep 2025): Konecta · Built onboarding benchmarks and KPI-linked coaching loops.',
-            g3: 'Career Transition: Data Analytics (Nov 2024 – Feb 2025): Completed Google Data Analytics plus SQL, Python, and R analytical portfolio builds.',
-            g4: 'Corporate Trainer (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Hybrid training delivery across EU, NA, LATAM, and APAC regions.',
-            g5: 'Team Coordinator (Sep 2022 – Sep 2023): Foundever (Airbnb Milan) · Led a 835-ambassador operations community and QA data sampling.',
-            g6a: 'Senior Case Manager (2019 – 2022): Airbnb · High-priority escalation synthesis across incomplete operational records.',
-            g6b: 'E&I Technician (2018 – 2019): SPIE Nederland at DOW Chemical · Industrial electronics and instrumentation maintenance.'
+            g1: 'Work · Senior Data Analyst & POC (Sep 2025 – Present): Konecta Iberia · Medallion Power BI, Microsoft Fabric KQL, Python forecasting, 20+ Apps Script & DatA builds.',
+            g2: 'Work · Training Specialist & People Manager (Feb 2025 – Sep 2025): Konecta · Built onboarding benchmarks and KPI-linked coaching loops.',
+            g3: 'Training · Career Transition: Data Analytics (Nov 2024 – Feb 2025): Completed Google Data Analytics plus SQL, Python, and R portfolio projects.',
+            g4: 'Work · Corporate Trainer (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Hybrid training delivery across EU, NA, LATAM, and APAC regions.',
+            g5: 'Work · Team Coordinator (Sep 2022 – Sep 2023): Foundever (Airbnb Milan) · Coordinated an 835-ambassador community and QA sampling initiatives.',
+            g6a: 'Work · Senior Case Manager (2019 – 2022): Airbnb · High-priority conflict escalation synthesis across incomplete operational records.',
+            g6b: 'Work · E&I Technician (2018 – 2019): SPIE Nederland at DOW Chemical · Industrial electronics and instrumentation maintenance.',
+            pEtla: 'Personal / Education · ETLA Robotics & Industrial Automation (2016 – 2018): Built autonomous Arduino robotics (19/20 grade), sensors, and PLC/TIA Portal logic.',
+            pScripts: 'Personal · Automation Scripts & Desktop Utilities (2019 – 2024): Python automation scrapers, media tools (YTVLC), and early Google Sheets/Apps Script builders.',
+            pLab: 'Personal · Linux, Docker & Home Lab (2020 – 2024): Self-hosted Debian/Ubuntu services, Compose stacks, Pi-hole/Raspberry Pi nodes, and local network tooling.',
+            pSuite: 'Personal · DatA Suite & Open Source Releases (2024 – 2026): Architected 19-build DatA (TypeScript + PostgreSQL 16 + GAS), sDeck, WinTaskIT, and Rust P2P.',
+            pRnd: 'Personal · Hardware, ESP32-S3 & Telemetry R&D (2024 – 2026): ESP32-S3 Wi-Fi/BLE USB-C streaming, TinyUSB microSD, MapLibre geospatial monitor, and SQLite forensics.'
           },
           flow: {
-            'src-ccaas': 'Five9 Supervisor SOAP Web Services & Genesys Cloud queues ingested every 35s and per interval without exposing PII.',
-            'src-crm': 'Enterprise CRM ticket, presence, and SLA extracts from Salesforce and Microsoft Dynamics 365.',
-            'src-collab': 'Operational trackers, rosters, and governance files normalized out of SharePoint Online and Google Workspace.',
-            'src-portal': 'API-less client portals automated cleanly via custom headless Python and Apps Script scrapers.',
-            'ing-gas': 'Google Apps Script (clasp, V8) webhooks, SOAP pollers, JSON bridges, and automated 16-slide MBR deck updates.',
-            'ing-py': 'Python ETL runners, TOM/ADOMD semantic automation, unittest validation (165/165 tests), and P50/P90 WAPE backtesting.',
-            'ing-fab': 'Microsoft Fabric Eventstream / Azure Event Hubs streaming zero-PII contact-center queue state in real time.',
-            'mod-pbi': '12-table Bronze-to-Gold Star Schema models stored in source-controlled PBIP / PBIR / TMDL with unified DAX.',
-            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) serving live intra-day SLA, adherence, and queue telemetry queries.',
-            'mod-bq': 'Centralized BigQuery warehouse storing heavy historical multi-market campaign datasets.',
-            'mod-pg': 'PostgreSQL 16 + Strict TypeScript MVCC core backing all 18 DatA by MrDatA UI modules and 59 sync routes.',
-            'out-bi': 'Executive Power BI dashboards & custom .pbiviz WFM cards spanning 6 enterprise accounts and 8 EU markets.',
-            'out-tv': 'Live 1080p operations floor wallboards refreshing every 35s across 14 market queues.',
-            'out-deck': 'Zero-touch MBR / QBR / Annual PowerPoint (python-pptx) and Google Slides decks synced from Gold metrics.',
-            'out-app': '20+ internal web apps and the 19-build DatA suite replacing legacy manual spreadsheets.'
+            presets: {
+              all: 'Click any node or track above to self-organize connected sources and outputs.',
+              telemetry: 'Telemetry Track: Five9 SOAP 35s queues -> Fabric Eventstream -> Eventhouse (KQL) -> 1080p Live Floor TVs & intra-day BI.',
+              bi: 'BI & Forecasting Track: CRM + CCaaS + Workspace -> Python ETL & Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> Executive BI & 16-Slide MBR Decks.',
+              apps: 'DatA Apps Track: Workspace & Client Portals -> Apps Script (clasp) & Python -> PostgreSQL 16 MVCC Core -> 20+ Ops Web Apps.'
+            },
+            nodes: {
+              'src-ccaas': 'Five9 Supervisor SOAP Web Services & Genesys Cloud queues ingested every 35s and per interval without exposing PII.',
+              'src-crm': 'Enterprise CRM ticket, presence, and SLA extracts from Salesforce and Microsoft Dynamics 365.',
+              'src-collab': 'Operational trackers, rosters, and governance files normalized out of SharePoint Online and Google Workspace.',
+              'src-portal': 'API-less client portals automated cleanly via custom headless Python and Apps Script scrapers.',
+              'ing-gas': 'Google Apps Script (clasp, V8) webhooks, SOAP pollers, JSON bridges, and automated 16-slide MBR deck updates.',
+              'ing-py': 'Python ETL runners, TOM/ADOMD semantic automation, unittest validation (165/165 tests), and P50/P90 WAPE backtesting.',
+              'ing-fab': 'Microsoft Fabric Eventstream / Azure Event Hubs streaming zero-PII contact-center queue state in real time.',
+              'mod-pbi': '12-table Bronze-to-Gold Star Schema models stored in source-controlled PBIP / PBIR / TMDL with unified DAX.',
+              'mod-kql': 'Microsoft Fabric Eventhouse (KQL) serving live intra-day SLA, adherence, and queue telemetry queries.',
+              'mod-bq': 'Centralized BigQuery warehouse storing heavy historical multi-market campaign datasets.',
+              'mod-pg': 'PostgreSQL 16 + Strict TypeScript MVCC core backing all 18 DatA by MrDatA UI modules and 59 sync routes.',
+              'out-bi': 'Executive Power BI dashboards & custom .pbiviz WFM cards spanning 6 enterprise accounts and 8 EU markets.',
+              'out-tv': 'Live 1080p operations floor wallboards refreshing every 35s across 14 market queues.',
+              'out-deck': 'Zero-touch MBR / QBR / Annual PowerPoint (python-pptx) and Google Slides decks synced from Gold metrics.',
+              'out-app': '20+ internal web apps and the 19-build DatA suite replacing legacy manual spreadsheets.'
+            }
           },
           cloud: {
-            cw1: 'Programming: Python, TypeScript, Rust, and C# to turn ambiguous manual processes into deterministic, tested software.',
-            cw2: 'Automation: Lazy by default in the right way: if a human touches the same workflow three times, I script it away.',
-            cw3: 'Linux: Preferred daily runtime for containers, local LLM/forecast workflows, systemd services, and lean servers.',
-            cw4: 'Arduino: Hardware roots from ETLA (19/20 robotics grade) plus ESP32-S3, sensors, TinyUSB MSC, and industrial PLCs.',
-            cw5: 'Gaming: Systems optimization, low-latency tuning, and self-hosted local overlay/macro tooling (sDeck).',
-            cw6: 'ADV Motorcycling: Adventure riding clears the head, demands mechanical self-reliance, and rewards route planning.',
-            cw7: 'Hardware DIY: Bridging physical devices over USB-C serial, microcontrollers, and soldering benches to Python SQLite tools.',
-            cw8: 'Self-Hosting: Running private services, local QUIC/TLS file sync, and zero-cloud utilities under full ownership.',
-            cw9: 'Open Source: Shipping focused utilities (sDeck, WinTaskIT, YTVLC) and building on open protocols.',
-            cw10: 'Home Lab: Docker Compose stacks, local PostgreSQL 16 instances, and isolated integration testing environments.',
-            cw11: 'Raspberry Pi: Always-on edge nodes, telemetry collectors, and lightweight ARM automation runners.',
-            cw12: 'Problem Solving: Tracing discrepancies back to their exact source row rather than patching symptoms downstream.'
+            w1: { label: 'Automation', note: 'Automation: Lazy by default in the right way: if someone repeats a workflow three times, I script it away.' },
+            w2: { label: 'Programming', note: 'Programming: Python, TypeScript, Rust, C#, and Apps Script turning manual work into tested tools.' },
+            w3: { label: 'Data Viz', note: 'Data Viz: Clear Swiss/IBCS layout, full exact numbers, unified DAX, and custom Power BI SDK visuals.' },
+            w4: { label: 'Linux', note: 'Linux: Daily workstation and server OS for Docker containers, systemd services, and lean forecasting.' },
+            w5: { label: 'Python', note: 'Python: ETL runners, pandas/SHAP forecasting, ADOMD Power BI queries, and python-pptx executive decks.' },
+            w6: { label: 'Power BI', note: 'Power BI: Bronze-to-Gold PBIP/PBIR/TMDL semantic engineering automated with TOM scripts and custom .pbiviz.' },
+            w7: { label: 'Gaming', note: 'Gaming: Systems tuning, low-latency setups, OBS macros, and building sDeck for self-hosted control.' },
+            w8: { label: 'ADV Moto', note: 'ADV Motorcycling: Adventure riding clears the head, demands mechanical self-reliance, and sharpens planning.' },
+            w9: { label: 'Arduino', note: 'Arduino: Hardware automation roots from ETLA (19/20 robotics grade) bridging sensors and actuators.' },
+            w10: { label: 'ESP32', note: 'ESP32-S3: Passive RF telemetry capture, TinyUSB MSC microSD firmware, and USB-C JSON consoles.' },
+            w11: { label: 'Self-Hosting', note: 'Self-Hosting: Local servers, zero-cloud utilities, and private iroh QUIC/TLS P2P file transfer.' },
+            w12: { label: 'Home Lab', note: 'Home Lab: Docker Compose stacks, local PostgreSQL 16 clusters, and isolated test sandboxes.' },
+            w13: { label: 'Hardware DIY', note: 'Hardware DIY: Bridging physical boards over USB-C serial and soldering benches to Python SQLite tools.' },
+            w14: { label: 'Open Source', note: 'Open Source: Publishing lean focused utilities (sDeck, WinTaskIT, YTVLC) and building on open protocols.' },
+            w15: { label: 'Docker', note: 'Docker: Reproducible multi-service containers for geospatial feeds, BI tools, and local dev stacks.' },
+            w16: { label: 'SQL', note: 'SQL: BigQuery, PostgreSQL 16 MVCC schemas, KQL real-time queries, and normalized SQLite pipelines.' },
+            w17: { label: 'Raspberry Pi', note: 'Raspberry Pi: Always-on low-power ARM telemetry collectors and automated network daemons.' },
+            w18: { label: 'Telemetry', note: 'Telemetry: Live 35s contact-center queues, AIS/ADS-B geospatial streams, and serial RF frames.' },
+            w19: { label: 'Problem Solving', note: 'Problem Solving: Tracing number conflicts directly to the exact source row rather than patching downstream.' },
+            w20: { label: 'AI Workflows', note: 'AI Workflows: Agent-directed cross-stack engineering, automated test loops, and SHAP forecasting.' },
+            w21: { label: 'Rust', note: 'Rust: Fast low-memory native binaries (< 10 MB RAM) using QUIC, Ed25519, and BLAKE3.' },
+            w22: { label: 'TypeScript', note: 'TypeScript: Strict-typed servers, RBAC backends, and interactive browser apps across 18 DatA modules.' },
+            w23: { label: 'PostgreSQL', note: 'PostgreSQL 16: Row locks, audit trails, normalized schemas, and multi-user MVCC persistence.' },
+            w24: { label: 'Robotics', note: 'Robotics: Autonomous navigation sensors, motor drivers, and audio feedback built at ETLA (19/20).' },
+            w25: { label: 'PLCs', note: 'PLCs: Industrial ladder logic and TIA Portal automation foundations from instrumentation engineering.' },
+            w26: { label: 'Electronics', note: 'Electronics: Real-world instrumentation maintenance background at DOW Chemical industrial plants.' },
+            w27: { label: 'CLI Tools', note: 'CLI Tools: clasp, gh, batch launch scripts, and headless automated checks that skip repetitive clicking.' },
+            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Local Wi-Fi deck scenes, Spotify audio hooks, and overlay servers (sDeck).' }
           }
         },
         pt: {
           gantt: {
-            g1: 'Analista de Dados Sénior & POC (Set 2025 – Presente): Konecta Iberia · Power BI Medallion, Fabric KQL, previsão Python, Apps Script e suite DatA.',
-            g2: 'Especialista de Formação & Gestor de Pessoas (Fev 2025 – Set 2025): Konecta · Referenciais de integração e coaching orientado a KPIs.',
-            g3: 'Transição de Carreira: Análise de Dados (Nov 2024 – Fev 2025): Google Data Analytics e projetos intensivos em SQL, Python e R.',
-            g4: 'Formador Corporativo (Set 2023 – Out 2024): Foundever (Airbnb Global) · Formação híbrida para equipas na UE, NA, LATAM e APAC.',
-            g5: 'Coordenador de Equipa (Set 2022 – Set 2023): Foundever (Airbnb Milão) · Comunidade de 835 embaixadores e amostragem QA.',
-            g6a: 'Gestor Sénior de Casos (2019 – 2022): Airbnb · Resolução rápida de escalações críticas sobre registos incompletos.',
-            g6b: 'Técnico E&I (2018 – 2019): SPIE Nederland na DOW Chemical · Manutenção industrial de eletrónica e instrumentação.'
+            g1: 'Trabalho · Analista de Dados Sénior & POC (Set 2025 – Presente): Konecta Iberia · Power BI Medallion, Fabric KQL, previsão Python, Apps Script e DatA.',
+            g2: 'Trabalho · Especialista de Formação & Gestor de Pessoas (Fev 2025 – Set 2025): Konecta · Referenciais de integração e coaching por KPIs.',
+            g3: 'Formação · Transição para Análise de Dados (Nov 2024 – Fev 2025): Google Data Analytics e portfólio intensivo em SQL, Python e R.',
+            g4: 'Trabalho · Formador Corporativo (Set 2023 – Out 2024): Foundever (Airbnb Global) · Formação híbrida nas regiões UE, NA, LATAM e APAC.',
+            g5: 'Trabalho · Coordenador de Equipa (Set 2022 – Set 2023): Foundever (Airbnb Milão) · Coordenação de 835 embaixadores e iniciativas de QA.',
+            g6a: 'Trabalho · Gestor Sénior de Casos (2019 – 2022): Airbnb · Síntese rápida de escalações críticas com registos operacionais incompletos.',
+            g6b: 'Trabalho · Técnico E&I (2018 – 2019): SPIE Nederland na DOW Chemical · Manutenção industrial de eletrónica e instrumentação.',
+            pEtla: 'Pessoal / Formação · ETLA Robótica & Automação (2016 – 2018): Robótica autónoma Arduino (nota 19/20), sensores e lógica PLC/TIA Portal.',
+            pScripts: 'Pessoal · Scripts & Utilitários Desktop (2019 – 2024): Scrapers Python, utilitários media (YTVLC) e primeiras automações Apps Script.',
+            pLab: 'Pessoal · Linux, Docker & Home Lab (2020 – 2024): Serviços próprios Linux, stacks Docker Compose, nós Raspberry Pi e automação local.',
+            pSuite: 'Pessoal · Suite DatA & Código Aberto (2024 – 2026): Suite de 19 builds (TypeScript + PostgreSQL 16 + GAS), sDeck, WinTaskIT e Rust P2P.',
+            pRnd: 'Pessoal · Hardware, ESP32-S3 & Telemetria (2024 – 2026): Captura Wi-Fi/BLE por USB-C, firmware TinyUSB microSD, monitor MapLibre e análise SQLite.'
           },
           flow: {
-            'src-ccaas': 'Five9 Supervisor SOAP e filas Genesys Cloud ingeridas a cada 35s e por intervalo sem exposição de PII.',
-            'src-crm': 'Extrações empresariais de tickets, presença e SLAs de Salesforce e Microsoft Dynamics 365.',
-            'src-collab': 'Folhas operacionais, escalas e governança normalizadas a partir de SharePoint Online e Google Workspace.',
-            'src-portal': 'Portais de clientes sem API automatizados com scrapers dedicados em Python e Apps Script.',
-            'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, pontes JSON e atualização automática de decks MBR.',
-            'ing-py': 'Motores ETL em Python, automação TOM/ADOMD, testes unittest (165/165) e backtesting P50/P90 em WAPE.',
-            'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitindo estados de fila sem PII em tempo real.',
-            'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tabelas) em PBIP / PBIR / TMDL com camada DAX unificada.',
-            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas ao vivo de SLA intradiário e aderência.',
-            'mod-bq': 'Warehouse centralizado em BigQuery para histórico pesado de campanhas multi-mercado.',
-            'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript com MVCC suportando os 18 módulos UI do DatA e 59 rotas.',
-            'out-bi': 'Dashboards Power BI executivos e visuais .pbiviz WFM cobrindo 6 contas e 8 mercados UE.',
-            'out-tv': 'TVs de piso 1080p em direto com atualização a cada 35s em 14 filas de mercado.',
-            'out-deck': 'Decks MBR / QBR / Anuais em PowerPoint (python-pptx) e Google Slides gerados a partir da camada Gold.',
-            'out-app': 'Mais de 20 apps web operacionais e os 19 módulos DatA substituindo folhas manuais.'
+            presets: {
+              all: 'Clique em qualquer nó ou vista acima para organizar origens e entregas ligadas.',
+              telemetry: 'Fluxo Telemetria: Filas Five9 SOAP 35s -> Fabric Eventstream -> Eventhouse (KQL) -> TVs de Piso 1080p & BI ao vivo.',
+              bi: 'Fluxo BI & Previsão: CRM + CCaaS + Workspace -> Python ETL & Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> BI & Decks MBR.',
+              apps: 'Fluxo Apps DatA: Workspace & Portais -> Apps Script (clasp) & Python -> PostgreSQL 16 MVCC Core -> 20+ Apps Operacionais.'
+            },
+            nodes: {
+              'src-ccaas': 'Five9 Supervisor SOAP e filas Genesys Cloud ingeridas a cada 35s e por intervalo sem exposição de PII.',
+              'src-crm': 'Extrações empresariais de tickets, presença e SLAs de Salesforce e Microsoft Dynamics 365.',
+              'src-collab': 'Folhas operacionais, escalas e governança normalizadas a partir de SharePoint Online e Google Workspace.',
+              'src-portal': 'Portais de clientes sem API automatizados com scrapers dedicados em Python e Apps Script.',
+              'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, pontes JSON e atualização automática de decks MBR.',
+              'ing-py': 'Motores ETL em Python, automação TOM/ADOMD, testes unittest (165/165) e backtesting P50/P90 em WAPE.',
+              'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitindo estados de fila sem PII em tempo real.',
+              'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tabelas) em PBIP / PBIR / TMDL com camada DAX unificada.',
+              'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas ao vivo de SLA intradiário e aderência.',
+              'mod-bq': 'Warehouse centralizado em BigQuery para histórico pesado de campanhas multi-mercado.',
+              'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript com MVCC suportando os 18 módulos UI do DatA e 59 rotas.',
+              'out-bi': 'Dashboards Power BI executivos e visuais .pbiviz WFM cobrindo 6 contas e 8 mercados UE.',
+              'out-tv': 'TVs de piso 1080p em direto com atualização a cada 35s em 14 filas de mercado.',
+              'out-deck': 'Decks MBR / QBR / Anuais em PowerPoint (python-pptx) e Google Slides gerados a partir da camada Gold.',
+              'out-app': 'Mais de 20 apps web operacionais e os 19 módulos DatA substituindo folhas manuais.'
+            }
           },
           cloud: {
-            cw1: 'Programação: Python, TypeScript, Rust e C# para transformar processos manuais ambíguos em software testado.',
-            cw2: 'Automação: Preguiçoso no melhor sentido: se algo se repete três vezes à mão, escrevo código para nunca mais o fazer.',
-            cw3: 'Linux: Ambiente diário preferido para contentores Docker, workflows Python, serviços systemd e servidores enxutos.',
-            cw4: 'Arduino: Base de hardware desde a ETLA (robótica 19/20), ESP32-S3, sensores, TinyUSB MSC e PLCs industriais.',
-            cw5: 'Gaming: Otimização de sistemas, afinação de baixa latência e ferramentas locais de overlay/macros (sDeck).',
-            cw6: 'Motos ADV: Andar fora de estrada limpa a mente, exige autonomia mecânica e planeamento de rotas.',
-            cw7: 'Hardware DIY: Ligar dispositivos físicos por USB-C série e microcontroladores diretamente a consolas Python e SQLite.',
-            cw8: 'Self-Hosting: Serviços privados, sincronização P2P QUIC/TLS local e utilitários próprios sem dependência cloud.',
-            cw9: 'Código Aberto: Publicação de utilitários focados (sDeck, WinTaskIT, YTVLC) e preferência por protocolos abertos.',
-            cw10: 'Home Lab: Stacks Docker Compose, instâncias locais PostgreSQL 16 e ambientes isolados de testes.',
-            cw11: 'Raspberry Pi: Nós always-on na rede, coletores de telemetria e executores leves ARM.',
-            cw12: 'Resolução de Problemas: Ir à linha exata da origem do erro em vez de mascarar sintomas nos relatórios.'
+            w1: { label: 'Automação', note: 'Automação: Preguiçoso no bom sentido: se alguém repete uma tarefa manual três vezes, escrevo código para a eliminar.' },
+            w2: { label: 'Programação', note: 'Programação: Python, TypeScript, Rust, C# e Apps Script para transformar trabalho manual em software testado.' },
+            w3: { label: 'Data Viz', note: 'Data Viz: Layout Swiss/IBCS claro, números completos sem abreviações, DAX unificado e visuais Power BI SDK.' },
+            w4: { label: 'Linux', note: 'Linux: Sistema diário preferido para contentores Docker, serviços systemd e fluxos leves de previsão.' },
+            w5: { label: 'Python', note: 'Python: Motores ETL, previsão pandas/SHAP, consultas ADOMD Power BI e geração de decks python-pptx.' },
+            w6: { label: 'Power BI', note: 'Power BI: Engenharia semântica Bronze-to-Gold em PBIP/PBIR/TMDL automatizada com TOM e pacotes .pbiviz.' },
+            w7: { label: 'Gaming', note: 'Gaming: Otimização de sistemas, baixa latência, macros OBS e desenvolvimento do sDeck local.' },
+            w8: { label: 'Motos ADV', note: 'Motos ADV: A condução de aventura limpa a mente, exige autonomia mecânica e planeamento de rotas.' },
+            w9: { label: 'Arduino', note: 'Arduino: Raízes em automação na ETLA (nota 19/20 em robótica) ligando sensores e atuadores.' },
+            w10: { label: 'ESP32', note: 'ESP32-S3: Captura passiva de telemetria RF, firmware microSD TinyUSB MSC e consolas USB-C JSON.' },
+            w11: { label: 'Self-Hosting', note: 'Self-Hosting: Servidores próprios, utilitários locais sem cloud e transferência P2P privada QUIC/TLS.' },
+            w12: { label: 'Home Lab', note: 'Home Lab: Stacks Docker Compose, instâncias PostgreSQL 16 locais e ambientes isolados de testes.' },
+            w13: { label: 'Hardware DIY', note: 'Hardware DIY: Ligar placas físicas por USB-C série e bancada de eletrónica a ferramentas Python e SQLite.' },
+            w14: { label: 'Código Aberto', note: 'Código Aberto: Publicação de utilitários diretos (sDeck, WinTaskIT, YTVLC) e protocolos abertos.' },
+            w15: { label: 'Docker', note: 'Docker: Contentores reproduzíveis para feeds geoespaciais, ferramentas BI e ambientes locais.' },
+            w16: { label: 'SQL', note: 'SQL: BigQuery, esquemas PostgreSQL 16 MVCC, consultas em tempo real KQL e pipelines SQLite.' },
+            w17: { label: 'Raspberry Pi', note: 'Raspberry Pi: Nós ARM de baixo consumo sempre ligados para telemetria e automação em rede.' },
+            w18: { label: 'Telemetria', note: 'Telemetria: Filas ao vivo de 35s em contact center, fluxos AIS/ADS-B e tramas série RF.' },
+            w19: { label: 'Resolução de Problemas', note: 'Resolução de Problemas: Ir à linha exata da fonte dos dados em vez de mascarar erros no destino.' },
+            w20: { label: 'Workflows IA', note: 'Workflows IA: Engenharia assistida por agentes, ciclos de testes automatizados e modelação SHAP.' },
+            w21: { label: 'Rust', note: 'Rust: Binários nativos rápidos e leves (< 10 MB RAM) com QUIC, Ed25519 e BLAKE3.' },
+            w22: { label: 'TypeScript', note: 'TypeScript: Servidores com tipagem estrita, RBAC e 18 aplicações UI interativas na suite DatA.' },
+            w23: { label: 'PostgreSQL', note: 'PostgreSQL 16: Bloqueios 409, trilhos de auditoria, esquemas normalizados e persistência MVCC.' },
+            w24: { label: 'Robótica', note: 'Robótica: Navegação autónoma com sensores, controlo de motores e áudio desenvolvida na ETLA (19/20).' },
+            w25: { label: 'PLCs', note: 'PLCs: Lógica industrial ladder e automação TIA Portal da formação em instrumentação.' },
+            w26: { label: 'Eletrónica', note: 'Eletrónica: Experiência prática de manutenção de instrumentação industrial na DOW Chemical.' },
+            w27: { label: 'Ferramentas CLI', note: 'Ferramentas CLI: clasp, gh, scripts batch e validações automáticas que dispensam cliques manuais.' },
+            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Controlo local de cenas por Wi-Fi, hooks Spotify e overlays no sDeck.' }
           }
         },
         es: {
           gantt: {
-            g1: 'Analista de Datos Sénior y POC (Sep 2025 – Actualidad): Konecta Iberia · Power BI Medallion, Fabric KQL, pronóstico Python y suite DatA.',
-            g2: 'Especialista de Formación y Gestor de Personas (Feb 2025 – Sep 2025): Konecta · Estándares de onboarding y coaching basado en KPIs.',
-            g3: 'Transición Profesional: Análisis de Datos (Nov 2024 – Feb 2025): Google Data Analytics y proyectos intensivos en SQL, Python y R.',
-            g4: 'Formador Corporativo (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Formación híbrida para regiones UE, NA, LATAM y APAC.',
-            g5: 'Coordinador de Equipo (Sep 2022 – Sep 2023): Foundever (Airbnb Milán) · Comunidad de 835 embajadores y muestreo de QA.',
-            g6a: 'Gestor Sénior de Casos (2019 – 2022): Airbnb · Síntesis rápida de escalaciones críticas con registros incompletos.',
-            g6b: 'Técnico E&I (2018 – 2019): SPIE Nederland en DOW Chemical · Mantenimiento industrial de electrónica e instrumentación.'
+            g1: 'Trabajo · Analista de Datos Sénior y POC (Sep 2025 – Actualidad): Konecta Iberia · Power BI Medallion, Fabric KQL, pronóstico Python y DatA.',
+            g2: 'Trabajo · Especialista de Formación y Gestor (Feb 2025 – Sep 2025): Konecta · Estándares de onboarding y coaching por KPIs.',
+            g3: 'Formación · Transición a Análisis de Datos (Nov 2024 – Feb 2025): Google Data Analytics y proyectos intensivos en SQL, Python y R.',
+            g4: 'Trabajo · Formador Corporativo (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Formación híbrida en regiones UE, NA, LATAM y APAC.',
+            g5: 'Trabajo · Coordinador de Equipo (Sep 2022 – Sep 2023): Foundever (Airbnb Milán) · Coordinación de 835 embajadores y muestreo QA.',
+            g6a: 'Trabajo · Gestor Sénior de Casos (2019 – 2022): Airbnb · Síntesis rápida de escalaciones críticas con registros incompletos.',
+            g6b: 'Trabajo · Técnico E&I (2018 – 2019): SPIE Nederland en DOW Chemical · Mantenimiento industrial de electrónica e instrumentación.',
+            pEtla: 'Personal / Formación · ETLA Robótica y PLCs (2016 – 2018): Robótica autónoma Arduino (nota 19/20), sensores y lógica PLC/TIA Portal.',
+            pScripts: 'Personal · Scripts y Utilidades Desktop (2019 – 2024): Scrapers Python, herramientas media (YTVLC) y primeras apps en Apps Script.',
+            pLab: 'Personal · Linux, Docker y Home Lab (2020 – 2024): Servicios propios Linux, stacks Docker Compose, nodos Raspberry Pi y red local.',
+            pSuite: 'Personal · Suite DatA y Código Abierto (2024 – 2026): Suite de 19 módulos (TypeScript + PostgreSQL 16 + GAS), sDeck, WinTaskIT y Rust P2P.',
+            pRnd: 'Personal · Hardware, ESP32-S3 y Telemetría (2024 – 2026): Captura Wi-Fi/BLE por USB-C, firmware TinyUSB microSD, MapLibre y análisis SQLite.'
           },
           flow: {
-            'src-ccaas': 'Five9 Supervisor SOAP y colas Genesys Cloud ingeridas cada 35s y por intervalo sin exponer PII.',
-            'src-crm': 'Extracciones empresariales de tickets, presencia y SLAs de Salesforce y Microsoft Dynamics 365.',
-            'src-collab': 'Hojas operativas, turnos y gobernanza normalizados desde SharePoint Online y Google Workspace.',
-            'src-portal': 'Portales de clientes sin API automatizados mediante scrapers en Python y Apps Script.',
-            'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, puentes JSON y actualización de decks MBR.',
-            'ing-py': 'Motores ETL en Python, automatización TOM/ADOMD, pruebas unittest (165/165) y backtesting P50/P90 en WAPE.',
-            'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitiendo estados de cola sin PII en tiempo real.',
-            'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tablas) en PBIP / PBIR / TMDL con capa DAX unificada.',
-            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas en vivo de SLA intradía y adherencia.',
-            'mod-bq': 'Warehouse centralizado en BigQuery para históricos pesados de campañas multimercado.',
-            'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript con MVCC respaldando 18 módulos UI DatA y 59 rutas.',
-            'out-bi': 'Cuadros ejecutivos Power BI y visuales .pbiviz WFM en 6 cuentas empresariales y 8 mercados UE.',
-            'out-tv': 'Pantallas de planta 1080p en vivo actualizadas cada 35s en 14 colas de mercado.',
-            'out-deck': 'Decks MBR / QBR / Anuales en PowerPoint (python-pptx) y Google Slides sincronizados con Gold.',
-            'out-app': 'Más de 20 apps web internas y la suite DatA de 19 módulos sustituyendo hojas manuales.'
+            presets: {
+              all: 'Haga clic en un nodo o vista superior para organizar fuentes y entregas.',
+              telemetry: 'Ruta Telemetría: Colas Five9 SOAP 35s -> Fabric Eventstream -> Eventhouse (KQL) -> TVs de Planta 1080p y BI en vivo.',
+              bi: 'Ruta BI y Pronóstico: CRM + CCaaS + Workspace -> Python ETL y Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> BI y Decks MBR.',
+              apps: 'Ruta Apps DatA: Workspace y Portales -> Apps Script (clasp) y Python -> PostgreSQL 16 MVCC Core -> 20+ Apps Operativas.'
+            },
+            nodes: {
+              'src-ccaas': 'Five9 Supervisor SOAP y colas Genesys Cloud ingeridas cada 35s y por intervalo sin exponer PII.',
+              'src-crm': 'Extracciones empresariales de tickets, presencia y SLAs de Salesforce y Microsoft Dynamics 365.',
+              'src-collab': 'Hojas operativas, turnos y gobernanza normalizados desde SharePoint Online y Google Workspace.',
+              'src-portal': 'Portales de clientes sin API automatizados mediante scrapers en Python y Apps Script.',
+              'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, puentes JSON y actualización de decks MBR.',
+              'ing-py': 'Motores ETL en Python, automatización TOM/ADOMD, pruebas unittest (165/165) y backtesting P50/P90 en WAPE.',
+              'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitiendo estados de cola sin PII en tiempo real.',
+              'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tablas) en PBIP / PBIR / TMDL con capa DAX unificada.',
+              'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas en vivo de SLA intradía y adherencia.',
+              'mod-bq': 'Warehouse centralizado en BigQuery para históricos pesados de campañas multimercado.',
+              'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript con MVCC respaldando 18 módulos UI DatA y 59 rutas.',
+              'out-bi': 'Cuadros ejecutivos Power BI y visuales .pbiviz WFM en 6 cuentas empresariales y 8 mercados UE.',
+              'out-tv': 'Pantallas de planta 1080p en vivo actualizadas cada 35s en 14 colas de mercado.',
+              'out-deck': 'Decks MBR / QBR / Anuales en PowerPoint (python-pptx) y Google Slides sincronizados con Gold.',
+              'out-app': 'Más de 20 apps web internas y la suite DatA de 19 módulos sustituyendo hojas manuales.'
+            }
           },
           cloud: {
-            cw1: 'Programación: Python, TypeScript, Rust y C# para convertir flujos manuales en software probado y determinista.',
-            cw2: 'Automatización: Perezoso en el mejor sentido: si repito una tarea manual tres veces, la automatizo para siempre.',
-            cw3: 'Linux: Entorno diario preferido para contenedores Docker, procesos Python, systemd y servidores ligeros.',
-            cw4: 'Arduino: Base de hardware desde ETLA (robótica 19/20), ESP32-S3, sensores, TinyUSB MSC y PLCs industriales.',
-            cw5: 'Gaming: Optimización de sistemas, baja latencia y utilidades locales de overlays y macros (sDeck).',
-            cw6: 'Moto ADV: El trail y la aventura exigen autosuficiencia mecánica, planificación de rutas y mente despejada.',
-            cw7: 'Hardware DIY: Integración directa entre microcontroladores por USB-C serie y consolas Python con SQLite.',
-            cw8: 'Self-Hosting: Servicios propios, sincronización P2P QUIC/TLS local y herramientas sin depender de terceros.',
-            cw9: 'Código Abierto: Publicación de utilidades específicas (sDeck, WinTaskIT, YTVLC) y estándares abiertos.',
-            cw10: 'Home Lab: Stacks Docker Compose, bases PostgreSQL 16 locales y entornos aislados de integración.',
-            cw11: 'Raspberry Pi: Nodos siempre activos, colectores de telemetría y ejecutores ligeros ARM.',
-            cw12: 'Resolución de Problemas: Rastrear la fila exacta de origen antes de parchear discrepancias aguas abajo.'
+            w1: { label: 'Automatización', note: 'Automatización: Perezoso en el buen sentido: si alguien repite un proceso manual tres veces, lo automatizo.' },
+            w2: { label: 'Programación', note: 'Programación: Python, TypeScript, Rust, C# y Apps Script convirtiendo tareas manuales en software probado.' },
+            w3: { label: 'Data Viz', note: 'Data Viz: Diseño Swiss/IBCS limpio, cifras exactas sin abreviar, DAX unificado y visuales Power BI SDK.' },
+            w4: { label: 'Linux', note: 'Linux: Entorno diario de escritorio y servidor para contenedores Docker, servicios systemd y pronósticos.' },
+            w5: { label: 'Python', note: 'Python: Motores ETL, pronósticos pandas/SHAP, consultas ADOMD Power BI y decks python-pptx.' },
+            w6: { label: 'Power BI', note: 'Power BI: Arquitectura Bronze-to-Gold en PBIP/PBIR/TMDL automatizada con TOM y visuales .pbiviz.' },
+            w7: { label: 'Gaming', note: 'Gaming: Optimización de sistemas, baja latencia, macros OBS y creación local de sDeck.' },
+            w8: { label: 'Moto ADV', note: 'Moto ADV: El trail despeja la mente, exige autosuficiencia mecánica y buena planificación de rutas.' },
+            w9: { label: 'Arduino', note: 'Arduino: Base de automatización hardware desde ETLA (19/20 en robótica) con sensores y actuadores.' },
+            w10: { label: 'ESP32', note: 'ESP32-S3: Captura pasiva de telemetría RF, firmware microSD TinyUSB MSC y consolas USB-C JSON.' },
+            w11: { label: 'Self-Hosting', note: 'Self-Hosting: Servidores locales, herramientas sin dependencia cloud y transferencia P2P QUIC/TLS.' },
+            w12: { label: 'Home Lab', note: 'Home Lab: Stacks Docker Compose, clústeres locales PostgreSQL 16 y sandboxes aislados.' },
+            w13: { label: 'Hardware DIY', note: 'Hardware DIY: Integración directa entre placas USB-C serie y soldador con herramientas Python y SQLite.' },
+            w14: { label: 'Código Abierto', note: 'Código Abierto: Publicación de utilidades concretas (sDeck, WinTaskIT, YTVLC) y estándares abiertos.' },
+            w15: { label: 'Docker', note: 'Docker: Contenedores reproducibles para fuentes geoespaciais, stacks BI y desarrollo local.' },
+            w16: { label: 'SQL', note: 'SQL: BigQuery, esquemas PostgreSQL 16 MVCC, consultas en vivo KQL y pipelines SQLite.' },
+            w17: { label: 'Raspberry Pi', note: 'Raspberry Pi: Nodos ARM siempre activos para recolección de telemetría y servicios ligeros.' },
+            w18: { label: 'Telemetría', note: 'Telemetría: Colas de contact center cada 35s, feeds AIS/ADS-B y tramas serie RF.' },
+            w19: { label: 'Resolución de Problemas', note: 'Resolución de Problemas: Rastrear diferencias hasta la fila exacta de origen antes de parchear abajo.' },
+            w20: { label: 'Flujos IA', note: 'Flujos IA: Ingeniería multi-stack dirigida por agentes, suites de pruebas y pronóstico SHAP.' },
+            w21: { label: 'Rust', note: 'Rust: Binarios nativos rápidos (< 10 MB RAM) con QUIC, Ed25519 y BLAKE3.' },
+            w22: { label: 'TypeScript', note: 'TypeScript: Servidores con tipado estricto, control RBAC y 18 aplicaciones UI en DatA.' },
+            w23: { label: 'PostgreSQL', note: 'PostgreSQL 16: Bloqueos 409, auditoría, esquemas normalizados y persistencia MVCC.' },
+            w24: { label: 'Robótica', note: 'Robótica: Navegación autónoma con sensores, drivers de motor y audio construida en ETLA (19/20).' },
+            w25: { label: 'PLCs', note: 'PLCs: Lógica industrial ladder y automatización TIA Portal de la especialidad en instrumentación.' },
+            w26: { label: 'Electrónica', note: 'Electrónica: Mantenimiento real de instrumentación industrial en plantas de DOW Chemical.' },
+            w27: { label: 'Herramientas CLI', note: 'Herramientas CLI: clasp, gh, lanzadores batch y validaciones automáticas sin clics repetitivos.' },
+            w28: { label: 'OBS y Streaming', note: 'OBS y Streaming: Control de escenas por Wi-Fi local, audio Spotify y overlays en sDeck.' }
           }
         }
       };
@@ -3505,7 +3650,10 @@
       var activeDomain = 'all';
       var activeGanttKey = null;
       var activeFlowNode = null;
+      var activeFlowPreset = 'all';
       var activeCloudWord = null;
+      var activeCloudCat = 'all';
+      var SVG_NS = 'http://www.w3.org/2000/svg';
 
       function setReadout(el, msg, isIdle) {
         if (!el) return;
@@ -3517,14 +3665,19 @@
         }
       }
 
+      var packWordCloud = function () {};
+      var layoutFlow = function () {};
+
       function refreshVizReadouts() {
         var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
         var gEl = document.getElementById('gantt-readout');
         var fEl = document.getElementById('flow-readout');
         var cEl = document.getElementById('cloud-readout');
         if (activeGanttKey && vz.gantt[activeGanttKey]) setReadout(gEl, vz.gantt[activeGanttKey], false);
-        if (activeFlowNode && vz.flow[activeFlowNode]) setReadout(fEl, vz.flow[activeFlowNode], false);
-        if (activeCloudWord && vz.cloud[activeCloudWord]) setReadout(cEl, vz.cloud[activeCloudWord], false);
+        if (activeFlowNode && vz.flow.nodes[activeFlowNode]) setReadout(fEl, vz.flow.nodes[activeFlowNode], false);
+        else if (activeFlowPreset && activeFlowPreset !== 'all' && vz.flow.presets[activeFlowPreset]) setReadout(fEl, vz.flow.presets[activeFlowPreset], false);
+        if (activeCloudWord && vz.cloud[activeCloudWord]) setReadout(cEl, vz.cloud[activeCloudWord].note, false);
+        packWordCloud();
       }
 
       langButtons.forEach(function (btn) {
@@ -3646,103 +3799,347 @@
         });
       });
 
-      // Data Pipeline Flow upstream/downstream tracer (BFS on DAG)
+      // Self-organizing Data Pipeline Engine (zero spaghetti)
       var flowPanel = document.querySelector('.viz-flow');
+      var flowEdgesLayer = document.getElementById('flow-edges');
       var flowNodes = Array.prototype.slice.call(document.querySelectorAll('.flow-node'));
-      var flowEdges = Array.prototype.slice.call(document.querySelectorAll('.flow-edge'));
+      var flowPresetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-flow-preset]'));
       var flowReadout = document.getElementById('flow-readout');
 
-      function traceFlow(startId) {
-        if (!flowPanel) return;
-        if (!startId) {
-          flowPanel.classList.remove('has-focus');
-          flowNodes.forEach(function (n) { n.classList.remove('is-selected', 'is-connected'); });
-          flowEdges.forEach(function (e) { e.classList.remove('is-connected'); });
-          var strs = getActiveStrings();
-          setReadout(flowReadout, (currentLang === 'en' ? EN_CACHE.text.flowDefault : strs.flowDefault), true);
-          return;
+      var FLOW_EDGES = [
+        ['src-ccaas', 'ing-fab'], ['src-ccaas', 'ing-py'], ['src-ccaas', 'ing-gas'],
+        ['src-crm', 'ing-py'], ['src-crm', 'ing-gas'],
+        ['src-collab', 'ing-py'], ['src-collab', 'ing-gas'],
+        ['src-portal', 'ing-gas'], ['src-portal', 'ing-py'],
+        ['ing-fab', 'mod-kql'],
+        ['ing-py', 'mod-pbi'], ['ing-py', 'mod-bq'], ['ing-py', 'mod-pg'],
+        ['ing-gas', 'mod-pbi'], ['ing-gas', 'mod-kql'], ['ing-gas', 'mod-pg'],
+        ['mod-kql', 'out-tv'], ['mod-kql', 'out-bi'],
+        ['mod-pbi', 'out-bi'], ['mod-pbi', 'out-deck'],
+        ['mod-bq', 'out-bi'], ['mod-bq', 'out-deck'],
+        ['mod-pg', 'out-app'], ['mod-pg', 'out-bi']
+      ];
+
+      var FLOW_PRIMARY_EDGES = [
+        ['src-ccaas', 'ing-fab'], ['ing-fab', 'mod-kql'], ['mod-kql', 'out-tv'],
+        ['src-crm', 'ing-py'], ['src-collab', 'ing-py'], ['ing-py', 'mod-pbi'], ['ing-py', 'mod-bq'],
+        ['mod-pbi', 'out-bi'], ['mod-bq', 'out-deck'],
+        ['src-portal', 'ing-gas'], ['ing-gas', 'mod-pg'], ['mod-pg', 'out-app']
+      ];
+
+      var FLOW_PRESETS = {
+        telemetry: ['src-ccaas', 'ing-fab', 'ing-gas', 'mod-kql', 'out-tv', 'out-bi'],
+        bi: ['src-ccaas', 'src-crm', 'src-collab', 'ing-py', 'ing-gas', 'mod-pbi', 'mod-bq', 'out-bi', 'out-deck'],
+        apps: ['src-collab', 'src-portal', 'ing-gas', 'ing-py', 'mod-pg', 'out-app']
+      };
+
+      var COL_X = [10, 258, 506, 754];
+      var COL_DEFAULT_Y = [
+        { 'src-ccaas': 42, 'src-crm': 100, 'src-collab': 158, 'src-portal': 216 },
+        { 'ing-fab': 42, 'ing-py': 116, 'ing-gas': 198 },
+        { 'mod-kql': 42, 'mod-pbi': 100, 'mod-bq': 158, 'mod-pg': 216 },
+        { 'out-tv': 42, 'out-bi': 100, 'out-deck': 158, 'out-app': 216 }
+      ];
+      var COL_SLOTS = [42, 100, 158, 216];
+
+      function computeFlowActive(focusId, presetId) {
+        if (focusId) {
+          var up = new Set([focusId]);
+          var down = new Set([focusId]);
+          var changed = true;
+          while (changed) {
+            changed = false;
+            FLOW_EDGES.forEach(function (pair) {
+              var f = pair[0], t = pair[1];
+              if (up.has(t) && !up.has(f)) { up.add(f); changed = true; }
+              if (down.has(f) && !down.has(t)) { down.add(t); changed = true; }
+            });
+          }
+          var nodes = new Set();
+          up.forEach(function (x) { nodes.add(x); });
+          down.forEach(function (x) { nodes.add(x); });
+          var edges = FLOW_EDGES.filter(function (pair) {
+            return (up.has(pair[0]) && up.has(pair[1])) || (down.has(pair[0]) && down.has(pair[1]));
+          });
+          return { focused: true, nodes: nodes, edges: edges };
         }
-        var up = new Set([startId]);
-        var down = new Set([startId]);
-        var changed = true;
-        while (changed) {
-          changed = false;
-          flowEdges.forEach(function (e) {
-            var f = e.getAttribute('data-from');
-            var t = e.getAttribute('data-to');
-            if (up.has(t) && !up.has(f)) { up.add(f); changed = true; }
-            if (down.has(f) && !down.has(t)) { down.add(t); changed = true; }
+        if (presetId && presetId !== 'all' && FLOW_PRESETS[presetId]) {
+          var pSet = new Set(FLOW_PRESETS[presetId]);
+          var pEdges = FLOW_EDGES.filter(function (pair) {
+            return pSet.has(pair[0]) && pSet.has(pair[1]);
+          });
+          return { focused: true, nodes: pSet, edges: pEdges };
+        }
+        var allNodes = new Set();
+        flowNodes.forEach(function (n) { allNodes.add(n.getAttribute('data-node')); });
+        return { focused: false, nodes: allNodes, edges: FLOW_PRIMARY_EDGES };
+      }
+
+      layoutFlow = function (focusId, presetId) {
+        if (!flowPanel || !flowEdgesLayer) return;
+        var res = computeFlowActive(focusId, presetId);
+        var coords = {};
+
+        flowPresetBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', (!focusId && btn.getAttribute('data-flow-preset') === (presetId || 'all')) ? 'true' : 'false');
+        });
+
+        for (var col = 0; col < 4; col++) {
+          var colItems = flowNodes.filter(function (n) {
+            return Number(n.getAttribute('data-col')) === col;
+          });
+          colItems.sort(function (a, b) {
+            var ida = a.getAttribute('data-node');
+            var idb = b.getAttribute('data-node');
+            if (res.focused) {
+              var aOn = res.nodes.has(ida) ? 0 : 1;
+              var bOn = res.nodes.has(idb) ? 0 : 1;
+              if (aOn !== bOn) return aOn - bOn;
+            }
+            return (COL_DEFAULT_Y[col][ida] || 0) - (COL_DEFAULT_Y[col][idb] || 0);
+          });
+
+          colItems.forEach(function (node, slotIdx) {
+            var id = node.getAttribute('data-node');
+            var x = COL_X[col];
+            var y = res.focused ? COL_SLOTS[slotIdx] : COL_DEFAULT_Y[col][id];
+            node.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+            coords[id] = { x: x, y: y };
+            node.classList.toggle('is-selected', Boolean(focusId && id === focusId));
+            node.classList.toggle('is-connected', Boolean(res.focused && res.nodes.has(id)));
           });
         }
-        var activeSet = new Set();
-        up.forEach(function (id) { activeSet.add(id); });
-        down.forEach(function (id) { activeSet.add(id); });
 
-        flowPanel.classList.add('has-focus');
-        flowNodes.forEach(function (n) {
-          var id = n.getAttribute('data-node');
-          n.classList.toggle('is-selected', id === startId);
-          n.classList.toggle('is-connected', activeSet.has(id));
+        flowPanel.classList.toggle('has-focus', res.focused);
+
+        while (flowEdgesLayer.firstChild) {
+          flowEdgesLayer.removeChild(flowEdgesLayer.firstChild);
+        }
+        res.edges.forEach(function (pair) {
+          var p1 = coords[pair[0]];
+          var p2 = coords[pair[1]];
+          if (!p1 || !p2) return;
+          var x1 = p1.x + 196;
+          var y1 = p1.y + 22;
+          var x2 = p2.x;
+          var y2 = p2.y + 22;
+          var mx = (x1 + x2) / 2;
+          var d = 'M ' + x1 + ',' + y1 + ' C ' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2;
+          var pathEl = document.createElementNS ? document.createElementNS(SVG_NS, 'path') : document.createElement('path');
+          pathEl.setAttribute('class', res.focused ? 'flow-edge is-connected' : 'flow-edge');
+          pathEl.setAttribute('data-from', pair[0]);
+          pathEl.setAttribute('data-to', pair[1]);
+          pathEl.setAttribute('d', d);
+          flowEdgesLayer.appendChild(pathEl);
         });
-        flowEdges.forEach(function (e) {
-          var f = e.getAttribute('data-from');
-          var t = e.getAttribute('data-to');
-          var onPath = (up.has(f) && up.has(t)) || (down.has(f) && down.has(t));
-          e.classList.toggle('is-connected', onPath);
-        });
+
         var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
-        setReadout(flowReadout, vz.flow[startId] || '', false);
-      }
+        if (focusId && vz.flow.nodes[focusId]) {
+          setReadout(flowReadout, vz.flow.nodes[focusId], false);
+        } else if (presetId && presetId !== 'all' && vz.flow.presets[presetId]) {
+          setReadout(flowReadout, vz.flow.presets[presetId], false);
+        } else {
+          var strs = getActiveStrings();
+          setReadout(flowReadout, currentLang === 'en' ? EN_CACHE.text.flowDefault : strs.flowDefault, true);
+        }
+      };
 
       flowNodes.forEach(function (node) {
         var nid = node.getAttribute('data-node');
-        node.addEventListener('mouseenter', function () { traceFlow(nid); });
-        node.addEventListener('focus', function () { traceFlow(nid); });
-        node.addEventListener('mouseleave', function () { traceFlow(activeFlowNode); });
+        node.addEventListener('mouseenter', function () {
+          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset);
+        });
+        node.addEventListener('focus', function () {
+          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset);
+        });
+        node.addEventListener('mouseleave', function () {
+          layoutFlow(activeFlowNode, activeFlowPreset);
+        });
         node.addEventListener('click', function () {
           activeFlowNode = activeFlowNode === nid ? null : nid;
-          traceFlow(activeFlowNode);
+          layoutFlow(activeFlowNode, activeFlowPreset);
         });
         node.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); node.click(); }
         });
       });
 
-      // Geek DNA Word Cloud interactions
-      var cloudPanel = document.querySelector('.viz-cloud');
-      var cloudWords = Array.prototype.slice.call(document.querySelectorAll('.cloud-word'));
-      var cloudReadout = document.getElementById('cloud-readout');
-
-      function focusCloud(wordId) {
-        if (!cloudPanel) return;
-        if (!wordId) {
-          cloudPanel.classList.remove('has-focus');
-          cloudWords.forEach(function (w) { w.classList.remove('is-active'); });
-          var strs = getActiveStrings();
-          setReadout(cloudReadout, (currentLang === 'en' ? EN_CACHE.text.cloudDefault : strs.cloudDefault), true);
-          return;
-        }
-        cloudPanel.classList.add('has-focus');
-        cloudWords.forEach(function (w) {
-          w.classList.toggle('is-active', w.getAttribute('data-word') === wordId);
-        });
-        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
-        setReadout(cloudReadout, vz.cloud[wordId] || '', false);
-      }
-
-      cloudWords.forEach(function (w) {
-        var wid = w.getAttribute('data-word');
-        w.addEventListener('mouseenter', function () { focusCloud(wid); });
-        w.addEventListener('focus', function () { focusCloud(wid); });
-        w.addEventListener('mouseleave', function () { focusCloud(activeCloudWord); });
-        w.addEventListener('click', function () {
-          activeCloudWord = activeCloudWord === wid ? null : wid;
-          focusCloud(activeCloudWord);
-        });
-        w.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); w.click(); }
+      flowPresetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFlowNode = null;
+          activeFlowPreset = btn.getAttribute('data-flow-preset') || 'all';
+          layoutFlow(null, activeFlowPreset);
         });
       });
+
+      layoutFlow(null, 'all');
+
+      // Rich 28-term dynamic spiral-packed Word Cloud
+      var cloudPanel = document.querySelector('.viz-cloud');
+      var cloudSvg = document.getElementById('cloud-svg');
+      var cloudCatBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cloud-cat]'));
+      var cloudReadout = document.getElementById('cloud-readout');
+
+      var CLOUD_META = [
+        { id: 'w1', cat: 'code', tier: 'a', size: 44, rot: 0 },
+        { id: 'w2', cat: 'code', tier: 'a', size: 36, rot: 0 },
+        { id: 'w3', cat: 'code', tier: 'a', size: 33, rot: 0 },
+        { id: 'w4', cat: 'hw', tier: 'b', size: 31, rot: -90 },
+        { id: 'w5', cat: 'code', tier: 'b', size: 29, rot: 0 },
+        { id: 'w6', cat: 'code', tier: 'a', size: 28, rot: 0 },
+        { id: 'w7', cat: 'life', tier: 'b', size: 27, rot: -90 },
+        { id: 'w8', cat: 'life', tier: 'a', size: 26, rot: 0 },
+        { id: 'w9', cat: 'hw', tier: 'b', size: 25, rot: 0 },
+        { id: 'w10', cat: 'hw', tier: 'b', size: 24, rot: -90 },
+        { id: 'w16', cat: 'code', tier: 'b', size: 22, rot: -90 },
+        { id: 'w11', cat: 'hw', tier: 'b', size: 21, rot: 0 },
+        { id: 'w14', cat: 'code', tier: 'a', size: 21, rot: 0 },
+        { id: 'w12', cat: 'hw', tier: 'b', size: 20, rot: 0 },
+        { id: 'w13', cat: 'hw', tier: 'b', size: 19, rot: 0 },
+        { id: 'w15', cat: 'hw', tier: 'b', size: 19, rot: 0 },
+        { id: 'w20', cat: 'code', tier: 'a', size: 18, rot: 0 },
+        { id: 'w17', cat: 'hw', tier: 'c', size: 17, rot: 0 },
+        { id: 'w18', cat: 'hw', tier: 'c', size: 17, rot: 0 },
+        { id: 'w19', cat: 'life', tier: 'c', size: 16, rot: 0 },
+        { id: 'w21', cat: 'code', tier: 'c', size: 16, rot: -90 },
+        { id: 'w22', cat: 'code', tier: 'c', size: 15, rot: 0 },
+        { id: 'w23', cat: 'code', tier: 'c', size: 15, rot: 0 },
+        { id: 'w24', cat: 'hw', tier: 'c', size: 15, rot: 0 },
+        { id: 'w25', cat: 'hw', tier: 'c', size: 14, rot: -90 },
+        { id: 'w26', cat: 'hw', tier: 'c', size: 14, rot: 0 },
+        { id: 'w27', cat: 'code', tier: 'c', size: 14, rot: 0 },
+        { id: 'w28', cat: 'life', tier: 'c', size: 14, rot: 0 }
+      ];
+
+      function syncCloudHighlight(hoverWordId) {
+        if (!cloudPanel || !cloudSvg) return;
+        var hasFilter = activeCloudCat !== 'all' || Boolean(hoverWordId || activeCloudWord);
+        cloudPanel.classList.toggle('has-focus', hasFilter);
+        cloudCatBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-cloud-cat') === activeCloudCat ? 'true' : 'false');
+        });
+        var els = Array.prototype.slice.call(cloudSvg.querySelectorAll('.cloud-word'));
+        var targetWord = hoverWordId || activeCloudWord;
+        els.forEach(function (el) {
+          var id = el.getAttribute('data-word');
+          var cat = el.getAttribute('data-cat');
+          var isHovered = id === targetWord;
+          var inCat = activeCloudCat === 'all' ? isHovered : (cat === activeCloudCat || isHovered);
+          el.classList.toggle('is-active', Boolean(inCat));
+          el.classList.toggle('is-hovered', Boolean(isHovered));
+        });
+        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
+        if (targetWord && vz.cloud[targetWord]) {
+          setReadout(cloudReadout, vz.cloud[targetWord].note, false);
+        } else {
+          var strs = getActiveStrings();
+          setReadout(cloudReadout, currentLang === 'en' ? EN_CACHE.text.cloudDefault : strs.cloudDefault, true);
+        }
+      }
+
+      packWordCloud = function () {
+        if (!cloudSvg) return;
+        var dict = (VIZ_I18N[currentLang] || VIZ_I18N.en).cloud;
+        while (cloudSvg.firstChild) {
+          cloudSvg.removeChild(cloudSvg.firstChild);
+        }
+        var W = 920, H = 310;
+        var cx = W / 2, cy = H / 2;
+        var placed = [];
+        var padX = 7, padY = 5;
+
+        function hits(box) {
+          if (box.x < 14 || box.y < 10 || (box.x + box.w) > (W - 14) || (box.y + box.h) > (H - 10)) return true;
+          for (var i = 0; i < placed.length; i++) {
+            var p = placed[i];
+            if (box.x - padX < p.x + p.w && box.x + box.w + padX > p.x &&
+                box.y - padY < p.y + p.h && box.y + box.h + padY > p.y) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        CLOUD_META.forEach(function (meta, idx) {
+          var item = dict[meta.id] || VIZ_I18N.en.cloud[meta.id];
+          if (!item) return;
+          var el = document.createElementNS ? document.createElementNS(SVG_NS, 'text') : document.createElement('text');
+          el.setAttribute('class', 'cloud-word cloud-tier-' + meta.tier);
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('role', 'button');
+          el.setAttribute('data-word', meta.id);
+          el.setAttribute('data-cat', meta.cat);
+          el.setAttribute('text-anchor', 'middle');
+          el.setAttribute('dominant-baseline', 'central');
+          el.setAttribute('font-size', String(meta.size));
+          el.textContent = item.label;
+          cloudSvg.appendChild(el);
+
+          var b;
+          if (typeof el.getBBox === 'function') {
+            b = el.getBBox();
+          } else {
+            var ew = item.label.length * meta.size * 0.62;
+            var eh = meta.size * 1.12;
+            b = { x: -ew / 2, y: -eh / 2, width: ew, height: eh };
+          }
+
+          var angles = meta.rot === -90 ? [-90, 0] : [0];
+          var finalX = cx, finalY = cy, finalRot = 0, finalBox = null;
+          for (var ai = 0; ai < angles.length && !finalBox; ai++) {
+            var rot = angles[ai];
+            var startTheta = (idx * 2.39996) % (Math.PI * 2);
+            for (var step = 0; step < 1800; step++) {
+              var theta = startTheta + step * 0.24;
+              var radius = step * 0.48;
+              var px = Math.round(cx + Math.cos(theta) * radius * 2.35);
+              var py = Math.round(cy + Math.sin(theta) * radius * 0.92);
+              var cand = rot === -90
+                ? { x: px + b.y, y: py - (b.x + b.width), w: b.height, h: b.width }
+                : { x: px + b.x, y: py + b.y, w: b.width, h: b.height };
+              if (!hits(cand)) {
+                finalX = px;
+                finalY = py;
+                finalRot = rot;
+                finalBox = cand;
+                break;
+              }
+            }
+          }
+          if (!finalBox) {
+            finalBox = { x: finalX + b.x, y: finalY + b.y, w: b.width, h: b.height };
+          }
+          placed.push(finalBox);
+          el.setAttribute('transform', finalRot ? ('translate(' + finalX + ',' + finalY + ') rotate(' + finalRot + ')') : ('translate(' + finalX + ',' + finalY + ')'));
+
+          el.addEventListener('mouseenter', function () { syncCloudHighlight(meta.id); });
+          el.addEventListener('focus', function () { syncCloudHighlight(meta.id); });
+          el.addEventListener('mouseleave', function () { syncCloudHighlight(null); });
+          el.addEventListener('click', function () {
+            activeCloudWord = activeCloudWord === meta.id ? null : meta.id;
+            syncCloudHighlight(null);
+          });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+          });
+        });
+
+        syncCloudHighlight(null);
+      };
+
+      cloudCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var chosen = btn.getAttribute('data-cloud-cat') || 'all';
+          activeCloudCat = (chosen === activeCloudCat && chosen !== 'all') ? 'all' : chosen;
+          activeCloudWord = null;
+          syncCloudHighlight(null);
+        });
+      });
+
+      packWordCloud();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(packWordCloud).catch(function () {});
+      }
 
       // Project filtering
       var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.sw-filter-btn'));
