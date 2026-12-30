@@ -1511,13 +1511,22 @@
 
       .sw-stack-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
-        gap: 1.5rem 2rem;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 48rem) {
+        .sw-stack-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.15rem;
+        }
       }
 
       .sw-stack-col {
-        border-block-start: 1px solid var(--rule);
-        padding-block-start: 0.75rem;
+        border: 1px solid var(--rule);
+        border-block-start: 2px solid var(--strong-rule);
+        padding: 1rem 1.1rem;
+        background: var(--bg);
       }
 
       .sw-stack-col h3 {
@@ -1527,13 +1536,41 @@
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--accent);
-        margin-block-end: 0.45rem;
+        margin-block-end: 0.7rem;
+        padding-block-end: 0.5rem;
+        border-block-end: 1px solid var(--rule);
       }
 
-      .sw-stack-col p {
-        font-size: 0.86rem;
+      .sw-tech-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.42rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sw-tech-chip {
+        display: inline-flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        border: 1px solid var(--rule);
+        padding: 0.28rem 0.56rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
         color: var(--ink);
-        line-height: 1.62;
+        font-weight: 500;
+        background: var(--bg);
+      }
+
+      .sw-tech-detail {
+        font-family: var(--font-mono);
+        font-size: 0.69rem;
+        font-weight: 400;
+        color: var(--muted);
+        border-inline-start: 1px solid var(--rule);
+        padding-inline-start: 0.38rem;
       }
 
       .sw-cert-grid {
@@ -1826,8 +1863,27 @@
 
         .sw-stack-col {
           flex: 1 1 46%;
+          padding: 6pt 8pt;
           break-inside: avoid;
           page-break-inside: avoid;
+        }
+
+        .sw-stack-col h3 {
+          margin-block-end: 4pt;
+          padding-block-end: 3pt;
+        }
+
+        .sw-tech-list {
+          gap: 3pt;
+        }
+
+        .sw-tech-chip {
+          padding: 1.5pt 4pt;
+          font-size: 7.4pt;
+        }
+
+        .sw-tech-detail {
+          font-size: 6.6pt;
         }
 
         .sw-cert-grid {
@@ -2710,25 +2766,69 @@
           <g class="flow-node" tabindex="0" role="button" data-node="out-deck" data-col="3" transform="translate(754,158)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutDeck">16-Slide MBR Decks</text></g>
           <g class="flow-node" tabindex="0" role="button" data-node="out-app" data-col="3" transform="translate(754,216)"><rect x="0" y="0" width="196" height="44" /><text x="98" y="26" text-anchor="middle" data-i18n="fnOutApp">20+ Ops Web Apps</text></g>
         </svg>
-        <div id="flow-readout" class="viz-readout is-idle" data-i18n="flowDefault">Click any node or track above to self-organize connected sources and outputs.</div>
+        <div id="flow-readout" class="viz-readout is-idle" data-i18n="flowDefault">Hover any node to trace connections; click a node or track above to organize.</div>
       </div>
 
       <div class="sw-stack-grid">
         <div class="sw-stack-col">
           <h3 data-i18n="stack1Title">BI, Modeling &amp; Real-Time Analytics</h3>
-          <p>Power BI (PBIP, PBIR, TMDL), DAX, Power Query M, ADOMD / TOM Automation, Power BI Custom Visuals SDK, Microsoft Fabric (Eventhouse KQL, Eventstream / Azure Event Hubs), Looker Studio, Tableau, Excel / Google Sheets</p>
+          <ul class="sw-tech-list">
+            <li class="sw-tech-chip">Power BI <span class="sw-tech-detail">PBIP · PBIR · TMDL</span></li>
+            <li class="sw-tech-chip">DAX</li>
+            <li class="sw-tech-chip">Power Query M</li>
+            <li class="sw-tech-chip">ADOMD / TOM</li>
+            <li class="sw-tech-chip">Power BI SDK <span class="sw-tech-detail">.pbiviz</span></li>
+            <li class="sw-tech-chip">Microsoft Fabric <span class="sw-tech-detail">Eventhouse KQL · Eventstream</span></li>
+            <li class="sw-tech-chip">Azure Event Hubs</li>
+            <li class="sw-tech-chip">Looker Studio</li>
+            <li class="sw-tech-chip">Tableau</li>
+            <li class="sw-tech-chip">Excel / Google Sheets</li>
+          </ul>
         </div>
         <div class="sw-stack-col">
           <h3 data-i18n="stack2Title">Data Pipelines, Forecasting &amp; Scripting</h3>
-          <p>SQL, BigQuery, PostgreSQL 16, SQLite, Python (pandas, SHAP, python-pptx), R, Google Apps Script (clasp, V8), Automated Testing (Node, unittest), Web Scraping, DBeaver</p>
+          <ul class="sw-tech-list">
+            <li class="sw-tech-chip">SQL</li>
+            <li class="sw-tech-chip">BigQuery</li>
+            <li class="sw-tech-chip">PostgreSQL 16</li>
+            <li class="sw-tech-chip">SQLite</li>
+            <li class="sw-tech-chip">Python <span class="sw-tech-detail">pandas · SHAP · python-pptx</span></li>
+            <li class="sw-tech-chip">R</li>
+            <li class="sw-tech-chip">Google Apps Script <span class="sw-tech-detail">clasp · V8</span></li>
+            <li class="sw-tech-chip">Automated Testing <span class="sw-tech-detail">Node · unittest</span></li>
+            <li class="sw-tech-chip">Web Scraping</li>
+            <li class="sw-tech-chip">DBeaver</li>
+          </ul>
         </div>
         <div class="sw-stack-col">
           <h3 data-i18n="stack3Title">Enterprise Integrations &amp; Ops Connectors</h3>
-          <p>Five9 (Supervisor SOAP API &amp; Scheduled Exports), Genesys Cloud API, Salesforce (Service Presence &amp; CRM), Microsoft Dynamics 365, SharePoint Online, Microsoft Teams, Google Workspace (Gmail, Drive, Slides, Forms, Google Chat Webhooks), Erlang C, Jira, Confluence, Slack</p>
+          <ul class="sw-tech-list">
+            <li class="sw-tech-chip">Five9 <span class="sw-tech-detail">Supervisor SOAP · Exports</span></li>
+            <li class="sw-tech-chip">Genesys Cloud API</li>
+            <li class="sw-tech-chip">Salesforce <span class="sw-tech-detail">Service Presence · CRM</span></li>
+            <li class="sw-tech-chip">Microsoft Dynamics 365</li>
+            <li class="sw-tech-chip">SharePoint Online</li>
+            <li class="sw-tech-chip">Microsoft Teams</li>
+            <li class="sw-tech-chip">Google Workspace <span class="sw-tech-detail">Gmail · Drive · Slides · Forms · Chat</span></li>
+            <li class="sw-tech-chip">Erlang C</li>
+            <li class="sw-tech-chip">Jira &amp; Confluence</li>
+            <li class="sw-tech-chip">Slack</li>
+          </ul>
         </div>
         <div class="sw-stack-col">
           <h3 data-i18n="stack4Title">Systems, Web &amp; Embedded Engineering</h3>
-          <p>TypeScript, Node.js, Rust (iroh QUIC, BLAKE3), C# / .NET 8 (WinForms, WebView2), Docker, HTML5 / CSS3, Electron, C++ (ESP32-S3, PlatformIO, Arduino), Raspberry Pi, PLC / TIA Portal</p>
+          <ul class="sw-tech-list">
+            <li class="sw-tech-chip">TypeScript</li>
+            <li class="sw-tech-chip">Node.js</li>
+            <li class="sw-tech-chip">Rust <span class="sw-tech-detail">iroh QUIC · BLAKE3</span></li>
+            <li class="sw-tech-chip">C# / .NET 8 <span class="sw-tech-detail">WinForms · WebView2</span></li>
+            <li class="sw-tech-chip">Docker</li>
+            <li class="sw-tech-chip">HTML5 / CSS3</li>
+            <li class="sw-tech-chip">Electron</li>
+            <li class="sw-tech-chip">C++ <span class="sw-tech-detail">ESP32-S3 · PlatformIO · Arduino</span></li>
+            <li class="sw-tech-chip">Raspberry Pi</li>
+            <li class="sw-tech-chip">PLCs <span class="sw-tech-detail">TIA Portal</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -2847,7 +2947,7 @@
             <button type="button" class="viz-reset-btn" data-cloud-cat="life" aria-pressed="false" data-i18n="cloudCatLife">Personal</button>
           </div>
         </div>
-        <svg id="cloud-svg" class="viz-svg viz-cloud-svg" viewBox="0 0 920 310" role="img" aria-label="Spiral-packed word cloud of software, hardware, and personal interests"></svg>
+        <svg id="cloud-svg" class="viz-svg viz-cloud-svg" viewBox="0 0 920 360" role="img" aria-label="Spiral-packed word cloud of software, hardware, and personal interests"></svg>
         <div id="cloud-readout" class="viz-readout is-idle" data-i18n="cloudDefault">Hover or select any topic to see how it shapes how I build.</div>
       </div>
     </section>
@@ -3068,7 +3168,7 @@
           fnOutTv: 'TVs de Piso 1080p em Direto',
           fnOutDeck: 'Decks MBR (16 Diapositivos)',
           fnOutApp: '20+ Apps Web Operacionais',
-          flowDefault: 'Clique em qualquer nó ou vista acima para organizar origens e entregas ligadas.',
+          flowDefault: 'Passe o rato por um nó para ver ligações; clique num nó ou vista acima para organizar.',
           secCertTitle: 'Credenciais',
           secInterestsTitle: 'Interesses',
           cloudTitle: 'Tecnologia & Pessoal',
@@ -3272,7 +3372,7 @@
           fnOutTv: 'TVs de Planta 1080p en Vivo',
           fnOutDeck: 'Decks MBR (16 Diapositivas)',
           fnOutApp: '20+ Apps Web Operativas',
-          flowDefault: 'Haga clic en un nodo o vista superior para organizar fuentes y entregas.',
+          flowDefault: 'Pase el ratón por un nodo para ver conexiones; haga clic en un nodo o vista para organizar.',
           secInterestsTitle: 'Intereses',
           cloudTitle: 'Tecnología y Personal',
           cloudCatAll: 'Todos',
@@ -3301,7 +3401,7 @@
           },
           flow: {
             presets: {
-              all: 'Click any node or track above to self-organize connected sources and outputs.',
+              all: 'Hover any node to trace connections; click a node or track above to organize.',
               telemetry: 'Telemetry Track: Five9 SOAP 35s queues -> Fabric Eventstream -> Eventhouse (KQL) -> 1080p Live Floor TVs & intra-day BI.',
               bi: 'BI & Forecasting Track: CRM + CCaaS + Workspace -> Python ETL & Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> Executive BI & 16-Slide MBR Decks.',
               apps: 'DatA Apps Track: Workspace & Client Portals -> Apps Script (clasp) & Python -> PostgreSQL 16 MVCC Core -> 20+ Ops Web Apps.'
@@ -3352,7 +3452,23 @@
             w25: { label: 'PLCs', note: 'PLCs: Industrial ladder logic and TIA Portal automation foundations from instrumentation engineering.' },
             w26: { label: 'Electronics', note: 'Electronics: Real-world instrumentation maintenance background at DOW Chemical industrial plants.' },
             w27: { label: 'CLI Tools', note: 'CLI Tools: clasp, gh, batch launch scripts, and headless automated checks that skip repetitive clicking.' },
-            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Local Wi-Fi deck scenes, Spotify audio hooks, and overlay servers (sDeck).' }
+            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Local Wi-Fi deck scenes, Spotify audio hooks, and overlay servers (sDeck).' },
+            w29: { label: 'OSINT', note: 'OSINT: Geospatial MapLibre feeds, passive RF/BLE capture, and SQLite/blockchain forensic pipelines.' },
+            w30: { label: 'MIT License', note: 'MIT License: Shipping focused open-source tools under permissive licensing with zero lock-in.' },
+            w31: { label: 'Post-Quantum', note: 'Post-Quantum: Hybrid post-quantum encryption (ML-KEM-1024 + AES-256-GCM) and forward-secure P2P transfers.' },
+            w32: { label: 'P2P Networks', note: 'P2P Networks: Direct peer-to-peer QUIC/TLS transports without central cloud relays.' },
+            w33: { label: 'Apps Script', note: 'Apps Script: clasp-versioned Google Workspace automation connecting SOAP APIs, Drive, Sheets, and Slides.' },
+            w34: { label: 'DAX & TMDL', note: 'DAX & TMDL: Source-controlled Power BI semantic layers with canonical measures and zero duplicate KPI logic.' },
+            w35: { label: 'KQL', note: 'KQL: Real-time Microsoft Fabric Eventhouse streaming telemetry queries.' },
+            w36: { label: 'Erlang-C', note: 'Erlang-C: Contact-center queueing math, SLA staffing curves, and WFM capacity modeling.' },
+            w37: { label: 'RF & BLE', note: 'RF & BLE: Passive wireless telemetry, spectrum capture, and USB-C serial logging on ESP32-S3.' },
+            w38: { label: 'Geospatial', note: 'Geospatial: Real-time MapLibre spatial layers, vessel/flight feeds, and local tile rendering.' },
+            w39: { label: 'Bitcoin Core', note: 'Bitcoin Core: Full-node indexing, Esplora API queries, and open blockchain forensic datasets.' },
+            w40: { label: 'Local-First', note: 'Local-First: Fast solo and offline-capable software backed by SQLite, JSONL, and Git Markdown without SaaS bloat.' },
+            w41: { label: 'SQLite', note: 'SQLite: Zero-config embedded relational storage for forensics, desktop utilities, and telemetry.' },
+            w42: { label: 'Firmware', note: 'Firmware: Embedded C++ (PlatformIO, TinyUSB MSC, UART) running directly on microcontrollers.' },
+            w43: { label: 'Discord Bots', note: 'Discord Bots: Python bots automating alerts, community workflows, and custom server utilities.' },
+            w44: { label: 'PowerShell', note: 'PowerShell: Reproducible Windows automation, one-click .bat runners, and automated CLI verification.' }
           }
         },
         pt: {
@@ -3372,7 +3488,7 @@
           },
           flow: {
             presets: {
-              all: 'Clique em qualquer nó ou vista acima para organizar origens e entregas ligadas.',
+              all: 'Passe o rato por um nó para ver ligações; clique num nó ou vista acima para organizar.',
               telemetry: 'Fluxo Telemetria: Filas Five9 SOAP 35s -> Fabric Eventstream -> Eventhouse (KQL) -> TVs de Piso 1080p & BI ao vivo.',
               bi: 'Fluxo BI & Previsão: CRM + CCaaS + Workspace -> Python ETL & Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> BI & Decks MBR.',
               apps: 'Fluxo Apps DatA: Workspace & Portais -> Apps Script (clasp) & Python -> PostgreSQL 16 MVCC Core -> 20+ Apps Operacionais.'
@@ -3423,7 +3539,23 @@
             w25: { label: 'PLCs', note: 'PLCs: Lógica industrial ladder e automação TIA Portal da formação em instrumentação.' },
             w26: { label: 'Eletrónica', note: 'Eletrónica: Experiência prática de manutenção de instrumentação industrial na DOW Chemical.' },
             w27: { label: 'Ferramentas CLI', note: 'Ferramentas CLI: clasp, gh, scripts batch e validações automáticas que dispensam cliques manuais.' },
-            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Controlo local de cenas por Wi-Fi, hooks Spotify e overlays no sDeck.' }
+            w28: { label: 'OBS & Streaming', note: 'OBS & Streaming: Controlo local de cenas por Wi-Fi, hooks Spotify e overlays no sDeck.' },
+            w29: { label: 'OSINT', note: 'OSINT: Mapas MapLibre geoespaciais, captura RF/BLE passiva e pipelines forenses em SQLite e blockchain.' },
+            w30: { label: 'Licença MIT', note: 'Licença MIT: Lançamento de ferramentas abertas e diretas sob licença permissiva sem dependência comercial.' },
+            w31: { label: 'Pós-Quântica', note: 'Criptografia Pós-Quântica: Cifragem híbrida ML-KEM-1024 + AES-256-GCM e transferências P2P seguras.' },
+            w32: { label: 'Redes P2P', note: 'Redes P2P: Transporte direto QUIC/TLS ponto a ponto sem servidores centrais na cloud.' },
+            w33: { label: 'Apps Script', note: 'Apps Script: Automação Google Workspace versionada em clasp a ligar APIs SOAP, Drive, Sheets e Slides.' },
+            w34: { label: 'DAX & TMDL', note: 'DAX & TMDL: Modelos semânticos Power BI sob controlo de versões com métricas canónicas sem duplicação.' },
+            w35: { label: 'KQL', note: 'KQL: Consultas de telemetria em tempo real no Microsoft Fabric Eventhouse.' },
+            w36: { label: 'Erlang-C', note: 'Erlang-C: Matemática de filas em contact center, curvas SLA e modelação de capacidade WFM.' },
+            w37: { label: 'RF & BLE', note: 'RF & BLE: Telemetria sem fios passiva, captura de espectro e registos série USB-C em ESP32-S3.' },
+            w38: { label: 'Geoespacial', note: 'Geoespacial: Camadas espaciais MapLibre ao vivo, tráfego marítimo/aéreo e mapas locais.' },
+            w39: { label: 'Bitcoin Core', note: 'Bitcoin Core: Indexação de nó completo, consultas Esplora API e análise aberta em cadeia.' },
+            w40: { label: 'Local-First', note: 'Local-First: Software rápido offline com SQLite, JSONL e Git Markdown sem peso de SaaS.' },
+            w41: { label: 'SQLite', note: 'SQLite: Armazenamento relacional embutido para análise forense, utilitários e telemetria.' },
+            w42: { label: 'Firmware', note: 'Firmware: C++ embebido (PlatformIO, TinyUSB MSC, UART) diretamente em microcontroladores.' },
+            w43: { label: 'Bots Discord', note: 'Bots Discord: Bots Python para alertas, fluxos operacionais e utilitários personalizados.' },
+            w44: { label: 'PowerShell', note: 'PowerShell: Automação reproduzível em Windows, scripts .bat de um clique e verificação CLI.' }
           }
         },
         es: {
@@ -3443,7 +3575,7 @@
           },
           flow: {
             presets: {
-              all: 'Haga clic en un nodo o vista superior para organizar fuentes y entregas.',
+              all: 'Pase el ratón por un nodo para ver conexiones; haga clic en un nodo o vista para organizar.',
               telemetry: 'Ruta Telemetría: Colas Five9 SOAP 35s -> Fabric Eventstream -> Eventhouse (KQL) -> TVs de Planta 1080p y BI en vivo.',
               bi: 'Ruta BI y Pronóstico: CRM + CCaaS + Workspace -> Python ETL y Apps Script -> Power BI (PBIP/TMDL) + BigQuery -> BI y Decks MBR.',
               apps: 'Ruta Apps DatA: Workspace y Portales -> Apps Script (clasp) y Python -> PostgreSQL 16 MVCC Core -> 20+ Apps Operativas.'
@@ -3481,7 +3613,7 @@
             w12: { label: 'Home Lab', note: 'Home Lab: Stacks Docker Compose, clústeres locales PostgreSQL 16 y sandboxes aislados.' },
             w13: { label: 'Hardware DIY', note: 'Hardware DIY: Integración directa entre placas USB-C serie y soldador con herramientas Python y SQLite.' },
             w14: { label: 'Código Abierto', note: 'Código Abierto: Publicación de utilidades concretas (sDeck, WinTaskIT, YTVLC) y estándares abiertos.' },
-            w15: { label: 'Docker', note: 'Docker: Contenedores reproducibles para fuentes geoespaciais, stacks BI y desarrollo local.' },
+            w15: { label: 'Docker', note: 'Docker: Contenedores reproducibles para fuentes geoespaciales, stacks BI y desarrollo local.' },
             w16: { label: 'SQL', note: 'SQL: BigQuery, esquemas PostgreSQL 16 MVCC, consultas en vivo KQL y pipelines SQLite.' },
             w17: { label: 'Raspberry Pi', note: 'Raspberry Pi: Nodos ARM siempre activos para recolección de telemetría y servicios ligeros.' },
             w18: { label: 'Telemetría', note: 'Telemetría: Colas de contact center cada 35s, feeds AIS/ADS-B y tramas serie RF.' },
@@ -3494,7 +3626,23 @@
             w25: { label: 'PLCs', note: 'PLCs: Lógica industrial ladder y automatización TIA Portal de la especialidad en instrumentación.' },
             w26: { label: 'Electrónica', note: 'Electrónica: Mantenimiento real de instrumentación industrial en plantas de DOW Chemical.' },
             w27: { label: 'Herramientas CLI', note: 'Herramientas CLI: clasp, gh, lanzadores batch y validaciones automáticas sin clics repetitivos.' },
-            w28: { label: 'OBS y Streaming', note: 'OBS y Streaming: Control de escenas por Wi-Fi local, audio Spotify y overlays en sDeck.' }
+            w28: { label: 'OBS y Streaming', note: 'OBS y Streaming: Control de escenas por Wi-Fi local, audio Spotify y overlays en sDeck.' },
+            w29: { label: 'OSINT', note: 'OSINT: Mapas MapLibre geoespaciales, captura RF/BLE pasiva y pipelines forenses en SQLite y blockchain.' },
+            w30: { label: 'Licencia MIT', note: 'Licencia MIT: Publicación de herramientas abiertas bajo licencia permisiva sin ataduras.' },
+            w31: { label: 'Poscuántica', note: 'Cifrado Poscuántico: Criptografía híbrida ML-KEM-1024 + AES-256-GCM en transferencias P2P.' },
+            w32: { label: 'Redes P2P', note: 'Redes P2P: Transporte directo QUIC/TLS punto a punto sin servidores intermedios en la nube.' },
+            w33: { label: 'Apps Script', note: 'Apps Script: Automatización Google Workspace con clasp conectando APIs SOAP, Drive, Sheets y Slides.' },
+            w34: { label: 'DAX y TMDL', note: 'DAX y TMDL: Modelos semánticos Power BI versionados con métricas únicas sin duplicar lógica.' },
+            w35: { label: 'KQL', note: 'KQL: Consultas de telemetría en vivo sobre Microsoft Fabric Eventhouse.' },
+            w36: { label: 'Erlang-C', note: 'Erlang-C: Teoría de colas para contact center, curvas SLA y dimensionamiento WFM.' },
+            w37: { label: 'RF y BLE', note: 'RF y BLE: Telemetría inalámbrica pasiva, captura de espectro y trazas serie USB-C en ESP32-S3.' },
+            w38: { label: 'Geoespacial', note: 'Geoespacial: Capas espaciales MapLibre en tiempo real, tráfico marítimo/aéreo y mapas locales.' },
+            w39: { label: 'Bitcoin Core', note: 'Bitcoin Core: Indexado de nodo completo, consultas Esplora API y analítica abierta on-chain.' },
+            w40: { label: 'Local-First', note: 'Local-First: Software ligero offline con SQLite, JSONL y Git Markdown sin sobrecarga SaaS.' },
+            w41: { label: 'SQLite', note: 'SQLite: Almacenamiento relacional embebido para análisis forense, utilidades y telemetría.' },
+            w42: { label: 'Firmware', note: 'Firmware: C++ embebido (PlatformIO, TinyUSB MSC, UART) directamente en microcontroladores.' },
+            w43: { label: 'Bots Discord', note: 'Bots Discord: Bots Python para alertas, flujos comunitarios y utilidades a medida.' },
+            w44: { label: 'PowerShell', note: 'PowerShell: Automatización reproducible en Windows, lanzadores .bat y verificación CLI.' }
           }
         }
       };
@@ -3875,41 +4023,55 @@
         return { focused: false, nodes: allNodes, edges: FLOW_PRIMARY_EDGES };
       }
 
-      layoutFlow = function (focusId, presetId) {
+      var currentNodeCoords = {};
+      flowNodes.forEach(function (node) {
+        var col = Number(node.getAttribute('data-col'));
+        var id = node.getAttribute('data-node');
+        currentNodeCoords[id] = { x: COL_X[col], y: (COL_DEFAULT_Y[col] && COL_DEFAULT_Y[col][id]) || 42 };
+      });
+
+      layoutFlow = function (focusId, presetId, reorder) {
         if (!flowPanel || !flowEdgesLayer) return;
         var res = computeFlowActive(focusId, presetId);
-        var coords = {};
+        var shouldReorder = reorder !== false || Object.keys(currentNodeCoords).length === 0;
 
         flowPresetBtns.forEach(function (btn) {
-          btn.setAttribute('aria-pressed', (!focusId && btn.getAttribute('data-flow-preset') === (presetId || 'all')) ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', (!activeFlowNode && btn.getAttribute('data-flow-preset') === (activeFlowPreset || 'all')) ? 'true' : 'false');
         });
 
-        for (var col = 0; col < 4; col++) {
-          var colItems = flowNodes.filter(function (n) {
-            return Number(n.getAttribute('data-col')) === col;
-          });
-          colItems.sort(function (a, b) {
-            var ida = a.getAttribute('data-node');
-            var idb = b.getAttribute('data-node');
-            if (res.focused) {
-              var aOn = res.nodes.has(ida) ? 0 : 1;
-              var bOn = res.nodes.has(idb) ? 0 : 1;
-              if (aOn !== bOn) return aOn - bOn;
-            }
-            return (COL_DEFAULT_Y[col][ida] || 0) - (COL_DEFAULT_Y[col][idb] || 0);
-          });
+        if (shouldReorder) {
+          for (var col = 0; col < 4; col++) {
+            var colItems = flowNodes.filter(function (n) {
+              return Number(n.getAttribute('data-col')) === col;
+            });
+            colItems.sort(function (a, b) {
+              var ida = a.getAttribute('data-node');
+              var idb = b.getAttribute('data-node');
+              if (res.focused) {
+                var aOn = res.nodes.has(ida) ? 0 : 1;
+                var bOn = res.nodes.has(idb) ? 0 : 1;
+                if (aOn !== bOn) return aOn - bOn;
+              }
+              return (COL_DEFAULT_Y[col][ida] || 0) - (COL_DEFAULT_Y[col][idb] || 0);
+            });
 
-          colItems.forEach(function (node, slotIdx) {
-            var id = node.getAttribute('data-node');
-            var x = COL_X[col];
-            var y = res.focused ? COL_SLOTS[slotIdx] : COL_DEFAULT_Y[col][id];
-            node.setAttribute('transform', 'translate(' + x + ',' + y + ')');
-            coords[id] = { x: x, y: y };
-            node.classList.toggle('is-selected', Boolean(focusId && id === focusId));
-            node.classList.toggle('is-connected', Boolean(res.focused && res.nodes.has(id)));
-          });
+            colItems.forEach(function (node, slotIdx) {
+              var id = node.getAttribute('data-node');
+              var x = COL_X[col];
+              var y = res.focused ? COL_SLOTS[slotIdx] : COL_DEFAULT_Y[col][id];
+              node.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+              currentNodeCoords[id] = { x: x, y: y };
+            });
+          }
         }
 
+        flowNodes.forEach(function (node) {
+          var id = node.getAttribute('data-node');
+          node.classList.toggle('is-selected', Boolean(focusId && id === focusId));
+          node.classList.toggle('is-connected', Boolean(res.focused && res.nodes.has(id)));
+        });
+
+        var coords = currentNodeCoords;
         flowPanel.classList.toggle('has-focus', res.focused);
 
         while (flowEdgesLayer.firstChild) {
@@ -3947,17 +4109,20 @@
       flowNodes.forEach(function (node) {
         var nid = node.getAttribute('data-node');
         node.addEventListener('mouseenter', function () {
-          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset);
+          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset, false);
         });
         node.addEventListener('focus', function () {
-          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset);
+          if (!activeFlowNode) layoutFlow(nid, activeFlowPreset, false);
         });
         node.addEventListener('mouseleave', function () {
-          layoutFlow(activeFlowNode, activeFlowPreset);
+          if (!activeFlowNode) layoutFlow(null, activeFlowPreset, false);
+        });
+        node.addEventListener('blur', function () {
+          if (!activeFlowNode) layoutFlow(null, activeFlowPreset, false);
         });
         node.addEventListener('click', function () {
           activeFlowNode = activeFlowNode === nid ? null : nid;
-          layoutFlow(activeFlowNode, activeFlowPreset);
+          layoutFlow(activeFlowNode, activeFlowPreset, true);
         });
         node.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); node.click(); }
@@ -3968,47 +4133,63 @@
         btn.addEventListener('click', function () {
           activeFlowNode = null;
           activeFlowPreset = btn.getAttribute('data-flow-preset') || 'all';
-          layoutFlow(null, activeFlowPreset);
+          layoutFlow(null, activeFlowPreset, true);
         });
       });
 
-      layoutFlow(null, 'all');
+      layoutFlow(null, 'all', true);
 
-      // Rich 28-term dynamic spiral-packed Word Cloud
+      // Rich 44-term dynamic spiral-packed Word Cloud
       var cloudPanel = document.querySelector('.viz-cloud');
       var cloudSvg = document.getElementById('cloud-svg');
       var cloudCatBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cloud-cat]'));
       var cloudReadout = document.getElementById('cloud-readout');
 
       var CLOUD_META = [
-        { id: 'w1', cat: 'code', tier: 'a', size: 44, rot: 0 },
-        { id: 'w2', cat: 'code', tier: 'a', size: 36, rot: 0 },
-        { id: 'w3', cat: 'code', tier: 'a', size: 33, rot: 0 },
-        { id: 'w4', cat: 'hw', tier: 'b', size: 31, rot: -90 },
-        { id: 'w5', cat: 'code', tier: 'b', size: 29, rot: 0 },
-        { id: 'w6', cat: 'code', tier: 'a', size: 28, rot: 0 },
-        { id: 'w7', cat: 'life', tier: 'b', size: 27, rot: -90 },
-        { id: 'w8', cat: 'life', tier: 'a', size: 26, rot: 0 },
-        { id: 'w9', cat: 'hw', tier: 'b', size: 25, rot: 0 },
-        { id: 'w10', cat: 'hw', tier: 'b', size: 24, rot: -90 },
-        { id: 'w16', cat: 'code', tier: 'b', size: 22, rot: -90 },
-        { id: 'w11', cat: 'hw', tier: 'b', size: 21, rot: 0 },
+        { id: 'w1', cat: 'code', tier: 'a', size: 40, rot: 0 },
+        { id: 'w2', cat: 'code', tier: 'a', size: 33, rot: 0 },
+        { id: 'w3', cat: 'code', tier: 'a', size: 30, rot: 0 },
+        { id: 'w4', cat: 'hw', tier: 'b', size: 28, rot: -90 },
+        { id: 'w5', cat: 'code', tier: 'b', size: 27, rot: 0 },
+        { id: 'w29', cat: 'hw', tier: 'a', size: 27, rot: 0 },
+        { id: 'w6', cat: 'code', tier: 'a', size: 26, rot: 0 },
+        { id: 'w7', cat: 'life', tier: 'b', size: 25, rot: -90 },
+        { id: 'w8', cat: 'life', tier: 'a', size: 24, rot: 0 },
+        { id: 'w9', cat: 'hw', tier: 'b', size: 23, rot: 0 },
+        { id: 'w10', cat: 'hw', tier: 'b', size: 22, rot: -90 },
+        { id: 'w16', cat: 'code', tier: 'b', size: 21, rot: -90 },
         { id: 'w14', cat: 'code', tier: 'a', size: 21, rot: 0 },
-        { id: 'w12', cat: 'hw', tier: 'b', size: 20, rot: 0 },
-        { id: 'w13', cat: 'hw', tier: 'b', size: 19, rot: 0 },
-        { id: 'w15', cat: 'hw', tier: 'b', size: 19, rot: 0 },
+        { id: 'w30', cat: 'code', tier: 'a', size: 21, rot: 0 },
+        { id: 'w11', cat: 'hw', tier: 'b', size: 20, rot: 0 },
+        { id: 'w12', cat: 'hw', tier: 'b', size: 19, rot: 0 },
+        { id: 'w13', cat: 'hw', tier: 'b', size: 18, rot: 0 },
+        { id: 'w15', cat: 'hw', tier: 'b', size: 18, rot: 0 },
         { id: 'w20', cat: 'code', tier: 'a', size: 18, rot: 0 },
-        { id: 'w17', cat: 'hw', tier: 'c', size: 17, rot: 0 },
-        { id: 'w18', cat: 'hw', tier: 'c', size: 17, rot: 0 },
-        { id: 'w19', cat: 'life', tier: 'c', size: 16, rot: 0 },
+        { id: 'w31', cat: 'code', tier: 'b', size: 18, rot: 0 },
+        { id: 'w32', cat: 'hw', tier: 'b', size: 17, rot: 0 },
+        { id: 'w33', cat: 'code', tier: 'b', size: 17, rot: 0 },
+        { id: 'w34', cat: 'code', tier: 'b', size: 17, rot: 0 },
+        { id: 'w40', cat: 'life', tier: 'b', size: 17, rot: 0 },
+        { id: 'w17', cat: 'hw', tier: 'c', size: 16, rot: 0 },
+        { id: 'w18', cat: 'hw', tier: 'c', size: 16, rot: 0 },
         { id: 'w21', cat: 'code', tier: 'c', size: 16, rot: -90 },
+        { id: 'w35', cat: 'code', tier: 'c', size: 16, rot: -90 },
+        { id: 'w36', cat: 'code', tier: 'c', size: 16, rot: 0 },
+        { id: 'w37', cat: 'hw', tier: 'c', size: 16, rot: -90 },
+        { id: 'w19', cat: 'life', tier: 'c', size: 15, rot: 0 },
         { id: 'w22', cat: 'code', tier: 'c', size: 15, rot: 0 },
         { id: 'w23', cat: 'code', tier: 'c', size: 15, rot: 0 },
-        { id: 'w24', cat: 'hw', tier: 'c', size: 15, rot: 0 },
+        { id: 'w38', cat: 'hw', tier: 'c', size: 15, rot: 0 },
+        { id: 'w39', cat: 'code', tier: 'c', size: 15, rot: 0 },
+        { id: 'w41', cat: 'code', tier: 'c', size: 15, rot: -90 },
+        { id: 'w42', cat: 'hw', tier: 'c', size: 15, rot: 0 },
+        { id: 'w24', cat: 'hw', tier: 'c', size: 14, rot: 0 },
         { id: 'w25', cat: 'hw', tier: 'c', size: 14, rot: -90 },
         { id: 'w26', cat: 'hw', tier: 'c', size: 14, rot: 0 },
         { id: 'w27', cat: 'code', tier: 'c', size: 14, rot: 0 },
-        { id: 'w28', cat: 'life', tier: 'c', size: 14, rot: 0 }
+        { id: 'w28', cat: 'life', tier: 'c', size: 14, rot: 0 },
+        { id: 'w43', cat: 'life', tier: 'c', size: 14, rot: 0 },
+        { id: 'w44', cat: 'code', tier: 'c', size: 13, rot: 0 }
       ];
 
       function syncCloudHighlight(hoverWordId) {
@@ -4043,10 +4224,10 @@
         while (cloudSvg.firstChild) {
           cloudSvg.removeChild(cloudSvg.firstChild);
         }
-        var W = 920, H = 310;
+        var W = 920, H = 360;
         var cx = W / 2, cy = H / 2;
         var placed = [];
-        var padX = 7, padY = 5;
+        var padX = 6, padY = 4;
 
         function hits(box) {
           if (box.x < 14 || box.y < 10 || (box.x + box.w) > (W - 14) || (box.y + box.h) > (H - 10)) return true;
@@ -4089,11 +4270,11 @@
           for (var ai = 0; ai < angles.length && !finalBox; ai++) {
             var rot = angles[ai];
             var startTheta = (idx * 2.39996) % (Math.PI * 2);
-            for (var step = 0; step < 1800; step++) {
+            for (var step = 0; step < 2600; step++) {
               var theta = startTheta + step * 0.24;
-              var radius = step * 0.48;
-              var px = Math.round(cx + Math.cos(theta) * radius * 2.35);
-              var py = Math.round(cy + Math.sin(theta) * radius * 0.92);
+              var radius = step * 0.42;
+              var px = Math.round(cx + Math.cos(theta) * radius * 2.25);
+              var py = Math.round(cy + Math.sin(theta) * radius * 0.96);
               var cand = rot === -90
                 ? { x: px + b.y, y: py - (b.x + b.width), w: b.height, h: b.width }
                 : { x: px + b.x, y: py + b.y, w: b.width, h: b.height };
