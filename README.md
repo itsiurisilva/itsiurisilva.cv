@@ -4,7 +4,7 @@ Static single-page Curriculum Vitae and engineering portfolio hosted on GitHub P
 
 ## Design & Architecture
 
-- **Swiss Index Layout (Palette A — Graphite & Cobalt):** Crisp white ground (`#FFFFFF`), graphite ink (`#0D1117`), and cobalt accent (`#0F4C81`), with automatic OS light/dark detection and a manual 2-state override toggle (`meta[name="color-scheme"]`).
+- **Swiss Index Layout (Palette A — Graphite & Cobalt):** Crisp white ground (`#FFFFFF`), graphite ink (`#0D1117`), and cobalt accent (`#0F4C81`), defaulting to light mode with a persistent manual light/dark toggle (`meta[name="color-scheme"]`).
 - **Multilingual (`EN / PT / ES`):** Top-bar language switcher supporting English (`en`), European Portuguese (`pt-PT`, `?lang=pt`), and Spanish (`es`, `?lang=es`) persisted in `localStorage['cv-lang']`.
 - **19-Build Flagship Suite & Curated Portfolio:** Features the 19-repository `DatA by MrDatA` suite across 4 architectural domains alongside custom Power BI SDK visuals, OSINT & hardware telemetry research, open-source repositories, and systems tooling.
 - **A4 Print-to-PDF:** Clicking **Download CV (PDF)** or pressing `Ctrl+P` triggers `@media print` rules that expand technical `<details>` blocks, display all projects, hide screen-only controls, and format a clean A4 layout.

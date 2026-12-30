@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <script>
     try {
-      var savedScheme = localStorage.getItem('color-scheme');
-      if (savedScheme === 'light' || savedScheme === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-        document.documentElement.dataset.colorScheme = savedScheme;
+      if (localStorage.getItem('color-scheme') === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+        document.documentElement.dataset.colorScheme = 'dark';
       }
     } catch (_) {}
   </script>
@@ -205,7 +204,7 @@
 
     @layer base {
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         --bg: #FFFFFF;
         --surface-hover: #F4F5F7;
         --ink: #0D1117;
@@ -221,21 +220,6 @@
         --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-color-scheme="light"]) {
-          --bg: #0D1015;
-          --surface-hover: #151A22;
-          --ink: #F3F4F6;
-          --muted: #9CA3AF;
-          --rule: #252C37;
-          --strong-rule: #F3F4F6;
-          --accent: #66A3E0;
-          --accent-rule: #66A3E0;
-          --btn-bg: #F3F4F6;
-          --btn-ink: #0D1015;
-        }
-      }
-
       :root:has(> head > meta[name="color-scheme"][content="dark"]),
       :root[data-color-scheme="dark"] {
         color-scheme: dark;
@@ -249,21 +233,6 @@
         --accent-rule: #66A3E0;
         --btn-bg: #F3F4F6;
         --btn-ink: #0D1015;
-      }
-
-      :root:has(> head > meta[name="color-scheme"][content="light"]),
-      :root[data-color-scheme="light"] {
-        color-scheme: light;
-        --bg: #FFFFFF;
-        --surface-hover: #F4F5F7;
-        --ink: #0D1117;
-        --muted: #4B5563;
-        --rule: #D8DDE4;
-        --strong-rule: #0D1117;
-        --accent: #0F4C81;
-        --accent-rule: #0F4C81;
-        --btn-bg: #0D1117;
-        --btn-ink: #FFFFFF;
       }
 
       html {
@@ -2404,44 +2373,34 @@
         return currentLang === 'en' ? EN_CACHE : I18N[currentLang];
       }
 
-      // Color scheme toggle (2-state Modern Web Guidance pattern)
+      // Color scheme toggle (light default with explicit dark override)
       var metaScheme = document.querySelector('meta[name="color-scheme"]');
       var themeBtn = document.getElementById('theme-toggle');
       var sunIcon = document.getElementById('theme-icon-sun');
       var moonIcon = document.getElementById('theme-icon-moon');
-      var mqlDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-      function getSystemScheme() {
-        return mqlDark && mqlDark.matches ? 'dark' : 'light';
-      }
 
       function getStoredScheme() {
         try {
-          var v = localStorage.getItem('color-scheme');
-          return v === 'light' || v === 'dark' ? v : null;
+          return localStorage.getItem('color-scheme') === 'dark' ? 'dark' : 'light';
         } catch (_) {
-          return null;
+          return 'light';
         }
       }
 
-      function getRenderedScheme() {
-        return getStoredScheme() || getSystemScheme();
-      }
+      var currentScheme = getStoredScheme();
 
       function syncThemeUI() {
-        var stored = getStoredScheme();
-        var rendered = stored || getSystemScheme();
+        var isDark = currentScheme === 'dark';
         var strs = getActiveStrings();
         if (metaScheme) {
-          metaScheme.content = stored || 'light dark';
+          metaScheme.content = currentScheme;
         }
-        if (stored) {
-          document.documentElement.dataset.colorScheme = stored;
+        if (isDark) {
+          document.documentElement.dataset.colorScheme = 'dark';
         } else {
           delete document.documentElement.dataset.colorScheme;
         }
         if (sunIcon && moonIcon && themeBtn) {
-          var isDark = rendered === 'dark';
           sunIcon.hidden = !isDark;
           moonIcon.hidden = isDark;
           var label = isDark ? strs.switchToLight : strs.switchToDark;
@@ -2509,34 +2468,27 @@
 
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
-          var current = getRenderedScheme();
-          var target = current === 'dark' ? 'light' : 'dark';
-          var sys = getSystemScheme();
+          currentScheme = currentScheme === 'dark' ? 'light' : 'dark';
           try {
-            if (target === sys) {
-              localStorage.removeItem('color-scheme');
+            if (currentScheme === 'dark') {
+              localStorage.setItem('color-scheme', 'dark');
             } else {
-              localStorage.setItem('color-scheme', target);
+              localStorage.removeItem('color-scheme');
             }
-          } catch (_) {
-            document.documentElement.dataset.colorScheme = target;
-          }
+          } catch (_) {}
           syncThemeUI();
         });
       }
 
       window.addEventListener('storage', function (e) {
         if (e.key === 'color-scheme' || e.key === null) {
+          currentScheme = getStoredScheme();
           syncThemeUI();
         }
         if (e.key === 'cv-lang' || e.key === null) {
           applyLanguage(getInitialLang(), false);
         }
       });
-
-      if (mqlDark && mqlDark.addEventListener) {
-        mqlDark.addEventListener('change', syncThemeUI);
-      }
 
       // Initialize theme and language
       applyLanguage(getInitialLang(), false);
