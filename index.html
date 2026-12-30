@@ -333,7 +333,7 @@
       }
 
       .sw-wrap {
-        max-inline-size: 64rem;
+        max-inline-size: 72rem;
         margin-inline: auto;
         padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
       }
@@ -374,10 +374,10 @@
         gap: 2rem;
       }
 
-      @media (min-width: 48rem) {
+      @media (min-width: 58rem) {
         .sw-hero-rule {
-          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-          gap: 2.5rem;
+          grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+          gap: 2rem;
           align-items: start;
         }
       }
@@ -518,6 +518,59 @@
         opacity: 0.88;
       }
 
+      .sw-hero-left {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .sw-ascii-wrap {
+        display: flex;
+        align-items: stretch;
+        max-inline-size: 112px;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      @media (min-width: 36rem) {
+        .sw-hero-left {
+          grid-template-columns: 158px minmax(0, 1fr);
+          gap: 1.25rem;
+          align-items: stretch;
+        }
+
+        .sw-ascii-wrap {
+          max-inline-size: none;
+        }
+      }
+
+      .sw-ascii-portrait {
+        width: 100%;
+        height: 100%;
+        display: block;
+        font-family: var(--font-mono);
+        fill: var(--ink);
+      }
+
+      .sw-ascii-portrait text {
+        font-family: var(--font-mono);
+        white-space: pre;
+      }
+
+      .ascii-layer-dark {
+        display: none;
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .ascii-layer-light,
+      :root[data-color-scheme="dark"] .ascii-layer-light {
+        display: none;
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .ascii-layer-dark,
+      :root[data-color-scheme="dark"] .ascii-layer-dark {
+        display: inline;
+      }
+
       .sw-h1 {
         font-family: var(--font-display);
         font-size: clamp(2.35rem, 1.5rem + 2.8vw, 3.6rem);
@@ -558,7 +611,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.85rem 1.35rem;
+        gap: 0.65rem 1.05rem;
       }
 
       .sw-link {
@@ -606,7 +659,7 @@
 
       .sw-ledger-val {
         font-family: var(--font-display);
-        font-size: 1.22rem;
+        font-size: clamp(1.02rem, 0.92rem + 0.35vw, 1.15rem);
         font-weight: 700;
         color: var(--ink);
         text-align: end;
@@ -1196,8 +1249,24 @@
           padding-block-start: 8pt;
         }
 
-        .sw-hero-rule > div:first-child {
-          flex: 1 1 60%;
+        .sw-hero-left {
+          display: flex;
+          align-items: flex-start;
+          gap: 12pt;
+          flex: 1 1 62%;
+        }
+
+        .sw-ascii-wrap {
+          flex: 0 0 88pt;
+          max-inline-size: none;
+        }
+
+        .ascii-layer-light {
+          display: inline !important;
+        }
+
+        .ascii-layer-dark {
+          display: none !important;
         }
 
         .sw-ledger {
@@ -1408,37 +1477,195 @@
   <main id="main-content">
     <header id="top" class="sw-wrap sw-hero">
       <div class="sw-hero-rule">
-        <div>
-          <h1 class="sw-h1">Iuri Silva</h1>
-          <p class="sw-role" data-i18n="heroRole">Data Solutions Developer (Lazy by default, so I automate everything)</p>
-          <p class="sw-prose" data-i18n="heroIntro1">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
-          <p class="sw-prose" data-i18n="heroIntro2">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
-          <p class="sw-meta-line" data-i18n="heroMeta">Konecta Iberia · POC (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
-          <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Setúbal, Portugal</p>
-          <div class="sw-actions">
-            <button type="button" id="hero-pdf-btn" class="sw-btn-primary">
-              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span data-i18n="heroPdf">Download CV (PDF)</span>
-            </button>
-            <button type="button" id="copy-email-btn" class="sw-link">
-              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="1"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span data-i18n="copyEmail">Copy email</span>
-            </button>
-            <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
-              <span>LinkedIn</span>
-              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-            <a class="sw-link" href="https://github.com/itsiurisilva" target="_blank" rel="noopener">
-              <span>GitHub</span>
-              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
+        <div class="sw-hero-left">
+          <div class="sw-ascii-wrap" aria-hidden="true">
+            <svg class="sw-ascii-portrait" viewBox="0 0 300 740" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+              <g class="ascii-layer-light" font-size="10" font-weight="500" xml:space="preserve">
+                <text x="0" y="8.5">-====---=---</text>
+                <text x="0" y="18.5">-========------</text>
+                <text x="0" y="28.5">-=========---------</text>
+                <text x="0" y="38.5">-======---------------</text>
+                <text x="0" y="48.5">:=-----------------------</text>
+                <text x="0" y="58.5">:--------------------------</text>
+                <text x="0" y="68.5">:----------------------------</text>
+                <text x="0" y="78.5">:------------------------------</text>
+                <text x="0" y="88.5">:-----------:-:::::::::---------</text>
+                <text x="0" y="98.5">:--------::::::::::::::::::::-----</text>
+                <text x="0" y="108.5">:-------::::::::::::::::::::::::---</text>
+                <text x="0" y="118.5">:------:::::::::::::::::::.::::::----</text>
+                <text x="0" y="128.5">:-----::::::::::::::::.........::::---</text>
+                <text x="0" y="138.5">:----:::::::::::::::::...........:::--</text>
+                <text x="0" y="148.5">:----::::::::::::::::.............:::--</text>
+                <text x="0" y="158.5">:-----:::::::::::::::...............::-</text>
+                <text x="0" y="168.5">:-------::::::::::::::::..:..........:--</text>
+                <text x="0" y="178.5">:------------:::::::::::::::.........::-</text>
+                <text x="0" y="188.5">:--------------:::::::::::::........:::--</text>
+                <text x="0" y="198.5">:--------------::::::::::::::.......::::-</text>
+                <text x="0" y="208.5">:-------------::::::::::::::::::....::::-</text>
+                <text x="0" y="218.5">:----------:::::::::::::::::::::..::::::-</text>
+                <text x="0" y="228.5">:----------:::::::::::::::::::::.:::::::-</text>
+                <text x="0" y="238.5">:----------:::::::::::::::::::::::::::::-</text>
+                <text x="0" y="248.5">:-----------::::::::::::::::::::::::::---</text>
+                <text x="0" y="258.5">:-------------:::::::::::::::::::::::::--</text>
+                <text x="0" y="268.5">:-------------:----:-:::::...::::::::::--</text>
+                <text x="0" y="278.5">:=========+===++++++++**++=-...:::::::::-</text>
+                <text x="0" y="288.5">-==+++**+###%%@@%%%%%%%%%##*+-:.::::::-:-</text>
+                <text x="0" y="298.5">-+++#####%%@@@@@@@@@@@%#######*-:::.:--:-</text>
+                <text x="0" y="308.5">:=+**###%%%%%%%%%#**++=====++***-.:.:-::-</text>
+                <text x="0" y="318.5">:-=+*######%%##***+++++==---=--=-:..:::.-</text>
+                <text x="0" y="328.5">::-=+*##%%%%%@@@@@@%%*+**+=-----::...::.=-----</text>
+                <text x="0" y="338.5">.::-=***##%%%**@@@@@@%%***#+----::...:::=-:::-</text>
+                <text x="0" y="348.5">::.:-++++*###**#%%#%#+%%%%##+---::...::.::-*#--</text>
+                <text x="0" y="358.5">..::--=++*****++++===-----++==--::...:::-::++--</text>
+                <text x="0" y="368.5">..:::---=++**#****++====--::::::::.:.:::::.=+--</text>
+                <text x="0" y="378.5">...::::----==+++++++++=----::::::.....-:...-+-</text>
+                <text x="0" y="388.5">...::::::-:-----=--------:::::::...::.++=-::=-</text>
+                <text x="0" y="398.5">...::::::::-::::-------:::::::::...::.+*+=-:-</text>
+                <text x="0" y="408.5">.:...::::::-:::::::-::::::::::::..::::.+++---</text>
+                <text x="0" y="418.5">......:::-----:---::::::::...:....::::.-+=--</text>
+                <text x="0" y="428.5">:::::....:==-----:::::::::......:::::::-+=:-</text>
+                <text x="0" y="438.5">:--==-::..====----:::::::......:::::::=-::--</text>
+                <text x="0" y="448.5">-+%@%#*=--=-====----::::::::.:::::::::-:.:--</text>
+                <text x="0" y="458.5">-++++##+-----=====---:::::::::::::::::-:::.-</text>
+                <text x="0" y="468.5">-=++==-::::----====---::::::::::::::.=+*#:.-</text>
+                <text x="0" y="478.5">=*##*+=--:-:----====--:::::::::::::::--%@=--</text>
+                <text x="0" y="488.5">+%%%%**++==-------===--:::::::::::::::-=+--</text>
+                <text x="0" y="498.5">=*#%@%###**+======-===--::::::::::::-=----</text>
+                <text x="0" y="508.5">:--+***##***#####*+===--::::-::::::-- --</text>
+                <text x="0" y="518.5">=**+++++===+#%%%%##*==---:::-::::::-</text>
+                <text x="0" y="528.5">+##%%%#####**#%%%%%%*=--::::-:::::--</text>
+                <text x="0" y="538.5">-=++=====+*##*######+---::::-:::::-</text>
+                <text x="0" y="548.5">-----::::::::-===++=---::::::::::--</text>
+                <text x="0" y="558.5">-+===-----:::-----===---:::::::::-</text>
+                <text x="0" y="568.5">=*++===----::::----===----:::::::-</text>
+                <text x="0" y="578.5">+*##*+==---::::----===----:::::---</text>
+                <text x="0" y="588.5">+**++=------------=----------:-=-</text>
+                <text x="0" y="598.5">=+==------------===-----------=:-</text>
+                <text x="0" y="608.5">=+------:::::--=======------+=-:-</text>
+                <text x="0" y="618.5">=+==--::::-:--===+*+==----=+=:::-</text>
+                <text x="0" y="628.5">=*+==---:-----=+*+**+==-=++-::::-</text>
+                <text x="0" y="638.5">+*++++==-=====++*#***++++=-:::::-</text>
+                <text x="0" y="648.5">+#****+++*+++***##*#***=---:::::-</text>
+                <text x="0" y="658.5">+%#%##*##****##%%##%*+-----:::::-</text>
+                <text x="0" y="668.5">*%%%%##%%#%%%%%%@@#+===----:::::-</text>
+                <text x="0" y="678.5">*@@@@@@@%@@@@@@@%*====-----:::::--</text>
+                <text x="0" y="688.5">*@@@@@@@@@@@@@%++=====----:::::::--</text>
+                <text x="0" y="698.5">*@@@@@@@@@@@%*+=====------:::::::.--++=</text>
+                <text x="0" y="708.5">*@@@@@@@%#++========------:::::::::::*@#</text>
+                <text x="0" y="718.5">*%###***+===--====---=----:::::::::::.=@-</text>
+                <text x="0" y="728.5">:=-*++++===------=--+=----::::::::::::-%+</text>
+                <text x="0" y="738.5">   =====-----:------:::::::::::::...::=#**+</text>
+              </g>
+              <g class="ascii-layer-dark" font-size="10" font-weight="500" xml:space="preserve">
+                <text x="0" y="8.5">.::------:::</text>
+                <text x="0" y="18.5">:--========+==:</text>
+                <text x="0" y="28.5">:---========++++=-:</text>
+                <text x="0" y="38.5">:==============+++++=:</text>
+                <text x="0" y="48.5">-=====+++++++++++++++++-:</text>
+                <text x="0" y="58.5">-=====+++++++++++++++++++=:</text>
+                <text x="0" y="68.5">-====++++++++++++++++++++++=:</text>
+                <text x="0" y="78.5">-++++++++++++++++++++++++++++-:</text>
+                <text x="0" y="88.5">-=+++++++++++++++++++++++++++++-</text>
+                <text x="0" y="98.5">-++++++++++**+*************+++++=-</text>
+                <text x="0" y="108.5">-+++++++++++*******************+++=</text>
+                <text x="0" y="118.5">-+++++++++++***********####******+=*:</text>
+                <text x="0" y="128.5">-++++++++++***********#########***+=#:</text>
+                <text x="0" y="138.5">-++++++++***********#############***+*</text>
+                <text x="0" y="148.5">-++++++*****+******###############*#+*-</text>
+                <text x="0" y="158.5">-++++++*****+*******#################++</text>
+                <text x="0" y="168.5">-++++++++++++*********###############**:</text>
+                <text x="0" y="178.5">-+++++++++++++**********#*############*+</text>
+                <text x="0" y="188.5">-+++++++++++++++***********###########**:</text>
+                <text x="0" y="198.5">-++++++++++++++***********############*#:</text>
+                <text x="0" y="208.5">-++++++++++++++*************########****-</text>
+                <text x="0" y="218.5">-+++++++++++++***************#######****-</text>
+                <text x="0" y="228.5">-+++++++++++********************###*****+</text>
+                <text x="0" y="238.5">-+++++++++++********************##*****+*</text>
+                <text x="0" y="248.5">-+++++++++++********###***************++*</text>
+                <text x="0" y="258.5">-+++++++++++++*******#####*************+*</text>
+                <text x="0" y="268.5">-++==+==++++++++++++++****####*********+*</text>
+                <text x="0" y="278.5">-=======-=---------::::::--+###**#*****+*</text>
+                <text x="0" y="288.5">:-----:::::...  .........:::-+*#**##*+++*</text>
+                <text x="0" y="298.5">:--::::::..          ...:::::::=#*###++*+</text>
+                <text x="0" y="308.5">-=-::::..........:::---====--:::+####++*-</text>
+                <text x="0" y="318.5">-+=-::::......:::::-----==+=====+####++#:</text>
+                <text x="0" y="328.5">=*+=-::........ . ...:::::==++++*####**#::-++:</text>
+                <text x="0" y="338.5">=**+=::::....::      ..::::-=+++*####*+*=+**+#</text>
+                <text x="0" y="348.5">=*#*=-:--::::::.....::.....:-+++*####*+#*+=::+:</text>
+                <text x="0" y="358.5">=##*+=---::::::::---==+++=---=++*####**#++*-:+:</text>
+                <text x="0" y="368.5">=##**++==-:::::::::--====+***++**#####****#--+:</text>
+                <text x="0" y="378.5">=##***++++==---:::::--==+++*****######+*###=-*</text>
+                <text x="0" y="388.5">=###****++++++=======++++******#######-:==#+=+</text>
+                <text x="0" y="398.5">=#####****+++**++++++++******#########-:--+**</text>
+                <text x="0" y="408.5">=####******++++**+++++***###########*##---=*-</text>
+                <text x="0" y="418.5">=######**+++++++++******###########***#+--+#</text>
+                <text x="0" y="428.5">=****####*===+++++*****##########******+-=*#</text>
+                <text x="0" y="438.5">-+=-=+**##=====++++******########*****==#*++</text>
+                <text x="0" y="448.5">::. ..:=++=======+++*****######*******++#*+-</text>
+                <text x="0" y="458.5">:----::-=++++=-====++******###******#*=*#*#:</text>
+                <text x="0" y="468.5">:----==+*+*+++==-===++**************#=-::*#:</text>
+                <text x="0" y="478.5">.::::-=++++*++++=-===++**************+=. -#:</text>
+                <text x="0" y="488.5">.....::--===+++=+=--==++************++==:*+</text>
+                <text x="0" y="498.5">.::...:::::-=----===-=++***********#=-++*=</text>
+                <text x="0" y="508.5">-==-::::.:::::::::-=-==++**++******#: ::</text>
+                <text x="0" y="518.5">:::------==-:.....::--+++***++**+**+</text>
+                <text x="0" y="528.5">........::::::......:=+++***++****#:</text>
+                <text x="0" y="538.5">:----===-::::::.::.:-=++***++*****#</text>
+                <text x="0" y="548.5">-==+++******++==----=+++*+*+*+**+*-</text>
+                <text x="0" y="558.5">:--===+++++**+++++====++*******+*+</text>
+                <text x="0" y="568.5">.::---===+++**++++=-===+++*+**++*:</text>
+                <text x="0" y="578.5">.::::-==++++++*+++=====+++++++*+*:</text>
+                <text x="0" y="588.5">.:::--=+++++++++++===+=++++++++=#</text>
+                <text x="0" y="598.5">.-====+++++++++====+=++++++++=-*#</text>
+                <text x="0" y="608.5">.-=+++++++**++==---===+=++==--+##</text>
+                <text x="0" y="618.5">:--=++*+**+*++=---:--==+++=--***#</text>
+                <text x="0" y="628.5">.:--==++*+++++--::::--===--=***##</text>
+                <text x="0" y="638.5">.::---=====-==--:::::-----+++***#</text>
+                <text x="0" y="648.5">.:::::--::---::::.:::::=++++*****</text>
+                <text x="0" y="658.5">..:.::::::::::......:-==++++****#</text>
+                <text x="0" y="668.5"> ...............  :-===+++++****#</text>
+                <text x="0" y="678.5">     .... . .  ..:-=====+++*****#:</text>
+                <text x="0" y="688.5">            . .:-=--==+++++******#:</text>
+                <text x="0" y="698.5">            .:-=======+++++****#*##-:::</text>
+                <text x="0" y="708.5">       ..::--=======+++++++********#*:::</text>
+                <text x="0" y="718.5"> ....::::-=========+==+++++*******#**#-::</text>
+                <text x="0" y="728.5">..:::----====+=====+-=++++*******##***=.:</text>
+                <text x="0" y="738.5">   :::-----===============++++++++++++:.:::</text>
+              </g>
+            </svg>
+          </div>
+          <div class="sw-hero-copy">
+            <h1 class="sw-h1">Iuri Silva</h1>
+            <p class="sw-role" data-i18n="heroRole">Data Solutions Developer (Lazy by default, so I automate everything)</p>
+            <p class="sw-prose" data-i18n="heroIntro1">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
+            <p class="sw-prose" data-i18n="heroIntro2">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
+            <p class="sw-meta-line" data-i18n="heroMeta">Konecta Iberia · POC (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
+            <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Setúbal, Portugal</p>
+            <div class="sw-actions">
+              <button type="button" id="hero-pdf-btn" class="sw-btn-primary">
+                <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="heroPdf">Download CV (PDF)</span>
+              </button>
+              <button type="button" id="copy-email-btn" class="sw-link">
+                <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="copyEmail">Copy email</span>
+              </button>
+              <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
+                <span>LinkedIn</span>
+                <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a class="sw-link" href="https://github.com/itsiurisilva" target="_blank" rel="noopener">
+                <span>GitHub</span>
+                <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
           </div>
         </div>
 
