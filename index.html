@@ -74,7 +74,7 @@
         },
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Setúbal",
+          "addressLocality": "Barreiro",
           "addressCountry": "PT"
         },
         "knowsLanguage": ["English", "Portuguese", "Spanish"],
@@ -215,6 +215,14 @@
         --accent-rule: #0F4C81;
         --btn-bg: #0D1117;
         --btn-ink: #FFFFFF;
+        --viz-s1: #0F4C81;
+        --viz-s1-ink: #FFFFFF;
+        --viz-s2: #1E293B;
+        --viz-s2-ink: #FFFFFF;
+        --viz-s3: #4B5563;
+        --viz-s3-ink: #FFFFFF;
+        --viz-s4: #94A3B8;
+        --viz-s4-ink: #0D1117;
         --font-display: 'Archivo', 'Bahnschrift SemiBold', 'Segoe UI', system-ui, sans-serif;
         --font-body: 'IBM Plex Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
         --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
@@ -233,6 +241,14 @@
         --accent-rule: #66A3E0;
         --btn-bg: #F3F4F6;
         --btn-ink: #0D1015;
+        --viz-s1: #66A3E0;
+        --viz-s1-ink: #0D1015;
+        --viz-s2: #CBD5E1;
+        --viz-s2-ink: #0D1015;
+        --viz-s3: #64748B;
+        --viz-s3-ink: #F3F4F6;
+        --viz-s4: #334155;
+        --viz-s4-ink: #F3F4F6;
       }
 
       html {
@@ -599,6 +615,14 @@
         font-size: clamp(1.02rem, 0.94rem + 0.35vw, 1.2rem);
         font-weight: 600;
         color: var(--accent);
+        margin-block-end: 0.25rem;
+      }
+
+      .sw-tagline {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--muted);
         margin-block-end: 1rem;
       }
 
@@ -614,6 +638,13 @@
         font-size: 0.76rem;
         color: var(--muted);
         margin-block: 1rem 1.25rem;
+      }
+
+      @media (min-width: 48rem) {
+        .sw-meta-line {
+          font-size: 0.72rem;
+          white-space: nowrap;
+        }
       }
 
       .print-contact {
@@ -873,6 +904,313 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 0.5rem 1.25rem;
+      }
+
+      /* Swiss IBCS Visualizations */
+      .viz-panel {
+        border: 1px solid var(--rule);
+        background: var(--bg);
+        padding: 0.9rem 1.1rem;
+        margin-block-end: 1.25rem;
+      }
+
+      .viz-panel.viz-data-bar {
+        margin-block: 0 1.25rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .viz-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-block-end: 0.65rem;
+      }
+
+      .viz-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      .viz-reset-btn {
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        padding: 0.22rem 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .viz-reset-btn:hover {
+        border-color: var(--strong-rule);
+      }
+
+      .viz-reset-btn[aria-pressed="true"] {
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        border-color: var(--btn-bg);
+      }
+
+      .viz-stackbar {
+        display: flex;
+        gap: 2px;
+        height: 2rem;
+        width: 100%;
+      }
+
+      .viz-seg {
+        appearance: none;
+        border: 0;
+        padding: 0 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.14s ease, outline-color 0.14s ease;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .viz-seg[data-domain-filter="g1"] { flex: 4 1 0; background: var(--viz-s1); color: var(--viz-s1-ink); }
+      .viz-seg[data-domain-filter="g2"] { flex: 7 1 0; background: var(--viz-s2); color: var(--viz-s2-ink); }
+      .viz-seg[data-domain-filter="g3"] { flex: 4 1 0; background: var(--viz-s3); color: var(--viz-s3-ink); }
+      .viz-seg[data-domain-filter="g4"] { flex: 4 1 0; background: var(--viz-s4); color: var(--viz-s4-ink); }
+
+      .viz-seg-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .viz-seg-count {
+        flex-shrink: 0;
+        margin-inline-start: 0.4rem;
+      }
+
+      .viz-stackbar.has-filter .viz-seg {
+        opacity: 0.34;
+      }
+
+      .viz-stackbar.has-filter .viz-seg.is-active {
+        opacity: 1;
+        outline: 2px solid var(--strong-rule);
+        outline-offset: -2px;
+      }
+
+      .viz-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1.1rem;
+        margin-block-start: 0.65rem;
+      }
+
+      .viz-legend-btn {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0.1rem 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .viz-legend-btn:hover,
+      .viz-legend-btn.is-active {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .viz-swatch {
+        width: 0.6rem;
+        height: 0.6rem;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+
+      .viz-swatch.s1 { background: var(--viz-s1); }
+      .viz-swatch.s2 { background: var(--viz-s2); }
+      .viz-swatch.s3 { background: var(--viz-s3); }
+      .viz-swatch.s4 { background: var(--viz-s4); }
+
+      .sw-crown-group.is-dimmed {
+        opacity: 0.32;
+      }
+
+      .sw-crown-group.is-active {
+        border-block-start: 2px solid var(--accent);
+      }
+
+      .viz-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+
+      .viz-readout {
+        margin-block-start: 0.6rem;
+        padding-block-start: 0.55rem;
+        border-block-start: 1px solid var(--rule);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink);
+        min-height: 1.85rem;
+      }
+
+      .viz-readout.is-idle {
+        color: var(--muted);
+      }
+
+      .gantt-gridline {
+        stroke: var(--rule);
+        stroke-width: 1;
+      }
+
+      .gantt-axis-label,
+      .gantt-track-label,
+      .flow-stage-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        fill: var(--muted);
+      }
+
+      .gantt-bar {
+        cursor: pointer;
+      }
+
+      .gantt-bar rect {
+        transition: opacity 0.14s ease, stroke-width 0.14s ease;
+      }
+
+      .gantt-bar text {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        font-weight: 600;
+        pointer-events: none;
+      }
+
+      .gantt-bar:hover rect,
+      .gantt-bar:focus-visible rect,
+      .gantt-bar.is-active rect {
+        stroke: var(--strong-rule);
+        stroke-width: 1.5;
+      }
+
+      .sw-xp-row.is-highlighted {
+        background: var(--surface-hover);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+
+      .flow-edge {
+        fill: none;
+        stroke: var(--rule);
+        stroke-width: 1.4;
+        transition: stroke 0.14s ease, stroke-width 0.14s ease, opacity 0.14s ease;
+      }
+
+      .flow-node {
+        cursor: pointer;
+      }
+
+      .flow-node rect {
+        fill: var(--bg);
+        stroke: var(--rule);
+        stroke-width: 1.25;
+        transition: stroke 0.14s ease, fill 0.14s ease, opacity 0.14s ease;
+      }
+
+      .flow-node text {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        fill: var(--ink);
+        pointer-events: none;
+      }
+
+      .viz-flow.has-focus .flow-node {
+        opacity: 0.28;
+      }
+
+      .viz-flow.has-focus .flow-edge {
+        opacity: 0.18;
+      }
+
+      .viz-flow.has-focus .flow-node.is-connected,
+      .viz-flow.has-focus .flow-node.is-selected {
+        opacity: 1;
+      }
+
+      .viz-flow.has-focus .flow-node.is-connected rect {
+        stroke: var(--accent);
+        stroke-width: 1.5;
+      }
+
+      .viz-flow.has-focus .flow-node.is-selected rect {
+        stroke: var(--accent);
+        stroke-width: 2.2;
+        fill: var(--surface-hover);
+      }
+
+      .viz-flow.has-focus .flow-edge.is-connected {
+        stroke: var(--accent);
+        stroke-width: 2.1;
+        opacity: 1;
+      }
+
+      .cloud-word {
+        cursor: pointer;
+        user-select: none;
+        transition: opacity 0.14s ease, fill 0.14s ease;
+      }
+
+      .cloud-tier-a {
+        font-family: var(--font-display);
+        font-weight: 800;
+        fill: var(--accent);
+      }
+
+      .cloud-tier-b {
+        font-family: var(--font-display);
+        font-weight: 700;
+        fill: var(--ink);
+      }
+
+      .cloud-tier-c {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        fill: var(--muted);
+      }
+
+      .viz-cloud.has-focus .cloud-word {
+        opacity: 0.3;
+      }
+
+      .viz-cloud.has-focus .cloud-word.is-active {
+        opacity: 1;
+        fill: var(--accent);
+      }
+
+      .cloud-word:focus-visible,
+      .flow-node:focus-visible,
+      .gantt-bar:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
       .sw-sec-head {
@@ -1233,8 +1571,27 @@
         .sw-lang-switch,
         .sw-filters,
         .sw-toast,
-        .disclosure-summary {
+        .disclosure-summary,
+        .sw-print-hide,
+        .viz-readout,
+        .viz-reset-btn {
           display: none !important;
+        }
+
+        .viz-panel {
+          border-color: #CBD5E1;
+          padding: 6pt 8pt;
+          margin-block-end: 8pt;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .viz-stackbar {
+          height: 14pt;
+        }
+
+        .sw-crown-group.is-dimmed {
+          opacity: 1 !important;
         }
 
         .print-contact {
@@ -1452,6 +1809,7 @@
         <a href="#experience" data-i18n="navExperience">Experience</a>
         <a href="#stack" data-i18n="navStack">Stack</a>
         <a href="#credentials" data-i18n="navCredentials">Credentials</a>
+        <a href="#interests" data-i18n="navInterests">Geek DNA</a>
       </nav>
       <div class="sw-topbar-actions">
         <div class="sw-lang-switch" role="group" aria-label="Language">
@@ -1494,182 +1852,183 @@
           <div class="sw-ascii-wrap" aria-hidden="true">
             <svg class="sw-ascii-portrait" viewBox="0 0 336 820" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
               <g class="ascii-layer-light" font-size="10" xml:space="preserve">
-                <text x="0" y="8.5"><tspan class="t4">=++==</tspan><tspan class="t3">====</tspan><tspan class="t4">=+==</tspan></text>
-                <text x="0" y="18.5"><tspan class="t3">=</tspan><tspan class="t4">==</tspan><tspan class="t3">=======----===</tspan></text>
-                <text x="0" y="28.5"><tspan class="t4">=+++++====</tspan><tspan class="t3">===--</tspan><tspan class="t2">---</tspan><tspan class="t3">===</tspan></text>
-                <text x="0" y="38.5"><tspan class="t3">=</tspan><tspan class="t4">===</tspan><tspan class="t3">==</tspan><tspan class="t4">==</tspan><tspan class="t3">========--</tspan><tspan class="t2">-:-</tspan><tspan class="t3">-==</tspan></text>
-                <text x="0" y="48.5"><tspan class="t3">=================----</tspan><tspan class="t2">----</tspan><tspan class="t3">==</tspan></text>
-                <text x="0" y="58.5"><tspan class="t3">-===================----</tspan><tspan class="t2">---</tspan><tspan class="t3">-=</tspan></text>
-                <text x="0" y="68.5"><tspan class="t3">-==========-=-------=---=--</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="78.5"><tspan class="t3">-=========--==---------------</tspan><tspan class="t2">---</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="88.5"><tspan class="t3">-======-----------------------</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="98.5"><tspan class="t3">-==-==---------------------------</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="108.5"><tspan class="t3">-==----------</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">----</tspan><tspan class="t3">---</tspan><tspan class="t2">-</tspan><tspan class="t3">----</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="118.5"><tspan class="t3">-------------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-----------:---</tspan><tspan class="t3">--</tspan><tspan class="t2">---</tspan><tspan class="t3">--</tspan><tspan class="t2">--</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="128.5"><tspan class="t3">-=------------</tspan><tspan class="t2">------------::::---</tspan><tspan class="t3">-</tspan><tspan class="t2">-::</tspan><tspan class="t3">-=</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="138.5"><tspan class="t3">-===-----------</tspan><tspan class="t2">-------:::::::</tspan><tspan class="t1">:::</tspan><tspan class="t2">::--:-</tspan><tspan class="t3">-=</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="148.5"><tspan class="t2">-</tspan><tspan class="t3">------------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-------:::::</tspan><tspan class="t1">::::::::</tspan><tspan class="t2">::-:</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="158.5"><tspan class="t2">-</tspan><tspan class="t3">---------</tspan><tspan class="t2">--</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">---::::</tspan><tspan class="t1">::::::</tspan><tspan class="t2">::</tspan><tspan class="t1">::..</tspan><tspan class="t2">:-:-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="168.5"><tspan class="t2">-</tspan><tspan class="t3">-------</tspan><tspan class="t2">---</tspan><tspan class="t3">----</tspan><tspan class="t2">------::::</tspan><tspan class="t1">:::::</tspan><tspan class="t2">:::</tspan><tspan class="t1">::.::</tspan><tspan class="t2">:::</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="178.5"><tspan class="t2">-</tspan><tspan class="t3">---------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">----:-:::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::</tspan><tspan class="t1">::::::::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="188.5"><tspan class="t2">-</tspan><tspan class="t3">--------------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">---:-::::::::::</tspan><tspan class="t1">::::</tspan><tspan class="t2">::</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="198.5"><tspan class="t2">-</tspan><tspan class="t3">----------------</tspan><tspan class="t2">------:---:-:::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">:::::::</tspan><tspan class="t2">:::</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="208.5"><tspan class="t2">-</tspan><tspan class="t3">------------------</tspan><tspan class="t2">-----:-:::-::::::</tspan><tspan class="t1">::::</tspan><tspan class="t2">::::-</tspan></text>
-                <text x="0" y="218.5"><tspan class="t3">-==--------------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--:--:::--:::::::::::::::-</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="228.5"><tspan class="t3">-=====-==--------</tspan><tspan class="t2">--:--:-:-::-:::::::::::::::</tspan><tspan class="t1">:</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="238.5"><tspan class="t3">-====-----------</tspan><tspan class="t2">----:-::-:--:-:::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">::::::</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="248.5"><tspan class="t2">-</tspan><tspan class="t3">------------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-----:--:::--::::::::::::-::::</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="258.5"><tspan class="t2">-</tspan><tspan class="t3">-=-=--==----</tspan><tspan class="t2">------:::--:::--:::--:-::::--:-:-</tspan></text>
-                <text x="0" y="268.5"><tspan class="t2">-</tspan><tspan class="t3">-=====------</tspan><tspan class="t2">-----:::::::::--:----::::-::::</tspan><tspan class="t3">-</tspan><tspan class="t2">:-</tspan></text>
-                <text x="0" y="278.5"><tspan class="t2">-</tspan><tspan class="t3">-----==------</tspan><tspan class="t2">----::::::::::----::-:-</tspan><tspan class="t3">--</tspan><tspan class="t2">----</tspan><tspan class="t3">-</tspan><tspan class="t2">:-</tspan></text>
-                <text x="0" y="288.5"><tspan class="t2">-</tspan><tspan class="t3">--==-==----</tspan><tspan class="t2">-</tspan><tspan class="t3">---</tspan><tspan class="t2">------::</tspan><tspan class="t1">.::::</tspan><tspan class="t2">::::----------:--</tspan></text>
-                <text x="0" y="298.5"><tspan class="t3">-=====-==--</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-::----:---::-:</tspan><tspan class="t1">...:</tspan><tspan class="t2">::--::-------</tspan></text>
-                <text x="0" y="308.5"><tspan class="t3">-========</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">=</tspan><tspan class="t4">+++++</tspan><tspan class="t5">*****#***</tspan><tspan class="t3">=</tspan><tspan class="t1">...:</tspan><tspan class="t2">--:::----:-</tspan></text>
-                <text x="0" y="318.5"><tspan class="t3">=</tspan><tspan class="t4">==+*=+</tspan><tspan class="t5">#</tspan><tspan class="t4">++</tspan><tspan class="t5">*##%%%@@%%%%%%%%%%####</tspan><tspan class="t3">=</tspan><tspan class="t2">:</tspan><tspan class="t1">..</tspan><tspan class="t2">-::::-</tspan><tspan class="t3">--</tspan><tspan class="t2">:-</tspan></text>
-                <text x="0" y="328.5"><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t5">####**##%@@@@@@@@@@@@%%%%#%#%#</tspan><tspan class="t4">+</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">::</tspan><tspan class="t1">::</tspan><tspan class="t2">-</tspan><tspan class="t3">=-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="338.5"><tspan class="t3">=</tspan><tspan class="t4">++</tspan><tspan class="t5">*#####%#%@@@@%@%%#**</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t4">+=</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">**#%#*</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t1">:.</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="348.5"><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t5">*#########**</tspan><tspan class="t4">*++=</tspan><tspan class="t3">=---=-</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-=</tspan><tspan class="t4">==+</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t1">::::</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="358.5"><tspan class="t2">---</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">#######%%%%###%#**</tspan><tspan class="t4">++</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t3">=-------</tspan><tspan class="t2">-:</tspan><tspan class="t1">:::</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">:-  </tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan></text>
-                <text x="0" y="368.5"><tspan class="t2">:::-</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">#%%%%%%%%*%@%@%@@%*</tspan><tspan class="t4">++</tspan><tspan class="t5">*#*</tspan><tspan class="t3">=</tspan><tspan class="t2">--</tspan><tspan class="t3">==-</tspan><tspan class="t2">-</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t2">:-</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t2">--</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="378.5"><tspan class="t2">::</tspan><tspan class="t1">.:</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t5">#*</tspan><tspan class="t4">++</tspan><tspan class="t5">#%%%#</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">@@@@@@#%@%#*##</tspan><tspan class="t4">+</tspan><tspan class="t2">-:</tspan><tspan class="t3">==</tspan><tspan class="t2">-::</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t4">=</tspan><tspan class="t2">-:</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t1">:</tspan><tspan class="t3">-</tspan><tspan class="t5">*</tspan><tspan class="t2">:-</tspan></text>
-                <text x="0" y="388.5"><tspan class="t2">-:</tspan><tspan class="t1">.</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">++</tspan><tspan class="t5">*******##****</tspan><tspan class="t4">++</tspan><tspan class="t5">##%%%#*</tspan><tspan class="t4">+</tspan><tspan class="t3">----</tspan><tspan class="t2">::</tspan><tspan class="t1">:::</tspan><tspan class="t4">=</tspan><tspan class="t1">:.</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan><tspan class="t5">%%*</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="398.5"><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:-</tspan><tspan class="t3">-=</tspan><tspan class="t4">++</tspan><tspan class="t5">**###*</tspan><tspan class="t4">+++++=</tspan><tspan class="t3">==</tspan><tspan class="t2">-::</tspan><tspan class="t1">:.:</tspan><tspan class="t3">-</tspan><tspan class="t4">+++</tspan><tspan class="t3">=--</tspan><tspan class="t2">-:::::</tspan><tspan class="t3">-</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t3">=-</tspan><tspan class="t1">.</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="408.5"><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:--</tspan><tspan class="t3">-===</tspan><tspan class="t4">++</tspan><tspan class="t5">*#####***</tspan><tspan class="t4">++++==</tspan><tspan class="t3">=-</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t2">--:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t2">--:</tspan><tspan class="t1">.</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="418.5"><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">::--:</tspan><tspan class="t3">--</tspan><tspan class="t2">--</tspan><tspan class="t3">-=</tspan><tspan class="t4">+++</tspan><tspan class="t5">********</tspan><tspan class="t4">++</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">--:-::::::</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t2">:</tspan><tspan class="t1">...</tspan><tspan class="t3">=</tspan><tspan class="t5">*</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="428.5"><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">::---</tspan><tspan class="t3">---</tspan><tspan class="t2">---</tspan><tspan class="t3">-============-</tspan><tspan class="t2">--:----::::::</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t5">#*</tspan><tspan class="t3">==</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t5">*</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="438.5"><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">::::::--</tspan><tspan class="t3">--</tspan><tspan class="t2">----</tspan><tspan class="t3">-----=---</tspan><tspan class="t2">-----:::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">::</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan><tspan class="t5">@#*</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t1">:</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="448.5"><tspan class="t2">:::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::::::-</tspan><tspan class="t3">--</tspan><tspan class="t2">---:--</tspan><tspan class="t3">-----</tspan><tspan class="t2">---::::::::::::::</tspan><tspan class="t1">.</tspan><tspan class="t4">+</tspan><tspan class="t5">#**</tspan><tspan class="t3">=</tspan><tspan class="t2">:-</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="458.5"><tspan class="t2">::</tspan><tspan class="t1">...</tspan><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">=-------</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-----:::::::::::::::</tspan><tspan class="t1">..</tspan><tspan class="t5">***</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="468.5"><tspan class="t2">:</tspan><tspan class="t1">:......</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t4">+=</tspan><tspan class="t3">=--</tspan><tspan class="t2">-</tspan><tspan class="t3">---</tspan><tspan class="t2">----:::::::::::::::--::</tspan><tspan class="t1">:</tspan><tspan class="t4">=</tspan><tspan class="t5">**</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="478.5"><tspan class="t2">-</tspan><tspan class="t3">----</tspan><tspan class="t2">:</tspan><tspan class="t1">.....</tspan><tspan class="t4">+++=</tspan><tspan class="t3">=----</tspan><tspan class="t2">----::::::</tspan><tspan class="t1">:::</tspan><tspan class="t2">::::::</tspan><tspan class="t3">-</tspan><tspan class="t2">-::</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="488.5"><tspan class="t3">=</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">-:</tspan><tspan class="t1">:.</tspan><tspan class="t4">+==+==</tspan><tspan class="t3">==---</tspan><tspan class="t2">----:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">::::::---:</tspan><tspan class="t4">=</tspan><tspan class="t5">*</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="498.5"><tspan class="t3">-</tspan><tspan class="t5">*%@@@@#</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan><tspan class="t4">=+++</tspan><tspan class="t3">===--</tspan><tspan class="t2">-----::::::::-:--::-</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:--</tspan></text>
-                <text x="0" y="508.5"><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">===</tspan><tspan class="t5">*%%*</tspan><tspan class="t3">=----=</tspan><tspan class="t4">=+++</tspan><tspan class="t3">===--</tspan><tspan class="t2">----::::::-:----:</tspan><tspan class="t1">:</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t1">.:..</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="518.5"><tspan class="t3">==</tspan><tspan class="t4">+++</tspan><tspan class="t3">--</tspan><tspan class="t2">-:</tspan><tspan class="t1">:</tspan><tspan class="t2">-:-</tspan><tspan class="t3">--=</tspan><tspan class="t4">=+++=</tspan><tspan class="t3">==--</tspan><tspan class="t2">---::::::-----::</tspan><tspan class="t1">.</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t5">#*</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="528.5"><tspan class="t4">=</tspan><tspan class="t5">*#%#*</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t2">:--</tspan><tspan class="t3">--=</tspan><tspan class="t4">+++==</tspan><tspan class="t3">=-</tspan><tspan class="t2">---:::-:----:-::</tspan><tspan class="t1">:</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t5">@@</tspan><tspan class="t3">=</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="538.5"><tspan class="t5">*%%%%#**</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">--=</tspan><tspan class="t2">:-:</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t3">==-</tspan><tspan class="t2">----:-:----::::-</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t5">%</tspan><tspan class="t2">--</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="548.5"><tspan class="t5">*#%%%%###***</tspan><tspan class="t4">+</tspan><tspan class="t3">-==-</tspan><tspan class="t4">=</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t4">+++</tspan><tspan class="t3">=-</tspan><tspan class="t2">----:-------:</tspan><tspan class="t1">::</tspan><tspan class="t4">*</tspan><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="558.5"><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t4">+</tspan><tspan class="t5">%%#*%@##</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">****</tspan><tspan class="t4">*</tspan><tspan class="t3">=</tspan><tspan class="t2">:</tspan><tspan class="t4">=+</tspan><tspan class="t3">==-</tspan><tspan class="t2">----</tspan><tspan class="t3">-</tspan><tspan class="t2">----:::</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan><tspan class="t5">*</tspan><tspan class="t4">=</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="568.5"><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">--=</tspan><tspan class="t4">=+</tspan><tspan class="t5">*</tspan><tspan class="t4">=++</tspan><tspan class="t5">#%%%@%##</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">---</tspan><tspan class="t3">=--</tspan><tspan class="t2">---::-</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="578.5"><tspan class="t5">*#####***</tspan><tspan class="t4">=</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">*#%%%%%#*</tspan><tspan class="t4">+=</tspan><tspan class="t3">---</tspan><tspan class="t2">---</tspan><tspan class="t3">---</tspan><tspan class="t2">-:</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="588.5"><tspan class="t5">*%#%%%%%%%%@%###%%%%@@#</tspan><tspan class="t4">+</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">---</tspan><tspan class="t3">---</tspan><tspan class="t2">--::</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="598.5"><tspan class="t2">-</tspan><tspan class="t3">-==-</tspan><tspan class="t2">-:::-</tspan><tspan class="t4">=+</tspan><tspan class="t5">****######*</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-=-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-::-</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="608.5"><tspan class="t3">----</tspan><tspan class="t2">----:::</tspan><tspan class="t1">:.:</tspan><tspan class="t2">:-</tspan><tspan class="t3">-==</tspan><tspan class="t4">=*+</tspan><tspan class="t3">=-=</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">---</tspan><tspan class="t2">--:--</tspan></text>
-                <text x="0" y="618.5"><tspan class="t3">=</tspan><tspan class="t4">++=</tspan><tspan class="t3">==---</tspan><tspan class="t2">----:-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">--=</tspan><tspan class="t4">+=</tspan><tspan class="t3">==--</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">---:-</tspan></text>
-                <text x="0" y="628.5"><tspan class="t4">+</tspan><tspan class="t5">**</tspan><tspan class="t4">++=+</tspan><tspan class="t3">====--</tspan><tspan class="t2">-----</tspan><tspan class="t3">--=</tspan><tspan class="t4">++=</tspan><tspan class="t3">===--</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="638.5"><tspan class="t5">*####*</tspan><tspan class="t4">++</tspan><tspan class="t3">=---</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">--</tspan><tspan class="t3">---=</tspan><tspan class="t4">=+=</tspan><tspan class="t3">====--</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">:--</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="648.5"><tspan class="t5">#**#**</tspan><tspan class="t4">=</tspan><tspan class="t3">==-----</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">---========-</tspan><tspan class="t2">-</tspan><tspan class="t3">---</tspan><tspan class="t2">-:</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="658.5"><tspan class="t5">**</tspan><tspan class="t4">=+</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">=------=---==-</tspan><tspan class="t4">+</tspan><tspan class="t3">===--===----=</tspan><tspan class="t4">+</tspan><tspan class="t2">:-</tspan></text>
-                <text x="0" y="668.5"><tspan class="t4">++</tspan><tspan class="t3">=-----------</tspan><tspan class="t2">-</tspan><tspan class="t3">-=</tspan><tspan class="t4">=++=</tspan><tspan class="t3">=-</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t3">-=-===</tspan><tspan class="t4">=+</tspan><tspan class="t5">*</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="678.5"><tspan class="t4">++</tspan><tspan class="t3">--</tspan><tspan class="t2">--------::</tspan><tspan class="t3">-===</tspan><tspan class="t4">=+++=+</tspan><tspan class="t3">--=---=</tspan><tspan class="t5">**</tspan><tspan class="t2">-</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="688.5"><tspan class="t4">++++</tspan><tspan class="t3">=-</tspan><tspan class="t2">----:</tspan><tspan class="t3">-</tspan><tspan class="t2">-:</tspan><tspan class="t3">-=</tspan><tspan class="t4">++++</tspan><tspan class="t5">#*</tspan><tspan class="t4">+</tspan><tspan class="t3">==-</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t2">:</tspan><tspan class="t1">::.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="698.5"><tspan class="t5">***</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">==</tspan><tspan class="t2">--</tspan><tspan class="t3">--=-</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">+*</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">#**</tspan><tspan class="t4">++</tspan><tspan class="t3">-=</tspan><tspan class="t4">+</tspan><tspan class="t5">#*</tspan><tspan class="t3">-</tspan><tspan class="t2">--:</tspan><tspan class="t1">:.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="708.5"><tspan class="t5">**</tspan><tspan class="t4">+++</tspan><tspan class="t5">*</tspan><tspan class="t3">==</tspan><tspan class="t4">=</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">=+</tspan><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t5">*#**</tspan><tspan class="t4">++=</tspan><tspan class="t5">***</tspan><tspan class="t4">=</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-:</tspan><tspan class="t1">:.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="718.5"><tspan class="t5">*#*</tspan><tspan class="t4">+</tspan><tspan class="t5">#**</tspan><tspan class="t4">++</tspan><tspan class="t5">**</tspan><tspan class="t4">=+++</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">###***##</tspan><tspan class="t4">*</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">--::</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="728.5"><tspan class="t5">*######*##***</tspan><tspan class="t4">++</tspan><tspan class="t5">##%%#*%*</tspan><tspan class="t4">+</tspan><tspan class="t3">=-=----</tspan><tspan class="t2">--::</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="738.5"><tspan class="t5">#%%%%%*#%#######%#@@%*</tspan><tspan class="t3">--====---</tspan><tspan class="t2">--::</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="748.5"><tspan class="t5">#%%%%%%%%#%%%%@%@%%%</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">==----</tspan><tspan class="t2">--::</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="758.5"><tspan class="t5">#@@@@@%%%#@@@%%@@*</tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan><tspan class="t4">+==</tspan><tspan class="t3">====---</tspan><tspan class="t2">---::</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
-                <text x="0" y="768.5"><tspan class="t5">#@@@@@@@@@@@@@%#</tspan><tspan class="t4">+</tspan><tspan class="t3">--=</tspan><tspan class="t4">=+</tspan><tspan class="t3">===-----</tspan><tspan class="t2">---::::--</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="778.5"><tspan class="t5">#@@@@@@@@@@%#*</tspan><tspan class="t4">+</tspan><tspan class="t3">=--=</tspan><tspan class="t4">=</tspan><tspan class="t3">=====-----</tspan><tspan class="t2">----:::</tspan><tspan class="t1">:.</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">#@%</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="788.5"><tspan class="t5">#@@@@@%###</tspan><tspan class="t4">+</tspan><tspan class="t3">=--====</tspan><tspan class="t4">==</tspan><tspan class="t3">===</tspan><tspan class="t2">-</tspan><tspan class="t3">-------</tspan><tspan class="t2">----:::</tspan><tspan class="t1">::..</tspan><tspan class="t4">=</tspan><tspan class="t5">@%</tspan></text>
-                <text x="0" y="798.5"><tspan class="t5">*#***</tspan><tspan class="t4">+++++</tspan><tspan class="t3">====-==</tspan><tspan class="t4">=+=</tspan><tspan class="t3">=-=</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">----</tspan><tspan class="t2">-----:-::::</tspan><tspan class="t1">..</tspan><tspan class="t4">+</tspan><tspan class="t5">@</tspan></text>
-                <text x="0" y="808.5"><tspan class="t1"> </tspan><tspan class="t4">+=+++++===</tspan><tspan class="t3">===-======-</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t3">------</tspan><tspan class="t2">------:::::</tspan><tspan class="t1">:.</tspan><tspan class="t4">+</tspan><tspan class="t5">@*</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="818.5"><tspan class="t1">   </tspan><tspan class="t4">++=</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">===------------</tspan><tspan class="t2">-</tspan><tspan class="t3">---</tspan><tspan class="t2">-------::::::</tspan><tspan class="t1">:.</tspan><tspan class="t2">:</tspan><tspan class="t5">#%##*</tspan></text>
+                <text x="0" y="8.5"><tspan class="t3">=</tspan><tspan class="t4">++</tspan><tspan class="t3">=======</tspan><tspan class="t4">=</tspan><tspan class="t3">==</tspan></text>
+                <text x="0" y="18.5"><tspan class="t3">========------===</tspan></text>
+                <text x="0" y="28.5"><tspan class="t3">=</tspan><tspan class="t4">+==</tspan><tspan class="t3">========--</tspan><tspan class="t2">----</tspan><tspan class="t3">-==</tspan></text>
+                <text x="0" y="38.5"><tspan class="t3">=========---==---</tspan><tspan class="t2">--:--</tspan><tspan class="t3">-=</tspan></text>
+                <text x="0" y="48.5"><tspan class="t3">-==--------------</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t2">-----</tspan><tspan class="t3">-=</tspan></text>
+                <text x="0" y="58.5"><tspan class="t3">--------------------</tspan><tspan class="t2">-------</tspan><tspan class="t3">-=</tspan></text>
+                <text x="0" y="68.5"><tspan class="t2">-</tspan><tspan class="t3">------------</tspan><tspan class="t2">-------</tspan><tspan class="t3">-</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">-----</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="78.5"><tspan class="t2">-</tspan><tspan class="t3">---------</tspan><tspan class="t2">---</tspan><tspan class="t3">-</tspan><tspan class="t2">------------------</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="88.5"><tspan class="t2">-</tspan><tspan class="t3">------</tspan><tspan class="t2">---------::---------------</tspan><tspan class="t3">-=</tspan></text>
+                <text x="0" y="98.5"><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--------:--::::::::::---------</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="108.5"><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-------:::::::::::::::::::::::--</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="118.5"><tspan class="t2">---------:::::::::::::::::</tspan><tspan class="t1">::</tspan><tspan class="t2">:::::::----</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="128.5"><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">------:::::::::::::::::</tspan><tspan class="t1">::::.:</tspan><tspan class="t2">::::::</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="138.5"><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">----:::::::::::::::</tspan><tspan class="t1">:::.........:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="148.5"><tspan class="t2">:-----::::::::::::::::</tspan><tspan class="t1">::............:</tspan><tspan class="t2">::---</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="158.5"><tspan class="t2">:----::::::::::::::::</tspan><tspan class="t1">:::..............</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:--</tspan></text>
+                <text x="0" y="168.5"><tspan class="t2">:----:-::::::::::::::</tspan><tspan class="t1">:..................:</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="178.5"><tspan class="t2">:------::::::::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">::...................</tspan><tspan class="t2">--</tspan></text>
+                <text x="0" y="188.5"><tspan class="t2">:--------:-:::::::::</tspan><tspan class="t1">:::::::...............</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="198.5"><tspan class="t2">:--------------::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">::::::::............</tspan><tspan class="t2">:-</tspan></text>
+                <text x="0" y="208.5"><tspan class="t2">:----------------::::::</tspan><tspan class="t1">::::::::...........::</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="218.5"><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">--------------::::</tspan><tspan class="t1">::::::::::...........:</tspan><tspan class="t2">:-</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="228.5"><tspan class="t2">-</tspan><tspan class="t3">-----</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--------:::</tspan><tspan class="t1">:::::::::::::.:.......::</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="238.5"><tspan class="t2">-</tspan><tspan class="t3">----</tspan><tspan class="t2">---------::::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">:::::</tspan><tspan class="t2">:</tspan><tspan class="t1">::::::......::::.</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="248.5"><tspan class="t2">:------------:::::::</tspan><tspan class="t1">::::::</tspan><tspan class="t2">::</tspan><tspan class="t1">:::::::....:::</tspan><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="258.5"><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">--</tspan><tspan class="t3">--</tspan><tspan class="t2">---::::::</tspan><tspan class="t1">:::::::::</tspan><tspan class="t2">:</tspan><tspan class="t1">::::</tspan><tspan class="t2">::</tspan><tspan class="t1">::...::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">::-</tspan></text>
+                <text x="0" y="268.5"><tspan class="t2">:-</tspan><tspan class="t3">-----</tspan><tspan class="t2">-----::::::</tspan><tspan class="t1">::::.:::::</tspan><tspan class="t2">:</tspan><tspan class="t1">::::</tspan><tspan class="t2">:</tspan><tspan class="t1">::::</tspan><tspan class="t2">:</tspan><tspan class="t1">:::</tspan><tspan class="t2">:-:-</tspan></text>
+                <text x="0" y="278.5"><tspan class="t2">:-----</tspan><tspan class="t3">--</tspan><tspan class="t2">-----::::::</tspan><tspan class="t1">::::..:::</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">::::::-:-</tspan></text>
+                <text x="0" y="288.5"><tspan class="t2">:--</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">--------:::::::</tspan><tspan class="t1">:.....:::::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:::::::-</tspan></text>
+                <text x="0" y="298.5"><tspan class="t2">-</tspan><tspan class="t3">---------</tspan><tspan class="t2">--</tspan><tspan class="t3">--</tspan><tspan class="t2">-:::-:::--::::</tspan><tspan class="t1">:.....::::::</tspan><tspan class="t2">::::--</tspan></text>
+                <text x="0" y="308.5"><tspan class="t3">-========</tspan><tspan class="t4">=</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t4">==+++++</tspan><tspan class="t5">*</tspan><tspan class="t4">++</tspan><tspan class="t5">****</tspan><tspan class="t4">++</tspan><tspan class="t3">-</tspan><tspan class="t1">....</tspan><tspan class="t2">::</tspan><tspan class="t1">.:::</tspan><tspan class="t2">::::-</tspan></text>
+                <text x="0" y="318.5"><tspan class="t3">-==</tspan><tspan class="t4">=+=+</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t5">*##%%%@@%%%%#%%%%%###*</tspan><tspan class="t3">=</tspan><tspan class="t1">:..</tspan><tspan class="t2">:</tspan><tspan class="t1">:.:.</tspan><tspan class="t2">:--:-</tspan></text>
+                <text x="0" y="328.5"><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t5">**##**##%@@@@@@@@@@@@%%%######</tspan><tspan class="t4">+</tspan><tspan class="t2">:</tspan><tspan class="t1">.:...</tspan><tspan class="t2">:--</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="338.5"><tspan class="t3">-</tspan><tspan class="t4">=++</tspan><tspan class="t5">**###%%%@@@@@@@%##**</tspan><tspan class="t4">+=+=</tspan><tspan class="t3">=</tspan><tspan class="t4">++</tspan><tspan class="t5">**##*</tspan><tspan class="t2">:</tspan><tspan class="t1">.:..</tspan><tspan class="t2">:-:</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="348.5"><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">=+</tspan><tspan class="t5">**#########***</tspan><tspan class="t4">++=</tspan><tspan class="t3">=====---</tspan><tspan class="t2">-</tspan><tspan class="t3">-===</tspan><tspan class="t4">++</tspan><tspan class="t3">-</tspan><tspan class="t1">....</tspan><tspan class="t2">:-:-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="358.5"><tspan class="t2">::-</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">*######%%%%%##%##**</tspan><tspan class="t4">+</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t3">=----</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">-:</tspan><tspan class="t1">:...:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">-  </tspan><tspan class="t4">=</tspan><tspan class="t3">==</tspan></text>
+                <text x="0" y="368.5"><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">*##%#%%%%#%@%@%@@%*</tspan><tspan class="t4">++</tspan><tspan class="t5">*#*</tspan><tspan class="t3">=</tspan><tspan class="t2">--</tspan><tspan class="t3">--</tspan><tspan class="t2">-:</tspan><tspan class="t1">....:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t2">--</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="378.5"><tspan class="t1">::.:</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t5">**</tspan><tspan class="t4">++</tspan><tspan class="t5">#%%%#</tspan><tspan class="t4">+</tspan><tspan class="t5">*@@@@@@#%@%#*##</tspan><tspan class="t4">=</tspan><tspan class="t2">-:</tspan><tspan class="t3">--</tspan><tspan class="t2">:</tspan><tspan class="t1">:....</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">-:</tspan><tspan class="t1">:</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t2">:-</tspan></text>
+                <text x="0" y="388.5"><tspan class="t2">:</tspan><tspan class="t1">:.:</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">++++</tspan><tspan class="t5">*******##****</tspan><tspan class="t4">++</tspan><tspan class="t5">##%%%#*</tspan><tspan class="t3">=</tspan><tspan class="t2">---:</tspan><tspan class="t1">.....</tspan><tspan class="t3">-</tspan><tspan class="t1">..</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t5">##</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="398.5"><tspan class="t1">:..</tspan><tspan class="t2">::-</tspan><tspan class="t3">==</tspan><tspan class="t4">++</tspan><tspan class="t5">**#**</tspan><tspan class="t4">++++++</tspan><tspan class="t3">==-</tspan><tspan class="t2">--:</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">==</tspan><tspan class="t3">=-</tspan><tspan class="t2">--:</tspan><tspan class="t1">:....</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t4">+++</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="408.5"><tspan class="t1">:..:</tspan><tspan class="t2">::-</tspan><tspan class="t3">--=</tspan><tspan class="t4">=++</tspan><tspan class="t5">*****</tspan><tspan class="t4">++++=</tspan><tspan class="t3">====--</tspan><tspan class="t2">:</tspan><tspan class="t1">.:</tspan><tspan class="t2">::::</tspan><tspan class="t1">:......</tspan><tspan class="t2">:::</tspan><tspan class="t1">:.</tspan><tspan class="t3">=</tspan><tspan class="t4">+=</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="418.5"><tspan class="t1">:...</tspan><tspan class="t2">:::----</tspan><tspan class="t3">-==</tspan><tspan class="t4">=++++++++=</tspan><tspan class="t3">==-</tspan><tspan class="t2">-:-:::</tspan><tspan class="t1">:::.......</tspan><tspan class="t3">-</tspan><tspan class="t1">....</tspan><tspan class="t2">-</tspan><tspan class="t4">*</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="428.5"><tspan class="t1">....:</tspan><tspan class="t2">::::--::--</tspan><tspan class="t3">----------</tspan><tspan class="t2">--:::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::</tspan><tspan class="t1">:.....:.</tspan><tspan class="t2">:</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t3">--</tspan><tspan class="t1">.:</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="438.5"><tspan class="t1">......:::</tspan><tspan class="t2">::::::::::::::::::::::</tspan><tspan class="t1">:::::......</tspan><tspan class="t2">:</tspan><tspan class="t5">%*</tspan><tspan class="t4">+=</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="448.5"><tspan class="t1">::...::::::</tspan><tspan class="t2">:::::</tspan><tspan class="t1">:::</tspan><tspan class="t2">::::::</tspan><tspan class="t1">:::...::........:.</tspan><tspan class="t3">=</tspan><tspan class="t5">*</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="458.5"><tspan class="t1">:.....</tspan><tspan class="t2">::::-::::::</tspan><tspan class="t1">::::::::..............:::..</tspan><tspan class="t4">+++</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="468.5"><tspan class="t1">:.......::</tspan><tspan class="t2">:</tspan><tspan class="t3">--</tspan><tspan class="t2">-:::::</tspan><tspan class="t1">::::...............:</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t3">=</tspan><tspan class="t4">++</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="478.5"><tspan class="t2">:----:</tspan><tspan class="t1">.....</tspan><tspan class="t3">-=--</tspan><tspan class="t2">-::::</tspan><tspan class="t1">:::..............::</tspan><tspan class="t2">:</tspan><tspan class="t1">:::</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="488.5"><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">++=</tspan><tspan class="t3">-</tspan><tspan class="t2">::</tspan><tspan class="t1">..</tspan><tspan class="t3">=-----</tspan><tspan class="t2">--:::</tspan><tspan class="t1">:::...........::</tspan><tspan class="t2">:::</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t1">..</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="498.5"><tspan class="t3">-</tspan><tspan class="t5">*#@@%%*</tspan><tspan class="t3">=</tspan><tspan class="t2">--</tspan><tspan class="t3">=---==--</tspan><tspan class="t2">--::</tspan><tspan class="t1">:::::.....::::::</tspan><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:::</tspan><tspan class="t1">.:</tspan><tspan class="t2">--</tspan></text>
+                <text x="0" y="508.5"><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">===</tspan><tspan class="t4">+</tspan><tspan class="t5">##</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">----</tspan><tspan class="t3">-====--</tspan><tspan class="t2">-:::::</tspan><tspan class="t1">:::.:::::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">::</tspan><tspan class="t1">:.</tspan><tspan class="t3">-=</tspan><tspan class="t1">....</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="518.5"><tspan class="t3">==</tspan><tspan class="t4">+++</tspan><tspan class="t3">--</tspan><tspan class="t2">-:::::--</tspan><tspan class="t3">-=====--</tspan><tspan class="t2">-::::</tspan><tspan class="t1">::::::</tspan><tspan class="t2">:::::</tspan><tspan class="t1">::.</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t5">#*</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="528.5"><tspan class="t4">=</tspan><tspan class="t5">**#**</tspan><tspan class="t3">=</tspan><tspan class="t2">--::-::---</tspan><tspan class="t3">-=</tspan><tspan class="t4">=</tspan><tspan class="t3">===-</tspan><tspan class="t2">-:::</tspan><tspan class="t1">:::::</tspan><tspan class="t2">::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t5">@@</tspan><tspan class="t3">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="538.5"><tspan class="t5">*%%#%#**</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">---</tspan><tspan class="t2">:::---</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">==-</tspan><tspan class="t2">-::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">::::</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">%</tspan><tspan class="t2">:-</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="548.5"><tspan class="t5">*#%%%%##***</tspan><tspan class="t4">++</tspan><tspan class="t3">--=-==--=</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t2">-::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::::::</tspan><tspan class="t1">::.</tspan><tspan class="t4">+</tspan><tspan class="t2">:----</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="558.5"><tspan class="t3">---</tspan><tspan class="t4">+</tspan><tspan class="t5">%%##%%#*</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">**</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">+=</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">=-</tspan><tspan class="t2">-::::-:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan><tspan class="t5">*</tspan><tspan class="t4">=</tspan><tspan class="t3">--=</tspan></text>
+                <text x="0" y="568.5"><tspan class="t3">-==-==</tspan><tspan class="t4">=++++++</tspan><tspan class="t5">#%%%%##*</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t3">=-</tspan><tspan class="t2">:-:::-:::::::-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="578.5"><tspan class="t4">+</tspan><tspan class="t5">###****</tspan><tspan class="t4">+=</tspan><tspan class="t3">==-</tspan><tspan class="t4">=</tspan><tspan class="t5">*#%%%%%#*</tspan><tspan class="t4">=</tspan><tspan class="t3">=-</tspan><tspan class="t2">--:::--:::-:</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="588.5"><tspan class="t5">*##%%%###%%%%###%%%%%%#</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">:::::-::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="598.5"><tspan class="t3">--==-</tspan><tspan class="t2">-:::-</tspan><tspan class="t4">=+</tspan><tspan class="t5">***</tspan><tspan class="t4">+</tspan><tspan class="t5">*##*##</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t2">--:::::-::::::-</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="608.5"><tspan class="t3">----</tspan><tspan class="t2">---::::</tspan><tspan class="t1">:::</tspan><tspan class="t2">:-</tspan><tspan class="t3">-==</tspan><tspan class="t4">=+=</tspan><tspan class="t3">=--</tspan><tspan class="t2">::::::::::::--</tspan></text>
+                <text x="0" y="618.5"><tspan class="t3">=</tspan><tspan class="t4">+=</tspan><tspan class="t3">===-</tspan><tspan class="t2">---:::::-----</tspan><tspan class="t3">-===-</tspan><tspan class="t2">--::::::::::-</tspan></text>
+                <text x="0" y="628.5"><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">*+=</tspan><tspan class="t3">===---</tspan><tspan class="t2">-::::::--</tspan><tspan class="t3">-</tspan><tspan class="t4">==</tspan><tspan class="t3">==--</tspan><tspan class="t2">-::::::::</tspan><tspan class="t1">.</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="638.5"><tspan class="t5">**##**</tspan><tspan class="t4">+</tspan><tspan class="t3">==-</tspan><tspan class="t2">--:::::---</tspan><tspan class="t3">==</tspan><tspan class="t4">=</tspan><tspan class="t3">==---</tspan><tspan class="t2">-::::::--</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="648.5"><tspan class="t5">*****</tspan><tspan class="t4">+</tspan><tspan class="t3">==-</tspan><tspan class="t2">-----:::---</tspan><tspan class="t3">-=---=--</tspan><tspan class="t2">-:---::</tspan><tspan class="t4">=</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="658.5"><tspan class="t5">**</tspan><tspan class="t4">==</tspan><tspan class="t3">===-</tspan><tspan class="t2">---------</tspan><tspan class="t3">---=---</tspan><tspan class="t2">--</tspan><tspan class="t3">---</tspan><tspan class="t2">----</tspan><tspan class="t3">-</tspan><tspan class="t4">=</tspan><tspan class="t2">:-</tspan></text>
+                <text x="0" y="668.5"><tspan class="t4">++</tspan><tspan class="t3">=--</tspan><tspan class="t2">---------:</tspan><tspan class="t3">--=</tspan><tspan class="t4">==</tspan><tspan class="t3">==</tspan><tspan class="t2">-</tspan><tspan class="t4">=</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">---==</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t1">.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="678.5"><tspan class="t4">=+</tspan><tspan class="t3">--</tspan><tspan class="t2">::::::::::-</tspan><tspan class="t3">--==</tspan><tspan class="t4">+++</tspan><tspan class="t3">=</tspan><tspan class="t4">=</tspan><tspan class="t2">-</tspan><tspan class="t3">--</tspan><tspan class="t2">-</tspan><tspan class="t3">--=</tspan><tspan class="t4">++</tspan><tspan class="t2">:</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="688.5"><tspan class="t4">+++=</tspan><tspan class="t3">--</tspan><tspan class="t2">:::::-::-</tspan><tspan class="t3">-</tspan><tspan class="t4">=+=+</tspan><tspan class="t5">*</tspan><tspan class="t4">++</tspan><tspan class="t3">==-</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">=</tspan><tspan class="t2">:</tspan><tspan class="t1">::.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="698.5"><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">+=</tspan><tspan class="t3">==-=</tspan><tspan class="t2">::-</tspan><tspan class="t3">--</tspan><tspan class="t2">-:</tspan><tspan class="t3">=</tspan><tspan class="t4">=+</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">***</tspan><tspan class="t4">+=</tspan><tspan class="t3">-=</tspan><tspan class="t4">=</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">::</tspan><tspan class="t1">::.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="708.5"><tspan class="t4">+</tspan><tspan class="t5">*</tspan><tspan class="t4">++++</tspan><tspan class="t3">====</tspan><tspan class="t4">=</tspan><tspan class="t3">==</tspan><tspan class="t4">=</tspan><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t5">*#**</tspan><tspan class="t4">++=+++</tspan><tspan class="t3">=</tspan><tspan class="t2">-:::</tspan><tspan class="t1">::.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="718.5"><tspan class="t5">*#*</tspan><tspan class="t4">+</tspan><tspan class="t5">#**</tspan><tspan class="t4">+++</tspan><tspan class="t5">*</tspan><tspan class="t4">=+++</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t5">###****#</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">----::</tspan><tspan class="t1">::.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="728.5"><tspan class="t5">*#####***#***</tspan><tspan class="t4">+</tspan><tspan class="t5">*##%%#*%*</tspan><tspan class="t4">+</tspan><tspan class="t3">=--</tspan><tspan class="t2">---:::</tspan><tspan class="t1">:::</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="738.5"><tspan class="t5">#%%%%%*#%#######%%@%%*</tspan><tspan class="t3">=-=---</tspan><tspan class="t2">-:-::</tspan><tspan class="t1">:::</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="748.5"><tspan class="t5">#@@%%@%%%#%%@%@%@%%%</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t4">=</tspan><tspan class="t3">==--</tspan><tspan class="t2">---:::</tspan><tspan class="t1">:::</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="758.5"><tspan class="t5">#@@@@@%%@%@@@%%@%*</tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan><tspan class="t4">+</tspan><tspan class="t3">==----</tspan><tspan class="t2">-::::</tspan><tspan class="t1">:::.</tspan><tspan class="t2">-</tspan></text>
+                <text x="0" y="768.5"><tspan class="t5">#@@@@@@@@@@@@@%%</tspan><tspan class="t4">+</tspan><tspan class="t3">====</tspan><tspan class="t4">=</tspan><tspan class="t3">==-</tspan><tspan class="t2">----::::</tspan><tspan class="t1">::.:</tspan><tspan class="t2">--</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="778.5"><tspan class="t5">#@@@@@@@@@@%#*</tspan><tspan class="t4">+</tspan><tspan class="t3">=======----</tspan><tspan class="t2">----:::</tspan><tspan class="t1">::::..</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">%@%</tspan><tspan class="t3">=</tspan></text>
+                <text x="0" y="788.5"><tspan class="t5">#@@@@@%###</tspan><tspan class="t4">+</tspan><tspan class="t3">==-========-</tspan><tspan class="t2">:-----:::::</tspan><tspan class="t1">:::..:..</tspan><tspan class="t4">+</tspan><tspan class="t5">@%</tspan></text>
+                <text x="0" y="798.5"><tspan class="t5">*##***</tspan><tspan class="t4">++++</tspan><tspan class="t3">====--====---</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">:---::::::</tspan><tspan class="t1">::..:::.</tspan><tspan class="t4">+</tspan><tspan class="t5">@</tspan></text>
+                <text x="0" y="808.5"><tspan class="t1"> </tspan><tspan class="t4">+=+++++=</tspan><tspan class="t3">===--------=-=</tspan><tspan class="t4">+</tspan><tspan class="t2">-----:::::::</tspan><tspan class="t1">:::::::</tspan><tspan class="t4">+</tspan><tspan class="t5">@*</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="818.5"><tspan class="t1">   </tspan><tspan class="t4">++=</tspan><tspan class="t3">====--</tspan><tspan class="t2">------</tspan><tspan class="t3">----</tspan><tspan class="t2">-:-:::::::::</tspan><tspan class="t1">:::::::.</tspan><tspan class="t2">:</tspan><tspan class="t5">#%*#*</tspan></text>
               </g>
               <g class="ascii-layer-dark" font-size="10" xml:space="preserve">
-                <text x="0" y="8.5"><tspan class="t2">.</tspan><tspan class="t3">:--------::</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="18.5"><tspan class="t3">-===++</tspan><tspan class="t4">+++++**+=</tspan><tspan class="t3">-.</tspan></text>
-                <text x="0" y="28.5"><tspan class="t3">:=========+</tspan><tspan class="t4">+++****=</tspan><tspan class="t3">:.</tspan></text>
-                <text x="0" y="38.5"><tspan class="t3">-===++==+</tspan><tspan class="t4">+++</tspan><tspan class="t3">++</tspan><tspan class="t4">+++**</tspan><tspan class="t5">*</tspan><tspan class="t4">*+-</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="48.5"><tspan class="t3">-=</tspan><tspan class="t4">++++++++++</tspan><tspan class="t3">+</tspan><tspan class="t4">++++++++**</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t3">-.</tspan></text>
-                <text x="0" y="58.5"><tspan class="t3">-</tspan><tspan class="t4">+++++++++++++++++++++++***+</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="68.5"><tspan class="t4">-+++++++++++++++++++++++++**</tspan><tspan class="t5">*</tspan><tspan class="t4">*-</tspan></text>
-                <text x="0" y="78.5"><tspan class="t4">-++++++++++++++*+++*++++++++****</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="88.5"><tspan class="t4">-+++++++++*+*********+***++++****+</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="98.5"><tspan class="t4">-++++++**********************+*****</tspan><tspan class="t3">=</tspan></text>
-                <text x="0" y="108.5"><tspan class="t4">-+++++*****************************++=</tspan></text>
-                <text x="0" y="118.5"><tspan class="t4">-+++++********************</tspan><tspan class="t5">*</tspan><tspan class="t4">***********</tspan><tspan class="t5">#</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="128.5"><tspan class="t4">-+++++********************</tspan><tspan class="t5">##*#</tspan><tspan class="t4">*****</tspan><tspan class="t5">**</tspan><tspan class="t4">++</tspan><tspan class="t5">#</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="138.5"><tspan class="t4">-+++++****************</tspan><tspan class="t5">***#########</tspan><tspan class="t4">**</tspan><tspan class="t5">*</tspan><tspan class="t4">**+</tspan><tspan class="t5">%</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="148.5"><tspan class="t4">-++++*****************</tspan><tspan class="t5">##############*</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">++</tspan><tspan class="t5">%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="158.5"><tspan class="t4">-++******************</tspan><tspan class="t5">*#############%%#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">**</tspan><tspan class="t5">#</tspan></text>
-                <text x="0" y="168.5"><tspan class="t4">-********************</tspan><tspan class="t5">#####%#%######%#%###</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="178.5"><tspan class="t4">-++****************</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">**###################</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
-                <text x="0" y="188.5"><tspan class="t4">-++****+************</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">**##################</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="198.5"><tspan class="t4">-++*******+++**********</tspan><tspan class="t5">#</tspan><tspan class="t4">***</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">*##############</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="208.5"><tspan class="t4">-++++****+**+++++*******</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">**#</tspan><tspan class="t4">*</tspan><tspan class="t5">###############</tspan></text>
-                <text x="0" y="218.5"><tspan class="t4">-+++++*****+**+*+****</tspan><tspan class="t5">*</tspan><tspan class="t4">**</tspan><tspan class="t5">***</tspan><tspan class="t4">**</tspan><tspan class="t5">##############*%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="228.5"><tspan class="t4">-++++++++++**++****</tspan><tspan class="t5">*</tspan><tspan class="t4">**</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#*</tspan><tspan class="t4">*</tspan><tspan class="t5">*###########*#*#</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="238.5"><tspan class="t4">-+++++++++**********</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">**</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">**</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">**########***#%</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="248.5"><tspan class="t4">-++++++++++*********</tspan><tspan class="t5">*</tspan><tspan class="t4">**</tspan><tspan class="t5">*##</tspan><tspan class="t4">**</tspan><tspan class="t5">###**######*</tspan><tspan class="t4">*</tspan><tspan class="t5">**##</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="258.5"><tspan class="t4">-++++++++++********</tspan><tspan class="t5">#**</tspan><tspan class="t4">**</tspan><tspan class="t5">*#*</tspan><tspan class="t4">**</tspan><tspan class="t5">#*#</tspan><tspan class="t4">**</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">####</tspan><tspan class="t4">**</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#*</tspan></text>
-                <text x="0" y="268.5"><tspan class="t4">-+++++++++++******</tspan><tspan class="t5">*####**#*</tspan><tspan class="t4">**</tspan><tspan class="t5">*</tspan><tspan class="t4">****</tspan><tspan class="t5">*##*</tspan><tspan class="t4">*</tspan><tspan class="t5">**#*</tspan><tspan class="t4">*</tspan><tspan class="t5">##</tspan></text>
-                <text x="0" y="278.5"><tspan class="t4">-++++++++*++******</tspan><tspan class="t5">***#####*#</tspan><tspan class="t4">****</tspan><tspan class="t5">#*</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">**+*****</tspan><tspan class="t5">#%</tspan></text>
-                <text x="0" y="288.5"><tspan class="t4">-+++++++++***+********</tspan><tspan class="t5">*#%#######*</tspan><tspan class="t4">**********</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="298.5"><tspan class="t4">-+++++++++*****</tspan><tspan class="t5">*#</tspan><tspan class="t4">****</tspan><tspan class="t5">#</tspan><tspan class="t4">***</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">#%%%##*</tspan><tspan class="t4">**</tspan><tspan class="t5">##</tspan><tspan class="t4">******</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="308.5"><tspan class="t3">-=+</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=+=</tspan><tspan class="t4">*</tspan><tspan class="t3">==+===-==-</tspan><tspan class="t2">----:::--</tspan><tspan class="t4">+</tspan><tspan class="t5">%%%%</tspan><tspan class="t4">**</tspan><tspan class="t5">#*#</tspan><tspan class="t4">****</tspan><tspan class="t5">#%</tspan></text>
-                <text x="0" y="318.5"><tspan class="t3">-===-==</tspan><tspan class="t2">:</tspan><tspan class="t3">-=</tspan><tspan class="t2">-::</tspan><tspan class="t1">:........:.....</tspan><tspan class="t2">:</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t3">+</tspan><tspan class="t5">#%%</tspan><tspan class="t4">*</tspan><tspan class="t5">####</tspan><tspan class="t4">*+*</tspan><tspan class="t5">#%</tspan></text>
-                <text x="0" y="328.5"><tspan class="t3">:-==</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">................::::.:</tspan><tspan class="t3">-</tspan><tspan class="t5">*%####</tspan><tspan class="t4">*+*</tspan><tspan class="t5">%#</tspan></text>
-                <text x="0" y="338.5"><tspan class="t3">-=--</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">::</tspan><tspan class="t1">::.........</tspan><tspan class="t2">::-</tspan><tspan class="t3">-=+==</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t2">-:</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t5">*%##%</tspan><tspan class="t4">+**</tspan><tspan class="t5">%</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="348.5"><tspan class="t4">=*</tspan><tspan class="t3">=-</tspan><tspan class="t2">-:</tspan><tspan class="t1">::</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">::::-</tspan><tspan class="t3">-===</tspan><tspan class="t4">++++++*****+</tspan><tspan class="t3">==-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">%###</tspan><tspan class="t4">*+*</tspan><tspan class="t5">%</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="358.5"><tspan class="t4">=**+</tspan><tspan class="t3">-</tspan><tspan class="t2">:::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">::.::::</tspan><tspan class="t2">::</tspan><tspan class="t1">:</tspan><tspan class="t2">::-</tspan><tspan class="t3">-=</tspan><tspan class="t2">--</tspan><tspan class="t3">=</tspan><tspan class="t4">+*+++*++*</tspan><tspan class="t5">#%##</tspan><tspan class="t4">**</tspan><tspan class="t5">#%  </tspan><tspan class="t2">.</tspan><tspan class="t3">.</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="368.5"><tspan class="t4">=</tspan><tspan class="t5">##</tspan><tspan class="t4">*+</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t1">::.:::::</tspan><tspan class="t2">:</tspan><tspan class="t1">:.......</tspan><tspan class="t2">-</tspan><tspan class="t3">==</tspan><tspan class="t2">::-</tspan><tspan class="t4">+**+</tspan><tspan class="t3">+</tspan><tspan class="t4">**</tspan><tspan class="t5">#%#%#</tspan><tspan class="t4">*</tspan><tspan class="t5">#*</tspan><tspan class="t2">.</tspan><tspan class="t3">=</tspan><tspan class="t5">%%%%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="378.5"><tspan class="t4">=</tspan><tspan class="t5">#%#</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">::</tspan><tspan class="t3">--</tspan><tspan class="t2">:</tspan><tspan class="t1">:..</tspan><tspan class="t2">:</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t1">......</tspan><tspan class="t2">:</tspan><tspan class="t1">..:</tspan><tspan class="t2">::::</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">++*</tspan><tspan class="t5">##%##</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">+*</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t2">-</tspan><tspan class="t5">#%</tspan></text>
-                <text x="0" y="388.5"><tspan class="t4">-</tspan><tspan class="t5">#%#</tspan><tspan class="t4">*</tspan><tspan class="t3">+-</tspan><tspan class="t2">-</tspan><tspan class="t3">-=</tspan><tspan class="t2">-----:-::---:</tspan><tspan class="t3">==</tspan><tspan class="t2">:</tspan><tspan class="t1">::..:</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">**+*</tspan><tspan class="t5">#####</tspan><tspan class="t3">=</tspan><tspan class="t5">#%*</tspan><tspan class="t4">*+</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="398.5"><tspan class="t4">=</tspan><tspan class="t5">%#*</tspan><tspan class="t4">*++</tspan><tspan class="t3">=--</tspan><tspan class="t2">-:::-</tspan><tspan class="t3">-=-===</tspan><tspan class="t4">++*</tspan><tspan class="t5">###%#</tspan><tspan class="t4">+</tspan><tspan class="t3">===+</tspan><tspan class="t4">+**</tspan><tspan class="t5">#####</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">*+*</tspan><tspan class="t5">%</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="408.5"><tspan class="t4">=</tspan><tspan class="t5">###</tspan><tspan class="t4">***++</tspan><tspan class="t3">+=-</tspan><tspan class="t2">-:</tspan><tspan class="t1">:::</tspan><tspan class="t2">::-</tspan><tspan class="t3">--=====</tspan><tspan class="t4">++</tspan><tspan class="t5">#%#</tspan><tspan class="t4">****</tspan><tspan class="t5">#######</tspan><tspan class="t4">***</tspan><tspan class="t5">#%</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="418.5"><tspan class="t4">=</tspan><tspan class="t5">###</tspan><tspan class="t4">**</tspan><tspan class="t5">#</tspan><tspan class="t4">****++</tspan><tspan class="t3">==-</tspan><tspan class="t2">---::::-</tspan><tspan class="t3">-=</tspan><tspan class="t4">++*****</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">######%#</tspan><tspan class="t4">+</tspan><tspan class="t5">#%%%</tspan><tspan class="t3">+</tspan><tspan class="t2">:</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
-                <text x="0" y="428.5"><tspan class="t5">=####</tspan><tspan class="t4">**********+</tspan><tspan class="t3">+</tspan><tspan class="t4">++++++++++***</tspan><tspan class="t5">*</tspan><tspan class="t4">****</tspan><tspan class="t5">######%#</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t4">++</tspan><tspan class="t5">%#</tspan><tspan class="t2">-</tspan><tspan class="t5">%</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="438.5"><tspan class="t5">=######*#</tspan><tspan class="t4">*********++++++*******</tspan><tspan class="t5">*#########%</tspan><tspan class="t4">*</tspan><tspan class="t1">.:</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">+</tspan><tspan class="t5">*</tspan></text>
-                <text x="0" y="448.5"><tspan class="t4">=</tspan><tspan class="t5">*###***###</tspan><tspan class="t4">*+****</tspan><tspan class="t5">*</tspan><tspan class="t4">***+******</tspan><tspan class="t5">###*##########%</tspan><tspan class="t3">=</tspan><tspan class="t1">:</tspan><tspan class="t2">:-</tspan><tspan class="t4">+</tspan><tspan class="t5">#%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="458.5"><tspan class="t4">=</tspan><tspan class="t5">#%%%#</tspan><tspan class="t4">****+****************</tspan><tspan class="t5">#############*#%%</tspan><tspan class="t2">-:</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t5">%</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="468.5"><tspan class="t4">=</tspan><tspan class="t5">#%%%%%%##</tspan><tspan class="t4">*</tspan><tspan class="t3">==</tspan><tspan class="t4">++*********</tspan><tspan class="t5">**##*##########</tspan><tspan class="t4">**</tspan><tspan class="t5">#*#</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="478.5"><tspan class="t4">-**+*</tspan><tspan class="t5">*%%%%%</tspan><tspan class="t3">=-==</tspan><tspan class="t4">+*++*****</tspan><tspan class="t5">**###########**</tspan><tspan class="t4">**</tspan><tspan class="t5">*#</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t4">+</tspan><tspan class="t5">%%</tspan><tspan class="t2">:</tspan></text>
-                <text x="0" y="488.5"><tspan class="t3">-</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">+*</tspan><tspan class="t5">##%</tspan><tspan class="t3">======</tspan><tspan class="t4">+++******</tspan><tspan class="t5">**#########*</tspan><tspan class="t4">***</tspan><tspan class="t5">#</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t4">*</tspan><tspan class="t5">%#</tspan><tspan class="t4">+</tspan><tspan class="t5">%</tspan></text>
-                <text x="0" y="498.5"><tspan class="t4">-</tspan><tspan class="t2">-</tspan><tspan class="t1">:....</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">**</tspan><tspan class="t3">=</tspan><tspan class="t4">++</tspan><tspan class="t3">====+</tspan><tspan class="t4">++*******</tspan><tspan class="t5">*#######</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">**</tspan><tspan class="t5">##</tspan><tspan class="t4">**</tspan><tspan class="t5">#%#</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
-                <text x="0" y="508.5"><tspan class="t4">-</tspan><tspan class="t3">-+</tspan><tspan class="t4">+</tspan><tspan class="t3">+</tspan><tspan class="t2">-</tspan><tspan class="t1">..</tspan><tspan class="t2">-</tspan><tspan class="t4">+++*++</tspan><tspan class="t3">=====</tspan><tspan class="t4">++******</tspan><tspan class="t5">*#####</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">****</tspan><tspan class="t5">##</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t5">%%%%</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="518.5"><tspan class="t3">:</tspan><tspan class="t4">+</tspan><tspan class="t3">===</tspan><tspan class="t4">***</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">**++</tspan><tspan class="t3">==-==</tspan><tspan class="t4">+++****</tspan><tspan class="t5">*###**</tspan><tspan class="t4">*****</tspan><tspan class="t5">##%</tspan><tspan class="t2">:</tspan><tspan class="t4">+</tspan><tspan class="t2">:-</tspan><tspan class="t5">%%</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="528.5"><tspan class="t3">:</tspan><tspan class="t2">-:</tspan><tspan class="t1">:</tspan><tspan class="t2">:-</tspan><tspan class="t3">+</tspan><tspan class="t4">**</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">****+</tspan><tspan class="t3">=-===</tspan><tspan class="t4">+****</tspan><tspan class="t5">***</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">****</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#*#</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t1">..</tspan><tspan class="t3">+</tspan><tspan class="t5">%</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="538.5"><tspan class="t2">.</tspan><tspan class="t1">..:.</tspan><tspan class="t2">:--</tspan><tspan class="t3">+=</tspan><tspan class="t4">*++</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">***+</tspan><tspan class="t3">--=+</tspan><tspan class="t4">+*****</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan><tspan class="t4">****</tspan><tspan class="t5">**##</tspan><tspan class="t4">**</tspan><tspan class="t3">=-</tspan><tspan class="t1">:</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="548.5"><tspan class="t2">.</tspan><tspan class="t1">:....</tspan><tspan class="t2">:::::-</tspan><tspan class="t3">=</tspan><tspan class="t4">++++</tspan><tspan class="t3">=+</tspan><tspan class="t4">**</tspan><tspan class="t3">=-=+</tspan><tspan class="t4">+****</tspan><tspan class="t5">*</tspan><tspan class="t4">*******</tspan><tspan class="t5">###</tspan><tspan class="t3">-</tspan><tspan class="t5">#</tspan><tspan class="t4">**</tspan><tspan class="t5">%%</tspan><tspan class="t3">.</tspan></text>
-                <text x="0" y="558.5"><tspan class="t4">-**</tspan><tspan class="t3">-</tspan><tspan class="t1">::</tspan><tspan class="t2">::</tspan><tspan class="t1">..</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t2">-</tspan><tspan class="t3">-+</tspan><tspan class="t5">*</tspan><tspan class="t3">==+</tspan><tspan class="t4">+*****+****</tspan><tspan class="t5">*#*%</tspan><tspan class="t4">+</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">:</tspan></text>
-                <text x="0" y="568.5"><tspan class="t4">-++*++</tspan><tspan class="t3">+=--==-</tspan><tspan class="t1">:....:</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">=+</tspan><tspan class="t4">+*****+*****</tspan><tspan class="t5">##%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="578.5"><tspan class="t2">.:::::::</tspan><tspan class="t3">-=</tspan><tspan class="t4">++*+</tspan><tspan class="t2">:</tspan><tspan class="t1">:...::</tspan><tspan class="t2">:-</tspan><tspan class="t3">==</tspan><tspan class="t4">+*****+***</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#%%</tspan></text>
-                <text x="0" y="588.5"><tspan class="t1">.::....:.....:</tspan><tspan class="t2">::</tspan><tspan class="t1">..:...:</tspan><tspan class="t3">=</tspan><tspan class="t4">*+*****+****</tspan><tspan class="t5">##%</tspan><tspan class="t4">=</tspan></text>
-                <text x="0" y="598.5"><tspan class="t4">-*++**</tspan><tspan class="t5">###</tspan><tspan class="t4">*</tspan><tspan class="t3">=-</tspan><tspan class="t2">-:-</tspan><tspan class="t3">-</tspan><tspan class="t2">:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t4">+*******+****</tspan><tspan class="t5">*#%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="608.5"><tspan class="t3">-</tspan><tspan class="t4">++*****</tspan><tspan class="t5">####%##</tspan><tspan class="t4">*++</tspan><tspan class="t3">==-=</tspan><tspan class="t4">+*+***********</tspan><tspan class="t5">*%</tspan><tspan class="t4">+</tspan></text>
-                <text x="0" y="618.5"><tspan class="t3">:====</tspan><tspan class="t4">++******</tspan><tspan class="t5">#</tspan><tspan class="t4">******+</tspan><tspan class="t3">==+</tspan><tspan class="t4">++**********</tspan><tspan class="t5">##</tspan></text>
-                <text x="0" y="628.5"><tspan class="t2">:--</tspan><tspan class="t3">-====+</tspan><tspan class="t4">+</tspan><tspan class="t3">+</tspan><tspan class="t4">+*******++</tspan><tspan class="t3">===+</tspan><tspan class="t4">++*********</tspan><tspan class="t5">%</tspan><tspan class="t3">-</tspan></text>
-                <text x="0" y="638.5"><tspan class="t1">.</tspan><tspan class="t2">:::::</tspan><tspan class="t3">-=+</tspan><tspan class="t4">+**********</tspan><tspan class="t3">+====</tspan><tspan class="t4">++++*****</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="648.5"><tspan class="t1">.</tspan><tspan class="t2">::::-</tspan><tspan class="t3">=+</tspan><tspan class="t4">++*+******+++</tspan><tspan class="t3">=</tspan><tspan class="t4">+++</tspan><tspan class="t3">=</tspan><tspan class="t4">+++*****</tspan><tspan class="t5">*</tspan><tspan class="t3">=</tspan><tspan class="t5">#</tspan></text>
-                <text x="0" y="658.5"><tspan class="t1">.</tspan><tspan class="t2">-</tspan><tspan class="t3">==+=+</tspan><tspan class="t4">+++*+++*+++++</tspan><tspan class="t3">=</tspan><tspan class="t4">+++**+++**+*+</tspan><tspan class="t3">-</tspan><tspan class="t5">#%</tspan></text>
-                <text x="0" y="668.5"><tspan class="t2">.</tspan><tspan class="t3">-</tspan><tspan class="t4">+***+++++****++</tspan><tspan class="t3">====</tspan><tspan class="t4">+*</tspan><tspan class="t3">=</tspan><tspan class="t4">**</tspan><tspan class="t3">+</tspan><tspan class="t4">++++</tspan><tspan class="t3">==</tspan><tspan class="t2">-</tspan><tspan class="t4">*</tspan><tspan class="t5">%%</tspan></text>
-                <text x="0" y="678.5"><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">+*********</tspan><tspan class="t5">**</tspan><tspan class="t4">+++</tspan><tspan class="t3">===-===</tspan><tspan class="t4">*++*+++</tspan><tspan class="t2">--</tspan><tspan class="t4">*</tspan><tspan class="t5">%%%</tspan></text>
-                <text x="0" y="688.5"><tspan class="t2">:</tspan><tspan class="t3">=-=</tspan><tspan class="t4">++****</tspan><tspan class="t5">*</tspan><tspan class="t4">+*</tspan><tspan class="t5">#</tspan><tspan class="t4">*+</tspan><tspan class="t3">=-=-</tspan><tspan class="t2">:</tspan><tspan class="t3">--</tspan><tspan class="t4">+</tspan><tspan class="t3">+</tspan><tspan class="t4">+**+</tspan><tspan class="t3">-</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t5">*##%%</tspan></text>
-                <text x="0" y="698.5"><tspan class="t2">.--</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">++***++*</tspan><tspan class="t5">#</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t2">:--</tspan><tspan class="t3">==</tspan><tspan class="t4">*+</tspan><tspan class="t3">=</tspan><tspan class="t2">:-</tspan><tspan class="t4">+**</tspan><tspan class="t5">##%%</tspan></text>
-                <text x="0" y="708.5"><tspan class="t2">.-</tspan><tspan class="t3">--=</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan><tspan class="t4">+</tspan><tspan class="t3">==-</tspan><tspan class="t2">-</tspan><tspan class="t1">:</tspan><tspan class="t2">--</tspan><tspan class="t3">--=</tspan><tspan class="t2">--</tspan><tspan class="t3">-=</tspan><tspan class="t4">****</tspan><tspan class="t5">##%%</tspan></text>
-                <text x="0" y="718.5"><tspan class="t2">.:-</tspan><tspan class="t3">-</tspan><tspan class="t1">:</tspan><tspan class="t2">-:</tspan><tspan class="t3">=-</tspan><tspan class="t2">-:</tspan><tspan class="t3">=-=-</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t2">:::-:-::</tspan><tspan class="t3">-</tspan><tspan class="t4">+******</tspan><tspan class="t5">##%%</tspan></text>
-                <text x="0" y="728.5"><tspan class="t1">.:</tspan><tspan class="t2">:::::-:::--</tspan><tspan class="t3">=-</tspan><tspan class="t2">::</tspan><tspan class="t1">:::</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">+*++*+***</tspan><tspan class="t5">##%%</tspan></text>
-                <text x="0" y="738.5"><tspan class="t1">.:::::</tspan><tspan class="t2">-:</tspan><tspan class="t1">::</tspan><tspan class="t2">::::::</tspan><tspan class="t1">::..:</tspan><tspan class="t2">-</tspan><tspan class="t4">+++++++****</tspan><tspan class="t5">###%</tspan></text>
-                <text x="0" y="748.5"><tspan class="t1">....:.:.:</tspan><tspan class="t2">:</tspan><tspan class="t1">.:.:.....:</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t3">=+=</tspan><tspan class="t4">+++++***</tspan><tspan class="t5">###%</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="758.5"><tspan class="t1">.........:....:..</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">-==</tspan><tspan class="t4">+++++*****</tspan><tspan class="t5">##%*</tspan></text>
-                <text x="0" y="768.5"><tspan class="t1">...............:</tspan><tspan class="t3">-</tspan><tspan class="t4">*+</tspan><tspan class="t3">+==++</tspan><tspan class="t4">++*++****</tspan><tspan class="t5">*###%*</tspan><tspan class="t2">.</tspan></text>
-                <text x="0" y="778.5"><tspan class="t1">...........:</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan><tspan class="t4">++++</tspan><tspan class="t3">=+</tspan><tspan class="t4">++++++*******</tspan><tspan class="t5">####%%</tspan><tspan class="t4">+</tspan><tspan class="t2">:::</tspan><tspan class="t3">.</tspan></text>
-                <text x="0" y="788.5"><tspan class="t1">.......</tspan><tspan class="t2">:::</tspan><tspan class="t3">=</tspan><tspan class="t4">+**+</tspan><tspan class="t3">+++==+</tspan><tspan class="t4">++**+*+*******</tspan><tspan class="t5">#*###%%</tspan><tspan class="t3">=</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan></text>
-                <text x="0" y="798.5"><tspan class="t2">.::--</tspan><tspan class="t3">-=-==</tspan><tspan class="t4">++++++</tspan><tspan class="t3">====</tspan><tspan class="t4">+++</tspan><tspan class="t2">-</tspan><tspan class="t3">+</tspan><tspan class="t4">**++******</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">####%%</tspan><tspan class="t3">=</tspan><tspan class="t2">:</tspan></text>
-                <text x="0" y="808.5"><tspan class="t1"> </tspan><tspan class="t2">..:</tspan><tspan class="t3">--=====+</tspan><tspan class="t4">++++++++</tspan><tspan class="t3">+</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t4">**++********</tspan><tspan class="t5">*#####%</tspan><tspan class="t3">-</tspan><tspan class="t2">:..</tspan></text>
-                <text x="0" y="818.5"><tspan class="t1">   </tspan><tspan class="t3">:-----=</tspan><tspan class="t4">=============+====++++++++</tspan><tspan class="t5">++++**+</tspan><tspan class="t1">..</tspan><tspan class="t2">::.</tspan></text>
+                <text x="0" y="8.5"><tspan class="t3">.------==--:.</tspan></text>
+                <text x="0" y="18.5"><tspan class="t3">-=++</tspan><tspan class="t4">+++++++**+=</tspan><tspan class="t3">-.</tspan></text>
+                <text x="0" y="28.5"><tspan class="t3">:====+</tspan><tspan class="t4">+++++++*****=</tspan><tspan class="t3">-.</tspan></text>
+                <text x="0" y="38.5"><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">+</tspan><tspan class="t4">+++++++++++++***</tspan><tspan class="t5">*</tspan><tspan class="t4">*+=</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="48.5"><tspan class="t4">-+++++++**+*+**********</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t3">-.</tspan></text>
+                <text x="0" y="58.5"><tspan class="t4">-+++***********************+</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="68.5"><tspan class="t4">-+++++***+******************</tspan><tspan class="t5">*</tspan><tspan class="t4">*-</tspan></text>
+                <text x="0" y="78.5"><tspan class="t4">-++*****************************</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="88.5"><tspan class="t4">-********************************+</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="98.5"><tspan class="t4">-+**************</tspan><tspan class="t5">******</tspan><tspan class="t4">*</tspan><tspan class="t5">***</tspan><tspan class="t4">*********=</tspan></text>
+                <text x="0" y="108.5"><tspan class="t4">-**********</tspan><tspan class="t5">**#*##*############***</tspan><tspan class="t4">****=</tspan></text>
+                <text x="0" y="118.5"><tspan class="t4">=**********</tspan><tspan class="t5">**#*####################</tspan><tspan class="t4">***</tspan><tspan class="t5">*</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="128.5"><tspan class="t4">=********</tspan><tspan class="t5">*****############%%#%#######</tspan><tspan class="t4">*+</tspan><tspan class="t5">#</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="138.5"><tspan class="t4">=*******</tspan><tspan class="t5">****#############%%%%%%%%%####</tspan><tspan class="t4">*+</tspan><tspan class="t5">%</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="148.5"><tspan class="t4">=*****</tspan><tspan class="t5">**</tspan><tspan class="t4">*</tspan><tspan class="t5">*#*###########%%%%%%%%%%%%%###</tspan><tspan class="t4">**</tspan><tspan class="t5">%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="158.5"><tspan class="t4">=*****</tspan><tspan class="t5">****###*#########%%%%%%%%%%%%%%%#%#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan></text>
+                <text x="0" y="168.5"><tspan class="t4">=******</tspan><tspan class="t5">*######*#######%%%%%%%%%%%%%%%%%%#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="178.5"><tspan class="t4">=******</tspan><tspan class="t5">***####*########%%%%%%%%%%%%%%%%%%%</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
+                <text x="0" y="188.5"><tspan class="t4">=********</tspan><tspan class="t5">*</tspan><tspan class="t4">*****</tspan><tspan class="t5">###########%%%%%%%%%%%%%%%%##</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="198.5"><tspan class="t4">=**************</tspan><tspan class="t5">*###########%##%%%%%%%%%%%%%#</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="208.5"><tspan class="t4">=****************</tspan><tspan class="t5">*############%%%%%%%%%%%%%##</tspan></text>
+                <text x="0" y="218.5"><tspan class="t4">=****************</tspan><tspan class="t5">##############%%%%%%%%%%%%#%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="228.5"><tspan class="t4">-****************</tspan><tspan class="t5">###############%%%%%%%%%###%</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="238.5"><tspan class="t4">=*************</tspan><tspan class="t5">**#################%%%%%%%####%</tspan><tspan class="t4">-</tspan></text>
+                <text x="0" y="248.5"><tspan class="t4">=************</tspan><tspan class="t5">#*#########%##########%%%%######</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="258.5"><tspan class="t4">=***********</tspan><tspan class="t5">*#######################%%%######*</tspan></text>
+                <text x="0" y="268.5"><tspan class="t4">=************</tspan><tspan class="t5">#########%############%#######</tspan><tspan class="t4">*</tspan><tspan class="t5">##</tspan></text>
+                <text x="0" y="278.5"><tspan class="t4">=************</tspan><tspan class="t5">*#########%%#############</tspan><tspan class="t4">*</tspan><tspan class="t5">####</tspan><tspan class="t4">*</tspan><tspan class="t5">#%</tspan></text>
+                <text x="0" y="288.5"><tspan class="t4">=***************</tspan><tspan class="t5">##*#####%%%%%###############*%</tspan></text>
+                <text x="0" y="298.5"><tspan class="t4">-***++*++******</tspan><tspan class="t5">*#</tspan><tspan class="t4">****</tspan><tspan class="t5">#</tspan><tspan class="t4">***</tspan><tspan class="t5">####%%%%%##########</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="308.5"><tspan class="t4">-++++++</tspan><tspan class="t3">+</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t3">==+=======---</tspan><tspan class="t2">---</tspan><tspan class="t3">---</tspan><tspan class="t4">*</tspan><tspan class="t5">%%%%##%#######%</tspan></text>
+                <text x="0" y="318.5"><tspan class="t4">-</tspan><tspan class="t3">+=====</tspan><tspan class="t2">:</tspan><tspan class="t3">-=</tspan><tspan class="t2">-::</tspan><tspan class="t1">:.....:::::::::</tspan><tspan class="t2">:::-</tspan><tspan class="t4">+</tspan><tspan class="t5">%%%##%%%#</tspan><tspan class="t4">**</tspan><tspan class="t5">#%</tspan></text>
+                <text x="0" y="328.5"><tspan class="t3">-===</tspan><tspan class="t2">-:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:</tspan><tspan class="t1">..............:::</tspan><tspan class="t2">:::::</tspan><tspan class="t3">=</tspan><tspan class="t5">#%#%%%#</tspan><tspan class="t4">**</tspan><tspan class="t5">%*</tspan></text>
+                <text x="0" y="338.5"><tspan class="t3">-==-</tspan><tspan class="t2">:::::</tspan><tspan class="t1">::.........:</tspan><tspan class="t2">::</tspan><tspan class="t3">-====+=-</tspan><tspan class="t2">-:::-</tspan><tspan class="t5">#%#%%</tspan><tspan class="t4">**</tspan><tspan class="t5">#%</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="348.5"><tspan class="t4">=*</tspan><tspan class="t3">==</tspan><tspan class="t2">-:::::</tspan><tspan class="t1">:</tspan><tspan class="t2">:::::--</tspan><tspan class="t3">-===+++</tspan><tspan class="t4">+*****+</tspan><tspan class="t3">++=-</tspan><tspan class="t4">+</tspan><tspan class="t5">%%%%#</tspan><tspan class="t4">*</tspan><tspan class="t5">*%</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="358.5"><tspan class="t4">=**+</tspan><tspan class="t3">=</tspan><tspan class="t2">-::::</tspan><tspan class="t1">::.::.:::::</tspan><tspan class="t2">:-</tspan><tspan class="t3">-=</tspan><tspan class="t2">-</tspan><tspan class="t3">-=</tspan><tspan class="t4">+*+*****</tspan><tspan class="t5">#%%%%#*#%  </tspan><tspan class="t2">.</tspan><tspan class="t3">:.</tspan></text>
+                <text x="0" y="368.5"><tspan class="t5">=##</tspan><tspan class="t4">*+</tspan><tspan class="t3">=</tspan><tspan class="t2">::</tspan><tspan class="t1">::::::.</tspan><tspan class="t2">:</tspan><tspan class="t1">........</tspan><tspan class="t2">:</tspan><tspan class="t3">==</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t4">+**++*</tspan><tspan class="t5">#%%%%#*##</tspan><tspan class="t2">:</tspan><tspan class="t4">=</tspan><tspan class="t5">#%%%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="378.5"><tspan class="t5">=#%#</tspan><tspan class="t4">*</tspan><tspan class="t3">=</tspan><tspan class="t2">--</tspan><tspan class="t3">--</tspan><tspan class="t2">:</tspan><tspan class="t1">:..</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t1">......:..:</tspan><tspan class="t2">::::</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">**</tspan><tspan class="t5">#%%%%%</tspan><tspan class="t4">*</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">*#</tspan><tspan class="t4">*</tspan><tspan class="t3">-</tspan><tspan class="t5">#%</tspan></text>
+                <text x="0" y="388.5"><tspan class="t5">=#%#</tspan><tspan class="t4">*+</tspan><tspan class="t3">=-==-</tspan><tspan class="t2">----:-::---:</tspan><tspan class="t3">==</tspan><tspan class="t2">::</tspan><tspan class="t1">:..</tspan><tspan class="t2">:-</tspan><tspan class="t3">=</tspan><tspan class="t4">***</tspan><tspan class="t5">#%%%%%</tspan><tspan class="t4">*</tspan><tspan class="t5">%%#*</tspan><tspan class="t4">+</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="398.5"><tspan class="t5">=%%##</tspan><tspan class="t4">*+</tspan><tspan class="t3">===</tspan><tspan class="t2">-:::-</tspan><tspan class="t3">----==+</tspan><tspan class="t4">++**</tspan><tspan class="t5">###</tspan><tspan class="t4">+</tspan><tspan class="t3">==+</tspan><tspan class="t4">+**</tspan><tspan class="t5">##%%%%#%#</tspan><tspan class="t4">*</tspan><tspan class="t5">*%</tspan><tspan class="t3">=-=</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="408.5"><tspan class="t5">+%%###</tspan><tspan class="t4">**++</tspan><tspan class="t3">==-</tspan><tspan class="t2">-::--</tspan><tspan class="t3">--===+</tspan><tspan class="t4">++++*</tspan><tspan class="t5">#%##*##%%%%%%%####%</tspan><tspan class="t3">=-=</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="418.5"><tspan class="t5">+%%%###</tspan><tspan class="t4">*****+</tspan><tspan class="t3">+==========+</tspan><tspan class="t4">+****</tspan><tspan class="t5">*#####%%%%%%%</tspan><tspan class="t4">*</tspan><tspan class="t5">%%%%</tspan><tspan class="t4">*</tspan><tspan class="t3">-</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
+                <text x="0" y="428.5"><tspan class="t5">+%%%%###*</tspan><tspan class="t4">**</tspan><tspan class="t5">**</tspan><tspan class="t4">*****++++*****</tspan><tspan class="t5">*#######%%%%%%%#</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t4">**</tspan><tspan class="t5">%%</tspan><tspan class="t3">-</tspan><tspan class="t5">%</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="438.5"><tspan class="t5">+%%%%%%###########**</tspan><tspan class="t4">***</tspan><tspan class="t5">*##########%%%%%%%%*</tspan><tspan class="t1">:</tspan><tspan class="t2">-</tspan><tspan class="t3">==</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan><tspan class="t4">+</tspan><tspan class="t5">#</tspan></text>
+                <text x="0" y="448.5"><tspan class="t5">=#%%%#######################%%%#%%%%%%%%%#%</tspan><tspan class="t4">+</tspan><tspan class="t2">-</tspan><tspan class="t3">-=</tspan><tspan class="t4">+</tspan><tspan class="t5">#%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="458.5"><tspan class="t5">=%%%%%####</tspan><tspan class="t4">*</tspan><tspan class="t5">*############%%%%%%%%%%%%%%%###%%</tspan><tspan class="t3">=-=</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="468.5"><tspan class="t5">=%%%%%%%%#*</tspan><tspan class="t4">+**</tspan><tspan class="t5">*#######%%%%%%%%%%%%%%%%#####%</tspan><tspan class="t4">+</tspan><tspan class="t3">==</tspan><tspan class="t4">*</tspan><tspan class="t5">%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="478.5"><tspan class="t4">=****</tspan><tspan class="t5">#%%%%%</tspan><tspan class="t4">*++**</tspan><tspan class="t5">*#####%%%%%%%%%%%%%%%######</tspan><tspan class="t4">*+</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t5">%%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="488.5"><tspan class="t4">-*+</tspan><tspan class="t3">--=</tspan><tspan class="t4">+</tspan><tspan class="t5">*#%%</tspan><tspan class="t4">++++****</tspan><tspan class="t5">######%%%%%%%%%%%#####%</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t5">%%</tspan><tspan class="t4">+</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="498.5"><tspan class="t4">-</tspan><tspan class="t2">-</tspan><tspan class="t1">:...:</tspan><tspan class="t2">-</tspan><tspan class="t3">+</tspan><tspan class="t4">**+**++++***</tspan><tspan class="t5">#######%%%%%%#########*#%#</tspan><tspan class="t4">*</tspan><tspan class="t5">*</tspan></text>
+                <text x="0" y="508.5"><tspan class="t4">-</tspan><tspan class="t3">==</tspan><tspan class="t4">+</tspan><tspan class="t3">+-</tspan><tspan class="t2">::</tspan><tspan class="t3">-</tspan><tspan class="t4">******+++++**</tspan><tspan class="t5">*#######%#%########%</tspan><tspan class="t4">*+</tspan><tspan class="t5">%%%%</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="518.5"><tspan class="t3">:====</tspan><tspan class="t4">++*</tspan><tspan class="t5">##*#*</tspan><tspan class="t4">***+</tspan><tspan class="t3">++</tspan><tspan class="t4">+++**</tspan><tspan class="t5">*###############%%</tspan><tspan class="t2">-</tspan><tspan class="t4">+</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t5">%%+</tspan></text>
+                <text x="0" y="528.5"><tspan class="t3">:</tspan><tspan class="t2">-:::-</tspan><tspan class="t3">+</tspan><tspan class="t4">**</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">#*</tspan><tspan class="t4">****+</tspan><tspan class="t3">=+</tspan><tspan class="t4">++**</tspan><tspan class="t5">################%</tspan><tspan class="t3">=</tspan><tspan class="t4">*</tspan><tspan class="t1">..</tspan><tspan class="t4">+</tspan><tspan class="t5">%</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="538.5"><tspan class="t2">.</tspan><tspan class="t1">.::.</tspan><tspan class="t2">:-</tspan><tspan class="t3">-+=</tspan><tspan class="t4">**+</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t4">***+</tspan><tspan class="t3">==</tspan><tspan class="t4">++**</tspan><tspan class="t5">################</tspan><tspan class="t4">*</tspan><tspan class="t3">==</tspan><tspan class="t1">:</tspan><tspan class="t5">*%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="548.5"><tspan class="t2">.:</tspan><tspan class="t1">....</tspan><tspan class="t2">:::--</tspan><tspan class="t3">-=</tspan><tspan class="t4">++++</tspan><tspan class="t3">+</tspan><tspan class="t4">+**</tspan><tspan class="t3">==+</tspan><tspan class="t4">+*</tspan><tspan class="t5">*#############%</tspan><tspan class="t3">=</tspan><tspan class="t5">#</tspan><tspan class="t4">**</tspan><tspan class="t5">%%</tspan><tspan class="t3">.</tspan></text>
+                <text x="0" y="558.5"><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">-</tspan><tspan class="t1">::</tspan><tspan class="t2">::</tspan><tspan class="t1">:.</tspan><tspan class="t2">::</tspan><tspan class="t3">---</tspan><tspan class="t2">--</tspan><tspan class="t3">---=</tspan><tspan class="t4">*</tspan><tspan class="t3">+=</tspan><tspan class="t4">+**</tspan><tspan class="t5">####</tspan><tspan class="t4">*</tspan><tspan class="t5">#######%</tspan><tspan class="t4">+</tspan><tspan class="t2">.</tspan><tspan class="t3">-</tspan><tspan class="t4">==</tspan><tspan class="t3">:</tspan></text>
+                <text x="0" y="568.5"><tspan class="t4">-+++++</tspan><tspan class="t3">==--==-</tspan><tspan class="t2">:</tspan><tspan class="t1">:::.:</tspan><tspan class="t2">::</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+***</tspan><tspan class="t5">###</tspan><tspan class="t4">**</tspan><tspan class="t5">######%</tspan><tspan class="t3">.</tspan></text>
+                <text x="0" y="578.5"><tspan class="t2">.:::::--</tspan><tspan class="t3">-=+</tspan><tspan class="t4">++</tspan><tspan class="t3">=</tspan><tspan class="t2">::</tspan><tspan class="t1">:..::</tspan><tspan class="t2">:</tspan><tspan class="t3">-=</tspan><tspan class="t4">+***</tspan><tspan class="t5">###</tspan><tspan class="t4">**</tspan><tspan class="t5">*##</tspan><tspan class="t4">*</tspan><tspan class="t5">##%</tspan></text>
+                <text x="0" y="588.5"><tspan class="t1">.</tspan><tspan class="t2">::</tspan><tspan class="t1">::::::::::</tspan><tspan class="t2">:::</tspan><tspan class="t1">.::...</tspan><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">**</tspan><tspan class="t5">#*###</tspan><tspan class="t4">*</tspan><tspan class="t5">*#####%</tspan><tspan class="t4">=</tspan></text>
+                <text x="0" y="598.5"><tspan class="t4">-+++**</tspan><tspan class="t5">#**</tspan><tspan class="t4">*</tspan><tspan class="t3">==-</tspan><tspan class="t2">--</tspan><tspan class="t3">-</tspan><tspan class="t2">::::::</tspan><tspan class="t3">-</tspan><tspan class="t4">+**</tspan><tspan class="t5">##*##</tspan><tspan class="t4">*</tspan><tspan class="t5">*#####%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="608.5"><tspan class="t3">-</tspan><tspan class="t4">++****</tspan><tspan class="t5">*#######</tspan><tspan class="t4">*++</tspan><tspan class="t3">+===</tspan><tspan class="t4">+***</tspan><tspan class="t5">##</tspan><tspan class="t4">*</tspan><tspan class="t5">####*###%</tspan><tspan class="t4">+</tspan></text>
+                <text x="0" y="618.5"><tspan class="t3">:==+</tspan><tspan class="t4">++*****</tspan><tspan class="t5">#*##</tspan><tspan class="t4">*****+</tspan><tspan class="t3">+</tspan><tspan class="t4">+++**</tspan><tspan class="t5">###########</tspan></text>
+                <text x="0" y="628.5"><tspan class="t3">:--==+=</tspan><tspan class="t4">++++*</tspan><tspan class="t5">*###*</tspan><tspan class="t4">***+</tspan><tspan class="t3">==</tspan><tspan class="t4">+++***</tspan><tspan class="t5">#**#*#*%</tspan><tspan class="t3">-</tspan></text>
+                <text x="0" y="638.5"><tspan class="t2">.::::</tspan><tspan class="t3">-=+</tspan><tspan class="t4">+***</tspan><tspan class="t5">#*</tspan><tspan class="t4">*</tspan><tspan class="t5">#*</tspan><tspan class="t4">***++</tspan><tspan class="t3">=</tspan><tspan class="t4">++*****</tspan><tspan class="t5">*##*#</tspan><tspan class="t4">*</tspan><tspan class="t5">#</tspan><tspan class="t3">.</tspan></text>
+                <text x="0" y="648.5"><tspan class="t1">.</tspan><tspan class="t2">--:-</tspan><tspan class="t3">-+</tspan><tspan class="t4">++*****</tspan><tspan class="t5">**</tspan><tspan class="t4">*****+*+*+***</tspan><tspan class="t5">*</tspan><tspan class="t4">***</tspan><tspan class="t5">*#</tspan><tspan class="t3">=</tspan><tspan class="t5">%</tspan></text>
+                <text x="0" y="658.5"><tspan class="t2">.</tspan><tspan class="t3">-==</tspan><tspan class="t4">+++*************</tspan><tspan class="t3">+</tspan><tspan class="t4">+*+**********</tspan><tspan class="t3">=</tspan><tspan class="t5">#%</tspan></text>
+                <text x="0" y="668.5"><tspan class="t2">:</tspan><tspan class="t3">=</tspan><tspan class="t4">+***********</tspan><tspan class="t5">*</tspan><tspan class="t4">**+</tspan><tspan class="t3">==</tspan><tspan class="t4">++*</tspan><tspan class="t3">=</tspan><tspan class="t4">**+****+</tspan><tspan class="t3">+=</tspan><tspan class="t4">*</tspan><tspan class="t5">%%</tspan></text>
+                <text x="0" y="678.5"><tspan class="t3">:=</tspan><tspan class="t4">+**</tspan><tspan class="t5">*########</tspan><tspan class="t4">**++</tspan><tspan class="t3">+===</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">******+</tspan><tspan class="t3">--</tspan><tspan class="t5">#%%%</tspan></text>
+                <text x="0" y="688.5"><tspan class="t2">:</tspan><tspan class="t3">===</tspan><tspan class="t4">+*</tspan><tspan class="t5">***##</tspan><tspan class="t4">*</tspan><tspan class="t5">*#</tspan><tspan class="t4">**</tspan><tspan class="t3">===-</tspan><tspan class="t2">:</tspan><tspan class="t3">--</tspan><tspan class="t4">++***+</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t5">###%%</tspan></text>
+                <text x="0" y="698.5"><tspan class="t2">.-</tspan><tspan class="t3">-=</tspan><tspan class="t4">++++</tspan><tspan class="t5">*#</tspan><tspan class="t4">**+*</tspan><tspan class="t5">*</tspan><tspan class="t4">+</tspan><tspan class="t3">=-</tspan><tspan class="t2">-</tspan><tspan class="t3">=</tspan><tspan class="t2">:--</tspan><tspan class="t3">==</tspan><tspan class="t4">*+</tspan><tspan class="t3">=</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t4">*</tspan><tspan class="t5">####%%</tspan></text>
+                <text x="0" y="708.5"><tspan class="t2">.-</tspan><tspan class="t3">-==-=</tspan><tspan class="t4">+</tspan><tspan class="t3">+</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">+=</tspan><tspan class="t4">+</tspan><tspan class="t3">==-</tspan><tspan class="t2">-:--</tspan><tspan class="t3">--=--=</tspan><tspan class="t4">+*</tspan><tspan class="t5">#</tspan><tspan class="t4">*</tspan><tspan class="t5">###%%</tspan></text>
+                <text x="0" y="718.5"><tspan class="t2">.:-</tspan><tspan class="t3">-</tspan><tspan class="t2">:--</tspan><tspan class="t3">=--</tspan><tspan class="t2">-</tspan><tspan class="t3">=-=-</tspan><tspan class="t2">-</tspan><tspan class="t3">-</tspan><tspan class="t2">:::-:-::</tspan><tspan class="t3">-</tspan><tspan class="t4">+****</tspan><tspan class="t5">####%%</tspan></text>
+                <text x="0" y="728.5"><tspan class="t1">.:</tspan><tspan class="t2">:::::-:::--</tspan><tspan class="t3">--</tspan><tspan class="t2">::</tspan><tspan class="t1">:::</tspan><tspan class="t2">:</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">+******</tspan><tspan class="t5">####%%</tspan></text>
+                <text x="0" y="738.5"><tspan class="t1">..:.::</tspan><tspan class="t2">::</tspan><tspan class="t1">::</tspan><tspan class="t2">:</tspan><tspan class="t1">:</tspan><tspan class="t2">:::</tspan><tspan class="t1">:::..:</tspan><tspan class="t2">-</tspan><tspan class="t4">++++*****</tspan><tspan class="t5">#####%</tspan></text>
+                <text x="0" y="748.5"><tspan class="t1">......:..:.:.......:</tspan><tspan class="t3">=</tspan><tspan class="t4">+</tspan><tspan class="t3">=</tspan><tspan class="t4">+++****</tspan><tspan class="t5">*#####%</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="758.5"><tspan class="t1">.................</tspan><tspan class="t2">:</tspan><tspan class="t3">-</tspan><tspan class="t4">+</tspan><tspan class="t3">+=+</tspan><tspan class="t4">++****</tspan><tspan class="t5">*</tspan><tspan class="t4">*</tspan><tspan class="t5">#####%*</tspan></text>
+                <text x="0" y="768.5"><tspan class="t1">...............:</tspan><tspan class="t3">-</tspan><tspan class="t4">++</tspan><tspan class="t3">++=</tspan><tspan class="t4">++*****</tspan><tspan class="t5">*#####%#%*</tspan><tspan class="t2">.</tspan></text>
+                <text x="0" y="778.5"><tspan class="t1">...........:</tspan><tspan class="t2">:-</tspan><tspan class="t3">-</tspan><tspan class="t4">++++</tspan><tspan class="t3">+</tspan><tspan class="t4">++++******</tspan><tspan class="t5">#######%%%</tspan><tspan class="t4">+</tspan><tspan class="t2">:::.</tspan></text>
+                <text x="0" y="788.5"><tspan class="t1">.......</tspan><tspan class="t2">:::</tspan><tspan class="t3">-+</tspan><tspan class="t4">+++++++++++******</tspan><tspan class="t5">*#######%%#%%</tspan><tspan class="t3">=</tspan><tspan class="t1">.</tspan><tspan class="t2">:</tspan></text>
+                <text x="0" y="798.5"><tspan class="t1">.</tspan><tspan class="t2">::::-</tspan><tspan class="t3">---=+</tspan><tspan class="t4">+++++++</tspan><tspan class="t3">+</tspan><tspan class="t4">++*+</tspan><tspan class="t3">=</tspan><tspan class="t4">+****</tspan><tspan class="t5">*#######%%###%</tspan><tspan class="t3">=</tspan><tspan class="t2">:</tspan></text>
+                <text x="0" y="808.5"><tspan class="t1"> </tspan><tspan class="t2">..:</tspan><tspan class="t3">--===++</tspan><tspan class="t4">++****++++*</tspan><tspan class="t3">+-</tspan><tspan class="t4">*****</tspan><tspan class="t5">########%%###%</tspan><tspan class="t3">=</tspan><tspan class="t2">::.</tspan></text>
+                <text x="0" y="818.5"><tspan class="t1">   </tspan><tspan class="t3">:-----</tspan><tspan class="t4">=====+++=====+</tspan><tspan class="t5">+</tspan><tspan class="t4">++++</tspan><tspan class="t5">++++++********</tspan><tspan class="t4">+</tspan><tspan class="t1">..</tspan><tspan class="t2">::.</tspan></text>
               </g>
             </svg>
           </div>
           <div class="sw-hero-copy">
             <h1 class="sw-h1">Iuri Silva</h1>
-            <p class="sw-role" data-i18n="heroRole">Data Solutions Developer (Lazy by default, so I automate everything)</p>
+            <p class="sw-role" data-i18n="heroRole">Data Solutions Developer</p>
+            <p class="sw-tagline" data-i18n="heroTagline">(Lazy by default, so I automate everything)</p>
             <p class="sw-prose" data-i18n="heroIntro1">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
             <p class="sw-prose" data-i18n="heroIntro2">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
-            <p class="sw-meta-line" data-i18n="heroMeta">Konecta Iberia · POC (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
-            <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Setúbal, Portugal</p>
+            <p class="sw-meta-line" data-i18n="heroMeta">Professional Geek · Barreiro, Portugal · Hybrid &amp; Remote (EU)</p>
+            <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Barreiro, Portugal</p>
             <div class="sw-actions">
               <button type="button" id="hero-pdf-btn" class="sw-btn-primary">
                 <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1834,8 +2193,39 @@
 
         <p class="sw-crown-summary" data-i18n="crownSummary">Modular enterprise operations suite designed to run either as standalone Google Apps Script + Google Sheets apps or unified inside a Strict TypeScript + PostgreSQL 16 multi-user server with MVCC sessions, OIDC SSO, TOTP MFA, 15 RBAC role presets, and 59-route cross-module sync.</p>
 
+        <div class="viz-panel viz-data-bar" aria-label="19-build architecture distribution">
+          <div class="viz-head">
+            <span class="viz-kicker" data-i18n="dataVizTitle">Suite Distribution · 19 Builds Across 4 Domains (Click Domain to Filter)</span>
+            <button type="button" class="viz-reset-btn" data-domain-filter="all" aria-pressed="true" data-i18n="dataFilterAll">All 19</button>
+          </div>
+          <div class="viz-stackbar" role="group" aria-label="Filter DatA domains">
+            <button type="button" class="viz-seg" data-domain-filter="g1" aria-pressed="false">
+              <span class="viz-seg-label" data-i18n="dataDom1Short">WFM &amp; Margin</span>
+              <span class="viz-seg-count tabnums">4</span>
+            </button>
+            <button type="button" class="viz-seg" data-domain-filter="g2" aria-pressed="false">
+              <span class="viz-seg-label" data-i18n="dataDom2Short">Quality, People &amp; CRM</span>
+              <span class="viz-seg-count tabnums">7</span>
+            </button>
+            <button type="button" class="viz-seg" data-domain-filter="g3" aria-pressed="false">
+              <span class="viz-seg-label" data-i18n="dataDom3Short">ETL &amp; BI Hubs</span>
+              <span class="viz-seg-count tabnums">4</span>
+            </button>
+            <button type="button" class="viz-seg" data-domain-filter="g4" aria-pressed="false">
+              <span class="viz-seg-label" data-i18n="dataDom4Short">Core &amp; Docs</span>
+              <span class="viz-seg-count tabnums">4</span>
+            </button>
+          </div>
+          <div class="viz-legend">
+            <button type="button" class="viz-legend-btn" data-domain-filter="g1"><span class="viz-swatch s1"></span><span data-i18n="dataLeg1">WFM &amp; Margin (4)</span></button>
+            <button type="button" class="viz-legend-btn" data-domain-filter="g2"><span class="viz-swatch s2"></span><span data-i18n="dataLeg2">Quality, People &amp; CRM (7)</span></button>
+            <button type="button" class="viz-legend-btn" data-domain-filter="g3"><span class="viz-swatch s3"></span><span data-i18n="dataLeg3">ETL &amp; BI Hubs (4)</span></button>
+            <button type="button" class="viz-legend-btn" data-domain-filter="g4"><span class="viz-swatch s4"></span><span data-i18n="dataLeg4">Core &amp; Docs (4)</span></button>
+          </div>
+        </div>
+
         <div class="sw-crown-grid">
-          <div class="sw-crown-group">
+          <div class="sw-crown-group" data-domain="g1">
             <h4 data-i18n="crownG1">Workforce, Forecasting &amp; Margin (4 Builds)</h4>
             <ul class="sw-crown-list">
               <li data-i18n-html="d1"><code>DatA-Schedules</code>: Erlang-C auto-sizing, statutory rest packs, 2-week planner &amp; .ics portal</li>
@@ -1845,7 +2235,7 @@
             </ul>
           </div>
 
-          <div class="sw-crown-group">
+          <div class="sw-crown-group" data-domain="g2">
             <h4 data-i18n="crownG2">Quality, People &amp; Service CRM (7 Builds)</h4>
             <ul class="sw-crown-list">
               <li data-i18n-html="d5"><code>DatA-Quality</code>: 5-section QA scorecard, CSAT/NQS surveys, 72h coaching SLA &amp; agent sign-off</li>
@@ -1858,7 +2248,7 @@
             </ul>
           </div>
 
-          <div class="sw-crown-group">
+          <div class="sw-crown-group" data-domain="g3">
             <h4 data-i18n="crownG3">ETL Pipelines, Semantic BI &amp; Ops Hubs (4 Builds)</h4>
             <ul class="sw-crown-list">
               <li data-i18n-html="d12"><code>DatA-Pipeline</code>: Data Analyst ETL Setup Studio (CSV/XLSX/HTML contracts, email poller, quarantine replay)</li>
@@ -1868,7 +2258,7 @@
             </ul>
           </div>
 
-          <div class="sw-crown-group">
+          <div class="sw-crown-group" data-domain="g4">
             <h4 data-i18n="crownG4">Governance, Routing, Core &amp; Docs (4 Builds)</h4>
             <ul class="sw-crown-list">
               <li data-i18n-html="d16"><code>DatA-Domus</code>: Admin identity/RBAC (15 role presets), DPA gates, error monitor &amp; GDPR 72h SLA</li>
@@ -2025,8 +2415,76 @@
         </div>
       </div>
 
+      <div class="viz-panel viz-gantt" aria-label="Career progression timeline">
+        <div class="viz-head">
+          <span class="viz-kicker" data-i18n="ganttTitle">Career Swimlanes · 2018 to 2026 (Hover for Details, Click to Jump)</span>
+        </div>
+        <svg class="viz-svg" viewBox="0 0 920 206" role="img" aria-label="Three-track career timeline from 2018 to 2026">
+          <line class="gantt-gridline" x1="196" y1="26" x2="196" y2="188" />
+          <line class="gantt-gridline" x1="274" y1="26" x2="274" y2="188" />
+          <line class="gantt-gridline" x1="352" y1="26" x2="352" y2="188" />
+          <line class="gantt-gridline" x1="431" y1="26" x2="431" y2="188" />
+          <line class="gantt-gridline" x1="509" y1="26" x2="509" y2="188" />
+          <line class="gantt-gridline" x1="587" y1="26" x2="587" y2="188" />
+          <line class="gantt-gridline" x1="665" y1="26" x2="665" y2="188" />
+          <line class="gantt-gridline" x1="744" y1="26" x2="744" y2="188" />
+          <line class="gantt-gridline" x1="822" y1="26" x2="822" y2="188" />
+          <line class="gantt-gridline" x1="900" y1="26" x2="900" y2="188" />
+
+          <text class="gantt-axis-label tabnums" x="196" y="17" text-anchor="middle">2018</text>
+          <text class="gantt-axis-label tabnums" x="274" y="17" text-anchor="middle">2019</text>
+          <text class="gantt-axis-label tabnums" x="352" y="17" text-anchor="middle">2020</text>
+          <text class="gantt-axis-label tabnums" x="431" y="17" text-anchor="middle">2021</text>
+          <text class="gantt-axis-label tabnums" x="509" y="17" text-anchor="middle">2022</text>
+          <text class="gantt-axis-label tabnums" x="587" y="17" text-anchor="middle">2023</text>
+          <text class="gantt-axis-label tabnums" x="665" y="17" text-anchor="middle">2024</text>
+          <text class="gantt-axis-label tabnums" x="744" y="17" text-anchor="middle">2025</text>
+          <text class="gantt-axis-label tabnums" x="822" y="17" text-anchor="middle">2026</text>
+
+          <line class="gantt-gridline" x1="0" y1="80" x2="900" y2="80" />
+          <line class="gantt-gridline" x1="0" y1="132" x2="900" y2="132" />
+          <line class="gantt-gridline" x1="0" y1="184" x2="900" y2="184" />
+
+          <text class="gantt-track-label" x="0" y="58" data-i18n="ganttTrack1">BI, WFM &amp; Automation</text>
+          <text class="gantt-track-label" x="0" y="110" data-i18n="ganttTrack2">Global Ops &amp; Leadership</text>
+          <text class="gantt-track-label" x="0" y="162" data-i18n="ganttTrack3">Hardware &amp; Industrial</text>
+
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-3" data-gantt-key="g3">
+            <rect x="730" y="42" width="22" height="24" style="fill: var(--viz-s4);" />
+            <text x="741" y="58" text-anchor="middle" style="fill: var(--viz-s4-ink);">DA</text>
+          </g>
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-1" data-gantt-key="g1">
+            <rect x="796" y="42" width="104" height="24" style="fill: var(--viz-s1);" />
+            <text x="848" y="58" text-anchor="middle" style="fill: var(--viz-s1-ink);">POC · BI &amp; WFM</text>
+          </g>
+
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-6" data-gantt-key="g6a">
+            <rect x="274" y="94" width="287" height="24" style="fill: var(--viz-s2);" />
+            <text x="417" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">Airbnb Case Mgr</text>
+          </g>
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-5" data-gantt-key="g5">
+            <rect x="563" y="94" width="76" height="24" style="fill: var(--viz-s2);" />
+            <text x="601" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">835 Ops</text>
+          </g>
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-4" data-gantt-key="g4">
+            <rect x="641" y="94" width="87" height="24" style="fill: var(--viz-s2);" />
+            <text x="684" y="110" text-anchor="middle" style="fill: var(--viz-s2-ink);">Trainer</text>
+          </g>
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-2" data-gantt-key="g2">
+            <rect x="754" y="94" width="40" height="24" style="fill: var(--viz-s3);" />
+            <text x="774" y="110" text-anchor="middle" style="fill: var(--viz-s3-ink);">PM</text>
+          </g>
+
+          <g class="gantt-bar" tabindex="0" role="button" data-xp="xp-6" data-gantt-key="g6b">
+            <rect x="196" y="146" width="76" height="24" style="fill: var(--viz-s3);" />
+            <text x="234" y="162" text-anchor="middle" style="fill: var(--viz-s3-ink);">SPIE E&amp;I</text>
+          </g>
+        </svg>
+        <div id="gantt-readout" class="viz-readout is-idle" data-i18n="ganttDefault">Hover any bar to inspect scope; click to jump to role details below.</div>
+      </div>
+
       <div>
-        <article class="sw-xp-row">
+        <article id="xp-1" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums" data-i18n="xp1Date">Sep 2025 – Present</div>
             <div class="sw-xp-org" data-i18n="xp1Org">Konecta Iberia · Multi-Account BI &amp; WFM</div>
@@ -2053,7 +2511,7 @@
           </div>
         </article>
 
-        <article class="sw-xp-row">
+        <article id="xp-2" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums" data-i18n="xp2Date">Feb 2025 – Sep 2025</div>
             <div class="sw-xp-org">Konecta</div>
@@ -2068,7 +2526,7 @@
           </div>
         </article>
 
-        <article class="sw-xp-row">
+        <article id="xp-3" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums" data-i18n="xp3Date">Nov 2024 – Feb 2025</div>
             <div class="sw-xp-org" data-i18n="xp3Org">Self-Directed</div>
@@ -2082,7 +2540,7 @@
           </div>
         </article>
 
-        <article class="sw-xp-row">
+        <article id="xp-4" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums" data-i18n="xp4Date">Sep 2023 – Oct 2024</div>
             <div class="sw-xp-org">Foundever (Airbnb Global)</div>
@@ -2096,7 +2554,7 @@
           </div>
         </article>
 
-        <article class="sw-xp-row">
+        <article id="xp-5" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums" data-i18n="xp5Date">Sep 2022 – Sep 2023</div>
             <div class="sw-xp-org">Foundever (Airbnb Milan)</div>
@@ -2110,7 +2568,7 @@
           </div>
         </article>
 
-        <article class="sw-xp-row">
+        <article id="xp-6" class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums">2018 – 2022</div>
             <div class="sw-xp-org" data-i18n="xp6Org">Airbnb (2019–2022) · SPIE Nederland at DOW Chemical (2018–2019)</div>
@@ -2133,6 +2591,65 @@
           <span class="sw-sec-num tabnums">03</span>
           <h2 id="stack-heading" class="sw-sec-title" data-i18n="secStackTitle">Technical Stack</h2>
         </div>
+      </div>
+
+      <div class="viz-panel viz-flow" aria-label="End-to-end data architecture pipeline flow">
+        <div class="viz-head">
+          <span class="viz-kicker" data-i18n="flowTitle">Architecture Flow · Sources to Delivered Outputs (Hover or Click Node to Trace)</span>
+        </div>
+        <svg class="viz-svg" viewBox="0 0 960 284" role="img" aria-label="Four-stage data pipeline diagram from operational sources to delivered BI outputs">
+          <text class="flow-stage-label" x="10" y="22" data-i18n="flowStage1">01 · SOURCES</text>
+          <text class="flow-stage-label" x="258" y="22" data-i18n="flowStage2">02 · AUTOMATION</text>
+          <text class="flow-stage-label" x="506" y="22" data-i18n="flowStage3">03 · MODELS &amp; STORAGE</text>
+          <text class="flow-stage-label" x="754" y="22" data-i18n="flowStage4">04 · OUTPUTS</text>
+
+          <path class="flow-edge" data-from="src-ccaas" data-to="ing-gas" d="M 206,64 C 232,64 232,88 258,88" />
+          <path class="flow-edge" data-from="src-ccaas" data-to="ing-py" d="M 206,64 C 232,64 232,154 258,154" />
+          <path class="flow-edge" data-from="src-ccaas" data-to="ing-fab" d="M 206,64 C 232,64 232,220 258,220" />
+          <path class="flow-edge" data-from="src-crm" data-to="ing-py" d="M 206,122 C 232,122 232,154 258,154" />
+          <path class="flow-edge" data-from="src-crm" data-to="ing-gas" d="M 206,122 C 232,122 232,88 258,88" />
+          <path class="flow-edge" data-from="src-collab" data-to="ing-gas" d="M 206,180 C 232,180 232,88 258,88" />
+          <path class="flow-edge" data-from="src-collab" data-to="ing-py" d="M 206,180 C 232,180 232,154 258,154" />
+          <path class="flow-edge" data-from="src-portal" data-to="ing-py" d="M 206,238 C 232,238 232,154 258,154" />
+          <path class="flow-edge" data-from="src-portal" data-to="ing-gas" d="M 206,238 C 232,238 232,88 258,88" />
+
+          <path class="flow-edge" data-from="ing-gas" data-to="mod-pbi" d="M 454,88 C 480,88 480,64 506,64" />
+          <path class="flow-edge" data-from="ing-gas" data-to="mod-kql" d="M 454,88 C 480,88 480,122 506,122" />
+          <path class="flow-edge" data-from="ing-gas" data-to="mod-pg" d="M 454,88 C 480,88 480,238 506,238" />
+          <path class="flow-edge" data-from="ing-py" data-to="mod-pbi" d="M 454,154 C 480,154 480,64 506,64" />
+          <path class="flow-edge" data-from="ing-py" data-to="mod-bq" d="M 454,154 C 480,154 480,180 506,180" />
+          <path class="flow-edge" data-from="ing-py" data-to="mod-pg" d="M 454,154 C 480,154 480,238 506,238" />
+          <path class="flow-edge" data-from="ing-fab" data-to="mod-kql" d="M 454,220 C 480,220 480,122 506,122" />
+
+          <path class="flow-edge" data-from="mod-pbi" data-to="out-bi" d="M 702,64 C 728,64 728,64 754,64" />
+          <path class="flow-edge" data-from="mod-pbi" data-to="out-deck" d="M 702,64 C 728,64 728,180 754,180" />
+          <path class="flow-edge" data-from="mod-kql" data-to="out-tv" d="M 702,122 C 728,122 728,122 754,122" />
+          <path class="flow-edge" data-from="mod-kql" data-to="out-bi" d="M 702,122 C 728,122 728,64 754,64" />
+          <path class="flow-edge" data-from="mod-bq" data-to="out-bi" d="M 702,180 C 728,180 728,64 754,64" />
+          <path class="flow-edge" data-from="mod-bq" data-to="out-deck" d="M 702,180 C 728,180 728,180 754,180" />
+          <path class="flow-edge" data-from="mod-pg" data-to="out-app" d="M 702,238 C 728,238 728,238 754,238" />
+          <path class="flow-edge" data-from="mod-pg" data-to="out-bi" d="M 702,238 C 728,238 728,64 754,64" />
+
+          <g class="flow-node" tabindex="0" role="button" data-node="src-ccaas"><rect x="10" y="42" width="196" height="44" /><text x="108" y="68" text-anchor="middle" data-i18n="fnSrcCcaas">Five9 SOAP &amp; Genesys</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-crm"><rect x="10" y="100" width="196" height="44" /><text x="108" y="126" text-anchor="middle" data-i18n="fnSrcCrm">Salesforce &amp; Dynamics 365</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-collab"><rect x="10" y="158" width="196" height="44" /><text x="108" y="184" text-anchor="middle" data-i18n="fnSrcCollab">SharePoint &amp; Workspace</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="src-portal"><rect x="10" y="216" width="196" height="44" /><text x="108" y="242" text-anchor="middle" data-i18n="fnSrcPortal">API-less Client Portals</text></g>
+
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-gas"><rect x="258" y="66" width="196" height="44" /><text x="356" y="92" text-anchor="middle" data-i18n="fnIngGas">Google Apps Script (clasp)</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-py"><rect x="258" y="132" width="196" height="44" /><text x="356" y="158" text-anchor="middle" data-i18n="fnIngPy">Python ETL &amp; Scrapers</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="ing-fab"><rect x="258" y="198" width="196" height="44" /><text x="356" y="224" text-anchor="middle" data-i18n="fnIngFab">Fabric Eventstream</text></g>
+
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-pbi"><rect x="506" y="42" width="196" height="44" /><text x="604" y="68" text-anchor="middle" data-i18n="fnModPbi">Power BI (PBIP / TMDL)</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-kql"><rect x="506" y="100" width="196" height="44" /><text x="604" y="126" text-anchor="middle" data-i18n="fnModKql">Fabric Eventhouse (KQL)</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-bq"><rect x="506" y="158" width="196" height="44" /><text x="604" y="184" text-anchor="middle" data-i18n="fnModBq">BigQuery Warehouse</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="mod-pg"><rect x="506" y="216" width="196" height="44" /><text x="604" y="242" text-anchor="middle" data-i18n="fnModPg">PostgreSQL 16 (DatA)</text></g>
+
+          <g class="flow-node" tabindex="0" role="button" data-node="out-bi"><rect x="754" y="42" width="196" height="44" /><text x="852" y="68" text-anchor="middle" data-i18n="fnOutBi">Executive BI &amp; WFM</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-tv"><rect x="754" y="100" width="196" height="44" /><text x="852" y="126" text-anchor="middle" data-i18n="fnOutTv">1080p Live Floor TVs</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-deck"><rect x="754" y="158" width="196" height="44" /><text x="852" y="184" text-anchor="middle" data-i18n="fnOutDeck">16-Slide MBR Decks</text></g>
+          <g class="flow-node" tabindex="0" role="button" data-node="out-app"><rect x="754" y="216" width="196" height="44" /><text x="852" y="242" text-anchor="middle" data-i18n="fnOutApp">20+ Ops Web Apps</text></g>
+        </svg>
+        <div id="flow-readout" class="viz-readout is-idle" data-i18n="flowDefault">Hover or click any node to trace upstream sources and downstream deliverables.</div>
       </div>
 
       <div class="sw-stack-grid">
@@ -2250,10 +2767,43 @@
         </div>
       </div>
     </section>
+
+    <section id="interests" class="sw-wrap sw-sec sw-print-hide" aria-labelledby="interests-heading">
+      <div class="sw-sec-head">
+        <div class="sw-sec-title-wrap">
+          <span class="sw-sec-num tabnums">05</span>
+          <h2 id="interests-heading" class="sw-sec-title" data-i18n="secInterestsTitle">Geek DNA &amp; Builder Interests</h2>
+        </div>
+      </div>
+
+      <div class="viz-panel viz-cloud" aria-label="Personal builder and engineering interests word cloud">
+        <div class="viz-head">
+          <span class="viz-kicker" data-i18n="cloudTitle">Off-Hours Builder Fuel (Hover or Click Any Interest)</span>
+        </div>
+        <svg class="viz-svg viz-cloud-svg" viewBox="0 0 920 225" role="img" aria-label="Word cloud of core technical passions and personal hobbies">
+          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw1" x="185" y="50" text-anchor="middle" font-size="28" data-i18n="cw1">Programming</text>
+          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw2" x="490" y="50" text-anchor="middle" font-size="38" data-i18n="cw2">Automation</text>
+          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw3" x="765" y="50" text-anchor="middle" font-size="28" data-i18n="cw3">Linux</text>
+
+          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw4" x="140" y="104" text-anchor="middle" font-size="26" data-i18n="cw4">Arduino</text>
+          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw5" x="345" y="104" text-anchor="middle" font-size="26" data-i18n="cw5">Gaming</text>
+          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw6" x="640" y="104" text-anchor="middle" font-size="25" data-i18n="cw6">ADV Motorcycling</text>
+
+          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw7" x="150" y="154" text-anchor="middle" font-size="19" data-i18n="cw7">Hardware DIY</text>
+          <text class="cloud-word cloud-tier-b" tabindex="0" role="button" data-word="cw8" x="395" y="154" text-anchor="middle" font-size="21" data-i18n="cw8">Self-Hosting</text>
+          <text class="cloud-word cloud-tier-a" tabindex="0" role="button" data-word="cw9" x="640" y="154" text-anchor="middle" font-size="20" data-i18n="cw9">Open Source</text>
+          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw10" x="825" y="154" text-anchor="middle" font-size="18" data-i18n="cw10">Home Lab</text>
+
+          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw11" x="290" y="198" text-anchor="middle" font-size="17" data-i18n="cw11">Raspberry Pi</text>
+          <text class="cloud-word cloud-tier-c" tabindex="0" role="button" data-word="cw12" x="595" y="198" text-anchor="middle" font-size="17" data-i18n="cw12">Problem Solving</text>
+        </svg>
+        <div id="cloud-readout" class="viz-readout is-idle" data-i18n="cloudDefault">Hover or select any topic to see how it shapes my engineering workflow.</div>
+      </div>
+    </section>
   </main>
 
   <footer class="sw-wrap sw-footer">
-    <span>iurisilvaparticular@gmail.com · Setúbal, Portugal · &copy; 2026 Iuri Silva</span>
+    <span>iurisilvaparticular@gmail.com · Barreiro, Portugal · &copy; 2026 Iuri Silva</span>
     <div class="sw-actions">
       <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
         <span>LinkedIn</span>
@@ -2286,11 +2836,13 @@
           navExperience: 'Experiência',
           navStack: 'Stack',
           navCredentials: 'Credenciais',
+          navInterests: 'ADN Geek',
           topPdf: 'Descarregar PDF',
-          heroRole: 'Data Solutions Developer (Preguiçoso por defeito, por isso automatizo tudo)',
+          heroRole: 'Data Solutions Developer',
+          heroTagline: '(Preguiçoso por defeito, por isso automatizo tudo)',
           heroIntro1: 'Desenho e implemento modelos semânticos de BI de ponta a ponta, telemetria em tempo real para contact centers, motores de previsão e aplicações web operacionais em 6 contas empresariais e 8 mercados da UE.',
           heroIntro2: 'Quando um processo de reporte é manual ou os números divergem entre equipas, investigo a lógica na origem, reconstruo o pipeline com testes automatizados e entrego a ferramenta que substitui a folha de cálculo.',
-          heroMeta: 'Konecta Iberia · POC (Set 2025 – Presente) · Setúbal, Portugal · Híbrido & Remoto (UE)',
+          heroMeta: 'Professional Geek · Barreiro, Portugal · Híbrido & Remoto (UE)',
           heroPdf: 'Descarregar CV (PDF)',
           copyEmail: 'Copiar e-mail',
           kpi1Label: 'Âmbito BI & WFM empresarial',
@@ -2418,7 +2970,58 @@
           cert9Name: 'Google Sheets: Advanced Topics',
           cert9Org: 'Certificação',
           certVerify: 'Verificar',
-          certIssued: 'Emitido'
+          certIssued: 'Emitido',
+          dataVizTitle: 'Distribuição da Suite · 19 Builds em 4 Domínios (Clique num Domínio para Filtrar)',
+          dataFilterAll: 'Todos 19',
+          dataDom1Short: 'WFM & Margem',
+          dataDom2Short: 'Qualidade, Pessoas & CRM',
+          dataDom3Short: 'ETL & Hubs BI',
+          dataDom4Short: 'Core & Docs',
+          dataLeg1: 'WFM & Margem (4)',
+          dataLeg2: 'Qualidade, Pessoas & CRM (7)',
+          dataLeg3: 'ETL & Hubs BI (4)',
+          dataLeg4: 'Core & Docs (4)',
+          ganttTitle: 'Percurso por Áreas · 2018 a 2026 (Passe para Detalhes, Clique para Ir)',
+          ganttTrack1: 'BI, WFM & Automação',
+          ganttTrack2: 'Operações & Liderança',
+          ganttTrack3: 'Hardware & Industrial',
+          ganttDefault: 'Passe o rato por qualquer barra para ver o âmbito; clique para saltar para o detalhe abaixo.',
+          flowTitle: 'Fluxo de Arquitetura · Fontes até Entregas Finais (Passe ou Clique num Nó)',
+          flowStage1: '01 · FONTES',
+          flowStage2: '02 · AUTOMAÇÃO',
+          flowStage3: '03 · MODELOS & STORAGE',
+          flowStage4: '04 · ENTREGAS',
+          fnSrcCcaas: 'Five9 SOAP & Genesys',
+          fnSrcCrm: 'Salesforce & Dynamics 365',
+          fnSrcCollab: 'SharePoint & Workspace',
+          fnSrcPortal: 'Portais sem API',
+          fnIngGas: 'Google Apps Script (clasp)',
+          fnIngPy: 'Python ETL & Scrapers',
+          fnIngFab: 'Fabric Eventstream',
+          fnModPbi: 'Power BI (PBIP / TMDL)',
+          fnModKql: 'Fabric Eventhouse (KQL)',
+          fnModBq: 'BigQuery Warehouse',
+          fnModPg: 'PostgreSQL 16 (DatA)',
+          fnOutBi: 'BI Executivo & WFM',
+          fnOutTv: 'TVs de Piso 1080p em Direto',
+          fnOutDeck: 'Decks MBR (16 Diapositivos)',
+          fnOutApp: '20+ Apps Web Operacionais',
+          flowDefault: 'Passe ou clique num nó para rastrear origens a montante e entregas finais.',
+          secInterestsTitle: 'ADN Geek & Interesses de Construção',
+          cloudTitle: 'Combustível Técnico Fora de Horas (Passe ou Clique num Tema)',
+          cw1: 'Programação',
+          cw2: 'Automação',
+          cw3: 'Linux',
+          cw4: 'Arduino',
+          cw5: 'Gaming',
+          cw6: 'Motos ADV',
+          cw7: 'Hardware DIY',
+          cw8: 'Self-Hosting',
+          cw9: 'Código Aberto',
+          cw10: 'Home Lab',
+          cw11: 'Raspberry Pi',
+          cw12: 'Resolução de Problemas',
+          cloudDefault: 'Passe ou selecione qualquer tema para ver como molda o meu fluxo de engenharia.'
         },
         es: {
           langAttr: 'es',
@@ -2433,11 +3036,13 @@
           navExperience: 'Experiencia',
           navStack: 'Stack',
           navCredentials: 'Credenciales',
+          navInterests: 'ADN Geek',
           topPdf: 'Descargar PDF',
-          heroRole: 'Data Solutions Developer (Perezoso por defecto, así que lo automatizo todo)',
+          heroRole: 'Data Solutions Developer',
+          heroTagline: '(Perezoso por defecto, así que lo automatizo todo)',
           heroIntro1: 'Diseño y construyo modelos semánticos de BI de extremo a extremo, telemetría en tiempo real para contact centers, motores de pronóstico y aplicaciones web operativas en 6 cuentas empresariales y 8 mercados de la UE.',
           heroIntro2: 'Si un reporte es manual o las métricas discrepan entre equipos, rastreo la lógica hasta su origen, reconstruyo el pipeline con pruebas automatizadas y despliego la herramienta que sustituye a la hoja de cálculo.',
-          heroMeta: 'Konecta Iberia · POC (Sep 2025 – Actualidad) · Setúbal, Portugal · Híbrido y Remoto (UE)',
+          heroMeta: 'Professional Geek · Barreiro, Portugal · Híbrido y Remoto (UE)',
           heroPdf: 'Descargar CV (PDF)',
           copyEmail: 'Copiar correo',
           kpi1Label: 'Alcance BI y WFM empresarial',
@@ -2565,7 +3170,187 @@
           cert9Name: 'Google Sheets: Advanced Topics',
           cert9Org: 'Certificación',
           certVerify: 'Verificar',
-          certIssued: 'Emitido'
+          certIssued: 'Emitido',
+          dataVizTitle: 'Distribución de la Suite · 19 Builds en 4 Dominios (Clic en un Dominio para Filtrar)',
+          dataFilterAll: 'Todos 19',
+          dataDom1Short: 'WFM y Margen',
+          dataDom2Short: 'Calidad, Personas y CRM',
+          dataDom3Short: 'ETL y Hubs BI',
+          dataDom4Short: 'Core y Docs',
+          dataLeg1: 'WFM y Margen (4)',
+          dataLeg2: 'Calidad, Personas y CRM (7)',
+          dataLeg3: 'ETL y Hubs BI (4)',
+          dataLeg4: 'Core y Docs (4)',
+          ganttTitle: 'Líneas de Carrera · 2018 a 2026 (Pase para Detalles, Clic para Ir)',
+          ganttTrack1: 'BI, WFM y Autom.',
+          ganttTrack2: 'Operaciones y Lider.',
+          ganttTrack3: 'Hardware e Industrial',
+          ganttDefault: 'Pase el ratón por cualquier barra para ver el alcance; haga clic para ir al detalle.',
+          flowTitle: 'Flujo de Arquitectura · Fuentes a Entregables (Pase o Clic en un Nodo)',
+          flowStage1: '01 · FUENTES',
+          flowStage2: '02 · AUTOMATIZACIÓN',
+          flowStage3: '03 · MODELOS Y STORAGE',
+          flowStage4: '04 · ENTREGABLES',
+          fnSrcCcaas: 'Five9 SOAP y Genesys',
+          fnSrcCrm: 'Salesforce y Dynamics 365',
+          fnSrcCollab: 'SharePoint y Workspace',
+          fnSrcPortal: 'Portales sin API',
+          fnIngGas: 'Google Apps Script (clasp)',
+          fnIngPy: 'Python ETL y Scrapers',
+          fnIngFab: 'Fabric Eventstream',
+          fnModPbi: 'Power BI (PBIP / TMDL)',
+          fnModKql: 'Fabric Eventhouse (KQL)',
+          fnModBq: 'BigQuery Warehouse',
+          fnModPg: 'PostgreSQL 16 (DatA)',
+          fnOutBi: 'BI Ejecutivo y WFM',
+          fnOutTv: 'TVs de Planta 1080p en Vivo',
+          fnOutDeck: 'Decks MBR (16 Diapositivas)',
+          fnOutApp: '20+ Apps Web Operativas',
+          flowDefault: 'Pase o haga clic en un nodo para rastrear fuentes de origen y entregas finales.',
+          secInterestsTitle: 'ADN Geek e Intereses de Construcción',
+          cloudTitle: 'Intereses Técnicos y Personales (Pase o Clic en un Tema)',
+          cw1: 'Programación',
+          cw2: 'Automatización',
+          cw3: 'Linux',
+          cw4: 'Arduino',
+          cw5: 'Gaming',
+          cw6: 'Moto ADV',
+          cw7: 'Hardware DIY',
+          cw8: 'Self-Hosting',
+          cw9: 'Código Abierto',
+          cw10: 'Home Lab',
+          cw11: 'Raspberry Pi',
+          cw12: 'Resolución de Problemas',
+          cloudDefault: 'Pase o seleccione cualquier tema para ver cómo impulsa mi forma de construir.'
+        }
+      };
+
+      var VIZ_I18N = {
+        en: {
+          gantt: {
+            g1: 'Senior Data Analyst & POC (Sep 2025 – Present): Konecta Iberia · Medallion Power BI, Microsoft Fabric KQL, Python forecasting, 20+ Apps Script & DatA builds.',
+            g2: 'Training Specialist & People Manager (Feb 2025 – Sep 2025): Konecta · Built onboarding benchmarks and KPI-linked coaching loops.',
+            g3: 'Career Transition: Data Analytics (Nov 2024 – Feb 2025): Completed Google Data Analytics plus SQL, Python, and R analytical portfolio builds.',
+            g4: 'Corporate Trainer (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Hybrid training delivery across EU, NA, LATAM, and APAC regions.',
+            g5: 'Team Coordinator (Sep 2022 – Sep 2023): Foundever (Airbnb Milan) · Led a 835-ambassador operations community and QA data sampling.',
+            g6a: 'Senior Case Manager (2019 – 2022): Airbnb · High-priority escalation synthesis across incomplete operational records.',
+            g6b: 'E&I Technician (2018 – 2019): SPIE Nederland at DOW Chemical · Industrial electronics and instrumentation maintenance.'
+          },
+          flow: {
+            'src-ccaas': 'Five9 Supervisor SOAP Web Services & Genesys Cloud queues ingested every 35s and per interval without exposing PII.',
+            'src-crm': 'Enterprise CRM ticket, presence, and SLA extracts from Salesforce and Microsoft Dynamics 365.',
+            'src-collab': 'Operational trackers, rosters, and governance files normalized out of SharePoint Online and Google Workspace.',
+            'src-portal': 'API-less client portals automated cleanly via custom headless Python and Apps Script scrapers.',
+            'ing-gas': 'Google Apps Script (clasp, V8) webhooks, SOAP pollers, JSON bridges, and automated 16-slide MBR deck updates.',
+            'ing-py': 'Python ETL runners, TOM/ADOMD semantic automation, unittest validation (165/165 tests), and P50/P90 WAPE backtesting.',
+            'ing-fab': 'Microsoft Fabric Eventstream / Azure Event Hubs streaming zero-PII contact-center queue state in real time.',
+            'mod-pbi': '12-table Bronze-to-Gold Star Schema models stored in source-controlled PBIP / PBIR / TMDL with unified DAX.',
+            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) serving live intra-day SLA, adherence, and queue telemetry queries.',
+            'mod-bq': 'Centralized BigQuery warehouse storing heavy historical multi-market campaign datasets.',
+            'mod-pg': 'PostgreSQL 16 + Strict TypeScript MVCC core backing all 18 DatA by MrDatA UI modules and 59 sync routes.',
+            'out-bi': 'Executive Power BI dashboards & custom .pbiviz WFM cards spanning 6 enterprise accounts and 8 EU markets.',
+            'out-tv': 'Live 1080p operations floor wallboards refreshing every 35s across 14 market queues.',
+            'out-deck': 'Zero-touch MBR / QBR / Annual PowerPoint (python-pptx) and Google Slides decks synced from Gold metrics.',
+            'out-app': '20+ internal web apps and the 19-build DatA suite replacing legacy manual spreadsheets.'
+          },
+          cloud: {
+            cw1: 'Programming: Python, TypeScript, Rust, and C# to turn ambiguous manual processes into deterministic, tested software.',
+            cw2: 'Automation: Lazy by default in the right way: if a human touches the same workflow three times, I script it away.',
+            cw3: 'Linux: Preferred daily runtime for containers, local LLM/forecast workflows, systemd services, and lean servers.',
+            cw4: 'Arduino: Hardware roots from ETLA (19/20 robotics grade) plus ESP32-S3, sensors, TinyUSB MSC, and industrial PLCs.',
+            cw5: 'Gaming: Systems optimization, low-latency tuning, and self-hosted local overlay/macro tooling (sDeck).',
+            cw6: 'ADV Motorcycling: Adventure riding clears the head, demands mechanical self-reliance, and rewards route planning.',
+            cw7: 'Hardware DIY: Bridging physical devices over USB-C serial, microcontrollers, and soldering benches to Python SQLite tools.',
+            cw8: 'Self-Hosting: Running private services, local QUIC/TLS file sync, and zero-cloud utilities under full ownership.',
+            cw9: 'Open Source: Shipping focused utilities (sDeck, WinTaskIT, YTVLC) and building on open protocols.',
+            cw10: 'Home Lab: Docker Compose stacks, local PostgreSQL 16 instances, and isolated integration testing environments.',
+            cw11: 'Raspberry Pi: Always-on edge nodes, telemetry collectors, and lightweight ARM automation runners.',
+            cw12: 'Problem Solving: Tracing discrepancies back to their exact source row rather than patching symptoms downstream.'
+          }
+        },
+        pt: {
+          gantt: {
+            g1: 'Analista de Dados Sénior & POC (Set 2025 – Presente): Konecta Iberia · Power BI Medallion, Fabric KQL, previsão Python, Apps Script e suite DatA.',
+            g2: 'Especialista de Formação & Gestor de Pessoas (Fev 2025 – Set 2025): Konecta · Referenciais de integração e coaching orientado a KPIs.',
+            g3: 'Transição de Carreira: Análise de Dados (Nov 2024 – Fev 2025): Google Data Analytics e projetos intensivos em SQL, Python e R.',
+            g4: 'Formador Corporativo (Set 2023 – Out 2024): Foundever (Airbnb Global) · Formação híbrida para equipas na UE, NA, LATAM e APAC.',
+            g5: 'Coordenador de Equipa (Set 2022 – Set 2023): Foundever (Airbnb Milão) · Comunidade de 835 embaixadores e amostragem QA.',
+            g6a: 'Gestor Sénior de Casos (2019 – 2022): Airbnb · Resolução rápida de escalações críticas sobre registos incompletos.',
+            g6b: 'Técnico E&I (2018 – 2019): SPIE Nederland na DOW Chemical · Manutenção industrial de eletrónica e instrumentação.'
+          },
+          flow: {
+            'src-ccaas': 'Five9 Supervisor SOAP e filas Genesys Cloud ingeridas a cada 35s e por intervalo sem exposição de PII.',
+            'src-crm': 'Extrações empresariais de tickets, presença e SLAs de Salesforce e Microsoft Dynamics 365.',
+            'src-collab': 'Folhas operacionais, escalas e governança normalizadas a partir de SharePoint Online e Google Workspace.',
+            'src-portal': 'Portais de clientes sem API automatizados com scrapers dedicados em Python e Apps Script.',
+            'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, pontes JSON e atualização automática de decks MBR.',
+            'ing-py': 'Motores ETL em Python, automação TOM/ADOMD, testes unittest (165/165) e backtesting P50/P90 em WAPE.',
+            'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitindo estados de fila sem PII em tempo real.',
+            'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tabelas) em PBIP / PBIR / TMDL com camada DAX unificada.',
+            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas ao vivo de SLA intradiário e aderência.',
+            'mod-bq': 'Warehouse centralizado em BigQuery para histórico pesado de campanhas multi-mercado.',
+            'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript com MVCC suportando os 18 módulos UI do DatA e 59 rotas.',
+            'out-bi': 'Dashboards Power BI executivos e visuais .pbiviz WFM cobrindo 6 contas e 8 mercados UE.',
+            'out-tv': 'TVs de piso 1080p em direto com atualização a cada 35s em 14 filas de mercado.',
+            'out-deck': 'Decks MBR / QBR / Anuais em PowerPoint (python-pptx) e Google Slides gerados a partir da camada Gold.',
+            'out-app': 'Mais de 20 apps web operacionais e os 19 módulos DatA substituindo folhas manuais.'
+          },
+          cloud: {
+            cw1: 'Programação: Python, TypeScript, Rust e C# para transformar processos manuais ambíguos em software testado.',
+            cw2: 'Automação: Preguiçoso no melhor sentido: se algo se repete três vezes à mão, escrevo código para nunca mais o fazer.',
+            cw3: 'Linux: Ambiente diário preferido para contentores Docker, workflows Python, serviços systemd e servidores enxutos.',
+            cw4: 'Arduino: Base de hardware desde a ETLA (robótica 19/20), ESP32-S3, sensores, TinyUSB MSC e PLCs industriais.',
+            cw5: 'Gaming: Otimização de sistemas, afinação de baixa latência e ferramentas locais de overlay/macros (sDeck).',
+            cw6: 'Motos ADV: Andar fora de estrada limpa a mente, exige autonomia mecânica e planeamento de rotas.',
+            cw7: 'Hardware DIY: Ligar dispositivos físicos por USB-C série e microcontroladores diretamente a consolas Python e SQLite.',
+            cw8: 'Self-Hosting: Serviços privados, sincronização P2P QUIC/TLS local e utilitários próprios sem dependência cloud.',
+            cw9: 'Código Aberto: Publicação de utilitários focados (sDeck, WinTaskIT, YTVLC) e preferência por protocolos abertos.',
+            cw10: 'Home Lab: Stacks Docker Compose, instâncias locais PostgreSQL 16 e ambientes isolados de testes.',
+            cw11: 'Raspberry Pi: Nós always-on na rede, coletores de telemetria e executores leves ARM.',
+            cw12: 'Resolução de Problemas: Ir à linha exata da origem do erro em vez de mascarar sintomas nos relatórios.'
+          }
+        },
+        es: {
+          gantt: {
+            g1: 'Analista de Datos Sénior y POC (Sep 2025 – Actualidad): Konecta Iberia · Power BI Medallion, Fabric KQL, pronóstico Python y suite DatA.',
+            g2: 'Especialista de Formación y Gestor de Personas (Feb 2025 – Sep 2025): Konecta · Estándares de onboarding y coaching basado en KPIs.',
+            g3: 'Transición Profesional: Análisis de Datos (Nov 2024 – Feb 2025): Google Data Analytics y proyectos intensivos en SQL, Python y R.',
+            g4: 'Formador Corporativo (Sep 2023 – Oct 2024): Foundever (Airbnb Global) · Formación híbrida para regiones UE, NA, LATAM y APAC.',
+            g5: 'Coordinador de Equipo (Sep 2022 – Sep 2023): Foundever (Airbnb Milán) · Comunidad de 835 embajadores y muestreo de QA.',
+            g6a: 'Gestor Sénior de Casos (2019 – 2022): Airbnb · Síntesis rápida de escalaciones críticas con registros incompletos.',
+            g6b: 'Técnico E&I (2018 – 2019): SPIE Nederland en DOW Chemical · Mantenimiento industrial de electrónica e instrumentación.'
+          },
+          flow: {
+            'src-ccaas': 'Five9 Supervisor SOAP y colas Genesys Cloud ingeridas cada 35s y por intervalo sin exponer PII.',
+            'src-crm': 'Extracciones empresariales de tickets, presencia y SLAs de Salesforce y Microsoft Dynamics 365.',
+            'src-collab': 'Hojas operativas, turnos y gobernanza normalizados desde SharePoint Online y Google Workspace.',
+            'src-portal': 'Portales de clientes sin API automatizados mediante scrapers en Python y Apps Script.',
+            'ing-gas': 'Webhooks Google Apps Script (clasp, V8), pollers SOAP, puentes JSON y actualización de decks MBR.',
+            'ing-py': 'Motores ETL en Python, automatización TOM/ADOMD, pruebas unittest (165/165) y backtesting P50/P90 en WAPE.',
+            'ing-fab': 'Microsoft Fabric Eventstream / Event Hubs transmitiendo estados de cola sin PII en tiempo real.',
+            'mod-pbi': 'Modelos Star Schema Bronze-to-Gold (12 tablas) en PBIP / PBIR / TMDL con capa DAX unificada.',
+            'mod-kql': 'Microsoft Fabric Eventhouse (KQL) para consultas en vivo de SLA intradía y adherencia.',
+            'mod-bq': 'Warehouse centralizado en BigQuery para históricos pesados de campañas multimercado.',
+            'mod-pg': 'Core PostgreSQL 16 + Strict TypeScript con MVCC respaldando 18 módulos UI DatA y 59 rutas.',
+            'out-bi': 'Cuadros ejecutivos Power BI y visuales .pbiviz WFM en 6 cuentas empresariales y 8 mercados UE.',
+            'out-tv': 'Pantallas de planta 1080p en vivo actualizadas cada 35s en 14 colas de mercado.',
+            'out-deck': 'Decks MBR / QBR / Anuales en PowerPoint (python-pptx) y Google Slides sincronizados con Gold.',
+            'out-app': 'Más de 20 apps web internas y la suite DatA de 19 módulos sustituyendo hojas manuales.'
+          },
+          cloud: {
+            cw1: 'Programación: Python, TypeScript, Rust y C# para convertir flujos manuales en software probado y determinista.',
+            cw2: 'Automatización: Perezoso en el mejor sentido: si repito una tarea manual tres veces, la automatizo para siempre.',
+            cw3: 'Linux: Entorno diario preferido para contenedores Docker, procesos Python, systemd y servidores ligeros.',
+            cw4: 'Arduino: Base de hardware desde ETLA (robótica 19/20), ESP32-S3, sensores, TinyUSB MSC y PLCs industriales.',
+            cw5: 'Gaming: Optimización de sistemas, baja latencia y utilidades locales de overlays y macros (sDeck).',
+            cw6: 'Moto ADV: El trail y la aventura exigen autosuficiencia mecánica, planificación de rutas y mente despejada.',
+            cw7: 'Hardware DIY: Integración directa entre microcontroladores por USB-C serie y consolas Python con SQLite.',
+            cw8: 'Self-Hosting: Servicios propios, sincronización P2P QUIC/TLS local y herramientas sin depender de terceros.',
+            cw9: 'Código Abierto: Publicación de utilidades específicas (sDeck, WinTaskIT, YTVLC) y estándares abiertos.',
+            cw10: 'Home Lab: Stacks Docker Compose, bases PostgreSQL 16 locales y entornos aislados de integración.',
+            cw11: 'Raspberry Pi: Nodos siempre activos, colectores de telemetría y ejecutores ligeros ARM.',
+            cw12: 'Resolución de Problemas: Rastrear la fila exacta de origen antes de parchear discrepancias aguas abajo.'
+          }
         }
       };
 
@@ -2714,6 +3499,32 @@
         }
 
         syncThemeUI();
+        refreshVizReadouts();
+      }
+
+      var activeDomain = 'all';
+      var activeGanttKey = null;
+      var activeFlowNode = null;
+      var activeCloudWord = null;
+
+      function setReadout(el, msg, isIdle) {
+        if (!el) return;
+        el.textContent = msg;
+        if (isIdle) {
+          el.classList.add('is-idle');
+        } else {
+          el.classList.remove('is-idle');
+        }
+      }
+
+      function refreshVizReadouts() {
+        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
+        var gEl = document.getElementById('gantt-readout');
+        var fEl = document.getElementById('flow-readout');
+        var cEl = document.getElementById('cloud-readout');
+        if (activeGanttKey && vz.gantt[activeGanttKey]) setReadout(gEl, vz.gantt[activeGanttKey], false);
+        if (activeFlowNode && vz.flow[activeFlowNode]) setReadout(fEl, vz.flow[activeFlowNode], false);
+        if (activeCloudWord && vz.cloud[activeCloudWord]) setReadout(cEl, vz.cloud[activeCloudWord], false);
       }
 
       langButtons.forEach(function (btn) {
@@ -2748,6 +3559,190 @@
 
       // Initialize theme and language
       applyLanguage(getInitialLang(), false);
+
+      // 19-build DatA domain distribution filter
+      var stackBar = document.querySelector('.viz-stackbar');
+      var domainBtns = Array.prototype.slice.call(document.querySelectorAll('[data-domain-filter]'));
+      var domainGroups = Array.prototype.slice.call(document.querySelectorAll('.sw-crown-group[data-domain]'));
+
+      function setDomainFilter(dom) {
+        activeDomain = dom || 'all';
+        if (stackBar) {
+          if (activeDomain === 'all') stackBar.classList.remove('has-filter');
+          else stackBar.classList.add('has-filter');
+        }
+        domainBtns.forEach(function (btn) {
+          var target = btn.getAttribute('data-domain-filter');
+          var isOn = target === activeDomain;
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          if (isOn && activeDomain !== 'all') btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        });
+        domainGroups.forEach(function (grp) {
+          var gd = grp.getAttribute('data-domain');
+          if (activeDomain === 'all') {
+            grp.classList.remove('is-dimmed');
+            grp.classList.remove('is-active');
+          } else if (gd === activeDomain) {
+            grp.classList.remove('is-dimmed');
+            grp.classList.add('is-active');
+          } else {
+            grp.classList.add('is-dimmed');
+            grp.classList.remove('is-active');
+          }
+        });
+      }
+
+      domainBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var chosen = btn.getAttribute('data-domain-filter');
+          setDomainFilter(chosen === activeDomain ? 'all' : chosen);
+        });
+      });
+
+      // Career Swimlane Gantt interactions
+      var ganttBars = Array.prototype.slice.call(document.querySelectorAll('.gantt-bar'));
+      var ganttReadout = document.getElementById('gantt-readout');
+      var xpTimer = null;
+
+      function focusGantt(bar, lockKey) {
+        var key = bar.getAttribute('data-gantt-key');
+        if (lockKey) activeGanttKey = key;
+        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
+        setReadout(ganttReadout, vz.gantt[key] || EN_CACHE.text.ganttDefault, false);
+        ganttBars.forEach(function (b) {
+          if (b === bar) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        });
+      }
+
+      ganttBars.forEach(function (bar) {
+        bar.addEventListener('mouseenter', function () { focusGantt(bar, false); });
+        bar.addEventListener('focus', function () { focusGantt(bar, false); });
+        bar.addEventListener('mouseleave', function () {
+          if (!activeGanttKey) {
+            ganttBars.forEach(function (b) { b.classList.remove('is-active'); });
+            var strs = getActiveStrings();
+            setReadout(ganttReadout, (currentLang === 'en' ? EN_CACHE.text.ganttDefault : strs.ganttDefault), true);
+          } else {
+            var locked = ganttBars.find(function (b) { return b.getAttribute('data-gantt-key') === activeGanttKey; });
+            if (locked) focusGantt(locked, false);
+          }
+        });
+        bar.addEventListener('click', function () {
+          focusGantt(bar, true);
+          var xpId = bar.getAttribute('data-xp');
+          var row = xpId ? document.getElementById(xpId) : null;
+          if (row) {
+            document.querySelectorAll('.sw-xp-row.is-highlighted').forEach(function (r) { r.classList.remove('is-highlighted'); });
+            row.classList.add('is-highlighted');
+            if (row.scrollIntoView) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            clearTimeout(xpTimer);
+            xpTimer = setTimeout(function () { row.classList.remove('is-highlighted'); }, 2400);
+          }
+        });
+        bar.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bar.click(); }
+        });
+      });
+
+      // Data Pipeline Flow upstream/downstream tracer (BFS on DAG)
+      var flowPanel = document.querySelector('.viz-flow');
+      var flowNodes = Array.prototype.slice.call(document.querySelectorAll('.flow-node'));
+      var flowEdges = Array.prototype.slice.call(document.querySelectorAll('.flow-edge'));
+      var flowReadout = document.getElementById('flow-readout');
+
+      function traceFlow(startId) {
+        if (!flowPanel) return;
+        if (!startId) {
+          flowPanel.classList.remove('has-focus');
+          flowNodes.forEach(function (n) { n.classList.remove('is-selected', 'is-connected'); });
+          flowEdges.forEach(function (e) { e.classList.remove('is-connected'); });
+          var strs = getActiveStrings();
+          setReadout(flowReadout, (currentLang === 'en' ? EN_CACHE.text.flowDefault : strs.flowDefault), true);
+          return;
+        }
+        var up = new Set([startId]);
+        var down = new Set([startId]);
+        var changed = true;
+        while (changed) {
+          changed = false;
+          flowEdges.forEach(function (e) {
+            var f = e.getAttribute('data-from');
+            var t = e.getAttribute('data-to');
+            if (up.has(t) && !up.has(f)) { up.add(f); changed = true; }
+            if (down.has(f) && !down.has(t)) { down.add(t); changed = true; }
+          });
+        }
+        var activeSet = new Set();
+        up.forEach(function (id) { activeSet.add(id); });
+        down.forEach(function (id) { activeSet.add(id); });
+
+        flowPanel.classList.add('has-focus');
+        flowNodes.forEach(function (n) {
+          var id = n.getAttribute('data-node');
+          n.classList.toggle('is-selected', id === startId);
+          n.classList.toggle('is-connected', activeSet.has(id));
+        });
+        flowEdges.forEach(function (e) {
+          var f = e.getAttribute('data-from');
+          var t = e.getAttribute('data-to');
+          var onPath = (up.has(f) && up.has(t)) || (down.has(f) && down.has(t));
+          e.classList.toggle('is-connected', onPath);
+        });
+        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
+        setReadout(flowReadout, vz.flow[startId] || '', false);
+      }
+
+      flowNodes.forEach(function (node) {
+        var nid = node.getAttribute('data-node');
+        node.addEventListener('mouseenter', function () { traceFlow(nid); });
+        node.addEventListener('focus', function () { traceFlow(nid); });
+        node.addEventListener('mouseleave', function () { traceFlow(activeFlowNode); });
+        node.addEventListener('click', function () {
+          activeFlowNode = activeFlowNode === nid ? null : nid;
+          traceFlow(activeFlowNode);
+        });
+        node.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); node.click(); }
+        });
+      });
+
+      // Geek DNA Word Cloud interactions
+      var cloudPanel = document.querySelector('.viz-cloud');
+      var cloudWords = Array.prototype.slice.call(document.querySelectorAll('.cloud-word'));
+      var cloudReadout = document.getElementById('cloud-readout');
+
+      function focusCloud(wordId) {
+        if (!cloudPanel) return;
+        if (!wordId) {
+          cloudPanel.classList.remove('has-focus');
+          cloudWords.forEach(function (w) { w.classList.remove('is-active'); });
+          var strs = getActiveStrings();
+          setReadout(cloudReadout, (currentLang === 'en' ? EN_CACHE.text.cloudDefault : strs.cloudDefault), true);
+          return;
+        }
+        cloudPanel.classList.add('has-focus');
+        cloudWords.forEach(function (w) {
+          w.classList.toggle('is-active', w.getAttribute('data-word') === wordId);
+        });
+        var vz = VIZ_I18N[currentLang] || VIZ_I18N.en;
+        setReadout(cloudReadout, vz.cloud[wordId] || '', false);
+      }
+
+      cloudWords.forEach(function (w) {
+        var wid = w.getAttribute('data-word');
+        w.addEventListener('mouseenter', function () { focusCloud(wid); });
+        w.addEventListener('focus', function () { focusCloud(wid); });
+        w.addEventListener('mouseleave', function () { focusCloud(activeCloudWord); });
+        w.addEventListener('click', function () {
+          activeCloudWord = activeCloudWord === wid ? null : wid;
+          focusCloud(activeCloudWord);
+        });
+        w.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); w.click(); }
+        });
+      });
 
       // Project filtering
       var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.sw-filter-btn'));
