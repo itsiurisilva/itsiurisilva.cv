@@ -3,665 +3,1781 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Iuri Silva, Data Analyst at Konecta Iberia. Power BI, Google Apps Script automation, Python, end-to-end reporting pipelines. Portfolio and CV." />
-  <meta name="author" content="Iuri Silva" />
-  <meta property="og:title" content="Iuri Silva | Data Analyst" />
-  <meta property="og:description" content="Data Analyst: Power BI, Apps Script automation, Python. I turn messy operational data into systems people actually use." />
-  <meta property="og:type" content="website" />
-  <title>Iuri Silva | Data Analyst: Power BI · Apps Script · Automation</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.dataset.colorScheme = savedScheme;
+      }
+    } catch (_) {}
+  </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Iuri Silva | Data Analyst &amp; BI Systems Engineer — Power BI, WFM, Fabric &amp; Python</title>
+  <meta name="description" content="Iuri Silva — Data Analyst and BI Systems Engineer in Portugal (Hybrid &amp; Remote EU). Power BI (PBIP, PBIR, TMDL, DAX), Microsoft Fabric (KQL), Python forecasting, Google Apps Script automation, Five9, Genesys Cloud, Salesforce, and Erlang-C WFM across 8 EU markets." />
+  <meta name="author" content="Iuri Silva" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://itsiurisilva.github.io/itsiurisilva.cv/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://itsiurisilva.github.io/itsiurisilva.cv/" />
+  <meta property="og:site_name" content="Iuri Silva — CV" />
+  <meta property="og:title" content="Iuri Silva | Data Analyst &amp; BI Systems Engineer" />
+  <meta property="og:description" content="Power BI (PBIP, TMDL, DAX), Microsoft Fabric (KQL), Python forecasting, Google Apps Script automation, Five9, Genesys Cloud, and Erlang-C WFM across 6 enterprise accounts and 8 EU markets." />
+  <meta property="og:image" content="https://itsiurisilva.github.io/itsiurisilva.cv/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Iuri Silva — Data Analyst and BI Systems Engineer CV summary card" />
+  <meta property="profile:first_name" content="Iuri" />
+  <meta property="profile:last_name" content="Silva" />
+  <meta property="profile:username" content="itsiurisilva" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Iuri Silva | Data Analyst &amp; BI Systems Engineer" />
+  <meta name="twitter:description" content="Power BI (PBIP, TMDL, DAX), Microsoft Fabric (KQL), Python forecasting, Apps Script automation, Five9, Genesys Cloud, and Erlang-C WFM across 8 EU markets." />
+  <meta name="twitter:image" content="https://itsiurisilva.github.io/itsiurisilva.cv/og-card.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://itsiurisilva.github.io/itsiurisilva.cv/#profile",
+        "url": "https://itsiurisilva.github.io/itsiurisilva.cv/",
+        "name": "Iuri Silva — Data Analyst & BI Systems Engineer",
+        "dateModified": "2026-12-30",
+        "mainEntity": {
+          "@id": "https://itsiurisilva.github.io/itsiurisilva.cv/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://itsiurisilva.github.io/itsiurisilva.cv/#person",
+        "name": "Iuri Silva",
+        "givenName": "Iuri",
+        "familyName": "Silva",
+        "jobTitle": "Data Analyst & BI Systems Engineer",
+        "description": "Data Analyst and BI Systems Engineer building Medallion Power BI semantic models (PBIP, PBIR, TMDL, DAX), Microsoft Fabric KQL real-time telemetry, Python forecasting pipelines, and Google Apps Script operational web applications across 6 enterprise accounts and 8 EU markets.",
+        "url": "https://itsiurisilva.github.io/itsiurisilva.cv/",
+        "image": "https://itsiurisilva.github.io/itsiurisilva.cv/og-card.png",
+        "email": "mailto:iurisilvaparticular@gmail.com",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Konecta Iberia"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Setúbal",
+          "addressCountry": "PT"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/itsiurisilva/",
+          "https://github.com/itsiurisilva"
+        ],
+        "knowsAbout": [
+          "Power BI",
+          "PBIP",
+          "PBIR",
+          "TMDL",
+          "DAX",
+          "Power Query M",
+          "Power BI Custom Visuals SDK",
+          "Microsoft Fabric",
+          "Eventhouse KQL",
+          "Azure Eventstream",
+          "SQL",
+          "BigQuery",
+          "PostgreSQL",
+          "SQLite",
+          "Python",
+          "SHAP Explainability",
+          "Workforce Management",
+          "Erlang C",
+          "Google Apps Script",
+          "Five9 Supervisor SOAP API",
+          "Genesys Cloud API",
+          "Salesforce",
+          "Microsoft Dynamics 365",
+          "SharePoint Online",
+          "Microsoft Teams",
+          "Google Workspace",
+          "TypeScript",
+          "Node.js",
+          "Rust",
+          "C# .NET 8",
+          "ESP32-S3"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "COPC High Performance Management Techniques: Certified Professional Manager",
+            "credentialCategory": "Professional Certification",
+            "recognizedBy": { "@type": "Organization", "name": "COPC Inc." },
+            "url": "https://pdf.credential.net/s981sk9d_1771781704356.pdf"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Data Analytics Specialization",
+            "credentialCategory": "Certificate",
+            "recognizedBy": { "@type": "Organization", "name": "Google / Coursera" },
+            "url": "https://www.coursera.org/account/accomplishments/specialization/1E0WHCJU2RTX"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Data Analysis with R Programming",
+            "credentialCategory": "Certificate",
+            "recognizedBy": { "@type": "Organization", "name": "Google / Coursera" },
+            "url": "https://www.coursera.org/account/accomplishments/records/OWSKG4E83WLE"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI in Education: Leveraging ChatGPT for Teaching",
+            "credentialCategory": "Certificate",
+            "recognizedBy": { "@type": "Organization", "name": "University of Pennsylvania" },
+            "url": "https://www.coursera.org/account/accomplishments/verify/FHQF6QU9FN48"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Generative AI for Educators",
+            "credentialCategory": "Certificate",
+            "recognizedBy": { "@type": "Organization", "name": "Google" },
+            "url": "https://skillshop.exceedlms.com/student/award/DVQHrUG2pLpENCxqYo5nKxSo"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Open Source Software by Iuri Silva",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "sDeck",
+              "description": "Self-hosted DIY Stream Deck and OBS overlay server running over local Wi-Fi with PIN pairing.",
+              "programmingLanguage": "JavaScript",
+              "codeRepository": "https://github.com/itsiurisilva/sDeck",
+              "url": "https://itsiurisilva.github.io/sDeck/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "WinTaskIT",
+              "description": "Lightweight no-admin Windows utility sending selected apps and PWAs to the system tray on minimize with per-app media controls.",
+              "programmingLanguage": "C#",
+              "codeRepository": "https://github.com/itsiurisilva/WinTaskIT",
+              "url": "https://itsiurisilva.github.io/WinTaskIT/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "YTVLC",
+              "description": "Minimal desktop media utility routing YouTube streams and downloads through VLC with low CPU and memory overhead.",
+              "programmingLanguage": "Python",
+              "codeRepository": "https://github.com/itsiurisilva/YTVLC",
+              "url": "https://github.com/itsiurisilva/YTVLC"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
-    /* ============ TOKENS ============ */
-    :root {
-      --paper:   #F4F6F8;
-      --grid:    rgba(22, 32, 46, 0.055);
-      --card:    #FFFFFF;
-      --ink:     #16202E;
-      --muted:   #5B6B7E;
-      --line:    #DDE3EA;
-      --accent:  #1B6DE0;   /* plot blue  */
-      --accent-soft: rgba(27,109,224,.09);
-      --signal:  #E8A33D;   /* marker amber, used sparingly */
-      --shadow:  0 2px 12px rgba(22,32,46,.06);
-      --r: 10px;
-      --display: 'Archivo', system-ui, sans-serif;
-      --body:    'IBM Plex Sans', system-ui, sans-serif;
-      --mono:    'IBM Plex Mono', ui-monospace, monospace;
-    }
-    .dark-mode {
-      --paper:   #0F151F;
-      --grid:    rgba(230, 238, 248, 0.05);
-      --card:    #17202D;
-      --ink:     #E8EDF4;
-      --muted:   #97A5B6;
-      --line:    #26313F;
-      --accent:  #5C9BF0;
-      --accent-soft: rgba(92,155,240,.12);
-      --shadow:  0 2px 14px rgba(0,0,0,.35);
-    }
+    @layer base, layout, components, print;
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--body);
-      color: var(--ink);
-      line-height: 1.65;
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 28px 28px;
-      transition: background-color .3s ease, color .3s ease;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      html { scroll-behavior: auto; }
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    h1, h2, h3 { font-family: var(--display); margin-top: 0; line-height: 1.15; }
-
-    .container { max-width: 1020px; margin: auto; padding: 0 1.5rem; }
-
-    /* ============ NAV ============ */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      max-width: 1020px; margin: auto; padding: .65rem 1.5rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .brand { font-family: var(--mono); font-size: .9rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
-    .brand b { color: var(--accent); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .88rem; }
-    .nav-links a { color: var(--muted); font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); text-decoration: none; }
-    #theme-toggle {
-      background: none; border: 1px solid var(--line); border-radius: 6px;
-      width: 34px; height: 34px; cursor: pointer; color: var(--ink); font-size: .95rem;
-    }
-    #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ============ HERO ============ */
-    .hero { padding: 4.5rem 0 3rem; }
-    .eyebrow {
-      font-family: var(--mono); font-size: .8rem; letter-spacing: .06em;
-      color: var(--accent); margin-bottom: .8rem;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      font-weight: 800; letter-spacing: -0.02em; margin-bottom: .4rem;
-    }
-    .hero .role {
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--muted);
-      max-width: 620px; margin-bottom: 1.6rem;
-    }
-    .hero .role strong { color: var(--ink); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.4rem; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .7rem 1.25rem; border-radius: 8px;
-      font-family: var(--body); font-weight: 600; font-size: .92rem;
-      background: var(--accent); color: #fff; border: 1px solid var(--accent);
-      cursor: pointer; text-decoration: none;
-    }
-    .btn:hover { filter: brightness(1.08); text-decoration: none; }
-    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
-
-    /* signature: KPI strip, styled like an ops dashboard row */
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1px; background: var(--line); border: 1px solid var(--line);
-      border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
-    }
-    .kpi { background: var(--card); padding: 1rem 1.2rem; }
-    .kpi .v { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
-    .kpi .v em { font-style: normal; color: var(--accent); }
-    .kpi .l { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .04em; margin-top: .15rem; }
-
-    /* ============ SECTIONS ============ */
-    section { padding: 3.2rem 0 0; scroll-margin-top: 70px; }
-    .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }
-    .sec-head .tag { font-family: var(--mono); font-size: .78rem; color: var(--signal); white-space: nowrap; }
-    .sec-head h2 { font-size: 1.6rem; font-weight: 700; margin: 0; }
-    .sec-head::after { content: ''; flex: 1; height: 1px; background: var(--line); align-self: center; }
-
-    .fade-in { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s ease-out; }
-    .fade-in.visible { opacity: 1; transform: none; }
-
-    .lede { font-size: 1.05rem; max-width: 720px; }
-    .lede + .lede { color: var(--muted); }
-
-    /* ============ EXPERIENCE ============ */
-    .xp {
-      background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line);
-      border-radius: var(--r); box-shadow: var(--shadow);
-      padding: 1.5rem 1.7rem; margin-bottom: 1.2rem;
-      transition: border-left-color .25s ease;
-    }
-    .xp.current, .xp:hover { border-left-color: var(--accent); }
-    .xp-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin-bottom: .6rem; }
-    .xp-title { font-family: var(--display); font-weight: 700; font-size: 1.12rem; }
-    .xp-org { color: var(--accent); font-weight: 600; font-size: .95rem; }
-    .xp-date { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
-    .xp ul { margin: .6rem 0 0; padding-left: 1.15rem; }
-    .xp li { margin-bottom: .5rem; color: var(--muted); font-size: .95rem; }
-    .xp li::marker { color: var(--accent); }
-    .xp li strong { color: var(--ink); font-weight: 600; }
-
-    /* ============ PROJECTS ============ */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
-      box-shadow: var(--shadow); padding: 1.4rem 1.5rem;
-      display: flex; flex-direction: column;
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .card h3 { font-size: 1.05rem; margin-bottom: .3rem; }
-    .card .tech { font-family: var(--mono); font-size: .72rem; color: var(--accent); letter-spacing: .05em; margin-bottom: .7rem; }
-    .card p { color: var(--muted); font-size: .93rem; margin: 0 0 1rem; flex: 1; }
-    .card .links { font-size: .88rem; font-weight: 600; }
-
-    /* ============ SKILLS ============ */
-    .skill-group h3 { font-size: .95rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .7rem; }
-    .skill-group h3 .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
-    .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .tag-chip {
-      font-family: var(--mono); font-size: .78rem;
-      background: var(--accent-soft); color: var(--accent);
-      padding: .3rem .6rem; border-radius: 6px;
-    }
-
-    /* ============ TIMELINE ============ */
-    .tl { position: relative; max-width: 760px; padding-left: 2rem; }
-    .tl::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-    .tl-item { position: relative; margin-bottom: 1.6rem; }
-    .tl-item::before {
-      content: ''; position: absolute; left: -2rem; top: .35rem;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--paper); border: 3px solid var(--accent);
-    }
-    .tl-year { font-family: var(--mono); font-size: .78rem; color: var(--signal); }
-    .tl-item h3 { font-size: 1rem; margin: .1rem 0 .25rem; }
-    .tl-item p { color: var(--muted); font-size: .93rem; margin: 0; }
-
-    /* ============ CERTS & CONTACT ============ */
-    .cert-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .7rem; }
-    .cert-list li {
-      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-      padding: .75rem 1rem; font-size: .92rem;
-      display: flex; justify-content: space-between; align-items: center; gap: .7rem;
-    }
-    .cert-list a { font-family: var(--mono); font-size: .75rem; white-space: nowrap; }
-
-    .contact-box {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
-      box-shadow: var(--shadow); text-align: center;
-      padding: 2.6rem 1.5rem; max-width: 720px; margin: auto;
-    }
-    .contact-box p { color: var(--muted); max-width: 480px; margin: 0 auto 1.5rem; }
-    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem; }
-
-    footer {
-      margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--line);
-      text-align: center; color: var(--muted); font-size: .85rem;
-    }
-    footer .egg { font-family: var(--mono); font-size: .75rem; }
-    footer .egg a { color: var(--muted); cursor: pointer; }
-    footer .egg a:hover { color: var(--accent); }
-
-    #back-to-top {
-      display: none; position: fixed; bottom: 26px; right: 26px; z-index: 99;
-      background: var(--card); color: var(--accent); border: 1px solid var(--line);
-      width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-      box-shadow: var(--shadow); font-size: 1rem;
-    }
-
-    /* snake easter egg */
-    #snake-modal { display: none; position: fixed; inset: 0; background: rgba(10,14,20,.88); z-index: 2000; backdrop-filter: blur(4px); }
-    #snake-modal-content {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      background: #17202D; padding: 18px; border-radius: 10px; border: 1px solid var(--accent);
-    }
-    #snake-modal-content .bar { display: flex; justify-content: space-between; color: #E8EDF4; font-family: var(--mono); font-size: .85rem; margin-bottom: 10px; }
-    canvas { background: #0B0F16; display: block; border-radius: 4px; }
-
-    @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 3rem; }
-    }
-
-    /* ============ PRINT → CV MODE ============ */
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      @page { size: A4; margin: 14mm 15mm; }
-      :root, .dark-mode {
-        --paper: #fff; --card: #fff; --ink: #111; --muted: #444;
-        --line: #ccc; --accent: #1B4FA0; --signal: #8a6212; --accent-soft: #eef2f8; --shadow: none;
+    @layer base {
+      :root {
+        color-scheme: light dark;
+        --bg: #FFFFFF;
+        --surface-hover: #F4F5F7;
+        --ink: #0D1117;
+        --muted: #4B5563;
+        --rule: #D8DDE4;
+        --strong-rule: #0D1117;
+        --accent: #0F4C81;
+        --accent-rule: #0F4C81;
+        --btn-bg: #0D1117;
+        --btn-ink: #FFFFFF;
+        --font-display: 'Archivo', 'Bahnschrift SemiBold', 'Segoe UI', system-ui, sans-serif;
+        --font-body: 'IBM Plex Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+        --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
       }
-      body { background: #fff !important; font-size: 10.5pt; line-height: 1.45; }
-      nav, .hero-actions, #back-to-top, footer .egg, #theme-toggle, #snake-modal { display: none !important; }
-      .hero { padding: 0 0 1rem; }
-      .hero h1 { font-size: 20pt; margin-bottom: 2pt; }
-      .hero .role { font-size: 11pt; margin-bottom: 8pt; }
-      .print-contact { display: block !important; font-family: var(--mono); font-size: 8.5pt; color: #333; margin-bottom: 10pt; }
 
-      /* CSS Grid can lose or misplace content when a page break falls mid-grid in
-         Chrome's print engine, so switch every grid to flex-wrap for print only,
-         which paginates predictably. Screen layout (display:grid) is untouched. */
-      .kpi-strip { display: flex !important; box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-      .kpi { flex: 1 1 0; padding: 6pt 10pt; break-inside: avoid; page-break-inside: avoid; }
-      .kpi .v { font-size: 11.5pt; white-space: nowrap; }
-      .grid { display: flex !important; flex-wrap: wrap !important; gap: 8pt; }
-      .grid > .card { flex: 0 1 45%; }
-      .cert-list { display: flex !important; flex-wrap: wrap !important; gap: 6pt; }
-      .cert-list > li { flex: 0 1 45%; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-color-scheme="light"]) {
+          --bg: #0D1015;
+          --surface-hover: #151A22;
+          --ink: #F3F4F6;
+          --muted: #9CA3AF;
+          --rule: #252C37;
+          --strong-rule: #F3F4F6;
+          --accent: #66A3E0;
+          --accent-rule: #66A3E0;
+          --btn-bg: #F3F4F6;
+          --btn-ink: #0D1015;
+        }
+      }
 
-      section { padding-top: 10pt; }
-      .sec-head { margin-bottom: 7pt; }
-      .sec-head h2 { font-size: 13pt; }
-      .sec-head .tag { display: none; }   /* numbering has gaps once Journey is hidden, so drop it for print */
-      .fade-in { opacity: 1 !important; transform: none !important; }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]),
+      :root[data-color-scheme="dark"] {
+        color-scheme: dark;
+        --bg: #0D1015;
+        --surface-hover: #151A22;
+        --ink: #F3F4F6;
+        --muted: #9CA3AF;
+        --rule: #252C37;
+        --strong-rule: #F3F4F6;
+        --accent: #66A3E0;
+        --accent-rule: #66A3E0;
+        --btn-bg: #F3F4F6;
+        --btn-ink: #0D1015;
+      }
 
-      /* Small cards (projects/skills) stay intact since they're cheap to keep whole.
-         Job entries are the opposite: forcing a big 6-bullet card to never
-         split pushes the WHOLE thing to the next page when it doesn't quite
-         fit, leaving a large blank gap behind it. Instead let it break
-         cleanly between bullets, keep the header glued to what follows it,
-         and only protect individual bullets from splitting mid-sentence. */
-      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; padding: 8pt 12pt; margin-bottom: 6pt; }
-      .xp { box-shadow: none; padding: 8pt 12pt; margin-bottom: 6pt; }
-      .xp-head { break-after: avoid; page-break-after: avoid; }
-      .xp li { break-inside: avoid; page-break-inside: avoid; font-size: 9.5pt; }
-      .card p { font-size: 9.5pt; }
-      #journey { display: none; }   /* keep the printed CV tight */
-      .contact-box { box-shadow: none; padding: 10pt; }
-      .contact-actions { display: none; }
-      footer { margin-top: 1rem; padding: 0.6rem 0; }
-      a { color: inherit; text-decoration: none; }
+      :root:has(> head > meta[name="color-scheme"][content="light"]),
+      :root[data-color-scheme="light"] {
+        color-scheme: light;
+        --bg: #FFFFFF;
+        --surface-hover: #F4F5F7;
+        --ink: #0D1117;
+        --muted: #4B5563;
+        --rule: #D8DDE4;
+        --strong-rule: #0D1117;
+        --accent: #0F4C81;
+        --accent-rule: #0F4C81;
+        --btn-bg: #0D1117;
+        --btn-ink: #FFFFFF;
+      }
+
+      html {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      header, nav, main, section, article, aside, footer, div, ul, li, p, h1, h2, h3, details, summary, button, a {
+        box-sizing: inherit;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        line-height: 1.58;
+        text-align: start;
+        overflow-wrap: break-word;
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      p, ul, dl, dt, dd {
+        margin: 0;
+      }
+
+      p, li {
+        text-wrap: pretty;
+      }
+
+      button, summary {
+        font: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      svg {
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      section[id] {
+        scroll-margin-top: 4.5rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        header, nav, main, section, article, div, button, a, svg {
+          transition: none !important;
+          animation: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media (forced-colors: active) {
+        body {
+          background: Canvas;
+          color: CanvasText;
+        }
+        .sw-btn-primary,
+        .sw-theme-btn {
+          border: 1px solid ButtonText;
+        }
+      }
     }
-    .print-contact { display: none; }
+
+    @layer layout {
+      .skip-link {
+        position: absolute;
+        inset-inline-start: -9999px;
+        inset-block-start: 0;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        inset-inline-start: 1rem;
+        inset-block-start: 0.5rem;
+      }
+
+      .sw-wrap {
+        max-inline-size: 64rem;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+      }
+
+      .sw-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--bg);
+        border-block-end: 1px solid var(--rule);
+      }
+
+      .sw-topbar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        padding-block: 0.7rem;
+        min-block-size: 3.25rem;
+      }
+
+      .sw-topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .sw-hero {
+        padding-block: 2.25rem 2.75rem;
+      }
+
+      .sw-hero-rule {
+        border-block-start: 2px solid var(--strong-rule);
+        padding-block-start: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 48rem) {
+        .sw-hero-rule {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 2.5rem;
+          align-items: start;
+        }
+      }
+
+      .sw-sec {
+        padding-block: 0 2.75rem;
+      }
+
+      .sw-footer {
+        border-block-start: 2px solid var(--strong-rule);
+        padding-block: 1.5rem 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+    }
+
+    @layer components {
+      .tabnums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .inline-svg {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+      }
+
+      .sw-wordmark {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .sw-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.35rem;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      .sw-nav a {
+        text-decoration: none;
+        padding-block: 0.2rem;
+      }
+
+      .sw-nav a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+
+      @media (max-width: 40rem) {
+        .sw-nav {
+          display: none;
+        }
+      }
+
+      .sw-theme-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.48rem 0.6rem;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        cursor: pointer;
+      }
+
+      .sw-theme-btn:hover {
+        border-color: var(--strong-rule);
+      }
+
+      .sw-btn-primary {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.95rem;
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        border: 1px solid var(--btn-bg);
+        border-radius: 0;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .sw-btn-primary:hover {
+        opacity: 0.88;
+      }
+
+      .sw-h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.35rem, 1.5rem + 2.8vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        margin-block-end: 0.55rem;
+      }
+
+      .sw-role {
+        font-family: var(--font-display);
+        font-size: clamp(1.02rem, 0.94rem + 0.35vw, 1.2rem);
+        font-weight: 600;
+        color: var(--accent);
+        margin-block-end: 1rem;
+      }
+
+      .sw-prose {
+        max-inline-size: 62ch;
+        font-size: 0.95rem;
+        color: var(--muted);
+        margin-block-end: 0.65rem;
+      }
+
+      .sw-meta-line {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-block: 1rem 1.25rem;
+      }
+
+      .print-contact {
+        display: none;
+      }
+
+      .sw-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem 1.35rem;
+      }
+
+      .sw-link {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0.2rem 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-underline-offset: 0.28em;
+        cursor: pointer;
+      }
+
+      .sw-link:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+
+      .sw-ledger {
+        border-block-end: 1px solid var(--rule);
+      }
+
+      .sw-ledger-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.85rem;
+        border-block-start: 1px solid var(--rule);
+      }
+
+      .sw-ledger-label {
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .sw-ledger-val {
+        font-family: var(--font-display);
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--ink);
+        text-align: end;
+      }
+
+      .sw-sec-head {
+        border-block-start: 2px solid var(--strong-rule);
+        padding-block: 0.9rem 1.15rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+      }
+
+      .sw-sec-title-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+
+      .sw-sec-num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+      }
+
+      .sw-sec-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .sw-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.15rem;
+      }
+
+      .sw-filter-btn {
+        appearance: none;
+        background: none;
+        border: 0;
+        border-block-end: 2px solid transparent;
+        padding: 0.25rem 0;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .sw-filter-btn:hover {
+        color: var(--ink);
+      }
+
+      .sw-filter-btn[aria-pressed="true"] {
+        color: var(--ink);
+        font-weight: 700;
+        border-block-end-color: var(--accent-rule);
+      }
+
+      .sw-index-list {
+        border-block-start: 1px solid var(--rule);
+      }
+
+      .sw-index-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.6rem 1.5rem;
+        padding-block: 1.1rem;
+        padding-inline: 0.35rem;
+        border-block-end: 1px solid var(--rule);
+        transition: background-color 0.12s ease;
+      }
+
+      .sw-index-row[hidden] {
+        display: none;
+      }
+
+      .sw-index-row:hover {
+        background: var(--surface-hover);
+      }
+
+      @media (min-width: 48rem) {
+        .sw-index-row {
+          grid-template-columns: 2.5rem minmax(11.5rem, 14.5rem) minmax(0, 1fr) auto;
+          align-items: start;
+        }
+      }
+
+      .sw-row-num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+        padding-block-start: 0.15rem;
+      }
+
+      .sw-row-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .sw-row-vis {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-block-start: 0.2rem;
+      }
+
+      .sw-row-desc {
+        font-size: 0.88rem;
+        color: var(--muted);
+        max-inline-size: 62ch;
+      }
+
+      .sw-row-stack {
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        color: var(--ink);
+        margin-block-start: 0.45rem;
+      }
+
+      .sw-row-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        font-size: 0.82rem;
+        justify-content: flex-start;
+      }
+
+      @media (min-width: 48rem) {
+        .sw-row-links {
+          justify-content: flex-end;
+          min-inline-size: 8.5rem;
+        }
+      }
+
+      .sw-quiet-note {
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        color: var(--muted);
+      }
+
+      .sw-details {
+        margin-block-start: 0.5rem;
+      }
+
+      .disclosure-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        list-style: none;
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: var(--accent);
+        padding-block: 0.2rem;
+      }
+
+      .disclosure-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .chevron-icon {
+        transition: transform 0.15s ease;
+      }
+
+      details[open] .chevron-icon {
+        transform: rotate(180deg);
+      }
+
+      .sw-details-list {
+        margin-block-start: 0.45rem;
+        padding-inline-start: 1.1rem;
+        font-size: 0.83rem;
+        color: var(--muted);
+        max-inline-size: 62ch;
+      }
+
+      .sw-details-list li + li {
+        margin-block-start: 0.28rem;
+      }
+
+      .sw-xp-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem 1.75rem;
+        padding-block: 1.15rem;
+        border-block-start: 1px solid var(--rule);
+      }
+
+      .sw-xp-row:last-child {
+        border-block-end: 1px solid var(--rule);
+      }
+
+      @media (min-width: 44rem) {
+        .sw-xp-row {
+          grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+      }
+
+      .sw-xp-date {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--accent);
+      }
+
+      .sw-xp-org {
+        font-size: 0.87rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-block-start: 0.2rem;
+      }
+
+      .sw-xp-stack {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-block-start: 0.4rem;
+      }
+
+      .sw-xp-role {
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-block-end: 0.45rem;
+      }
+
+      .sw-bullets {
+        padding-inline-start: 1.1rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        max-inline-size: 64ch;
+      }
+
+      .sw-bullets li + li {
+        margin-block-start: 0.42rem;
+      }
+
+      .sw-bullets strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .sw-stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+        gap: 1.5rem 2rem;
+      }
+
+      .sw-stack-col {
+        border-block-start: 1px solid var(--rule);
+        padding-block-start: 0.75rem;
+      }
+
+      .sw-stack-col h3 {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+        margin-block-end: 0.45rem;
+      }
+
+      .sw-stack-col p {
+        font-size: 0.86rem;
+        color: var(--ink);
+        line-height: 1.62;
+      }
+
+      .sw-cert-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0 2.5rem;
+      }
+
+      @media (min-width: 46rem) {
+        .sw-cert-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .sw-cert-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block: 0.65rem;
+        border-block-end: 1px solid var(--rule);
+      }
+
+      .sw-cert-name {
+        font-size: 0.86rem;
+        color: var(--ink);
+      }
+
+      .sw-cert-org {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .sw-toast {
+        position: fixed;
+        inset-block-end: 1rem;
+        inset-inline-end: 1rem;
+        z-index: 60;
+        max-inline-size: 22rem;
+        padding: 0.65rem 0.9rem;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--strong-rule);
+        border-inline-start: 3px solid var(--accent);
+        font-size: 0.8rem;
+      }
+
+      .sw-toast[hidden] {
+        display: none;
+      }
+    }
+
+    @layer print {
+      @media print {
+        :root,
+        :root[data-color-scheme="dark"],
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+          color-scheme: light !important;
+          --bg: #FFFFFF !important;
+          --surface-hover: #FFFFFF !important;
+          --ink: #0D1117 !important;
+          --muted: #374151 !important;
+          --rule: #CBD5E1 !important;
+          --strong-rule: #0D1117 !important;
+          --accent: #0F4C81 !important;
+          --accent-rule: #0F4C81 !important;
+        }
+
+        @page {
+          size: A4;
+          margin: 13mm 14mm;
+        }
+
+        body {
+          background: #FFFFFF !important;
+          color: #0D1117 !important;
+          font-size: 9.8pt;
+          line-height: 1.42;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .skip-link,
+        .sw-topbar,
+        .sw-actions,
+        .sw-filters,
+        .sw-toast,
+        .disclosure-summary {
+          display: none !important;
+        }
+
+        .print-contact {
+          display: block !important;
+          font-family: var(--font-mono);
+          font-size: 8.2pt;
+          color: #0D1117;
+          margin-block: 0.35rem 0.5rem;
+        }
+
+        .sw-wrap {
+          max-inline-size: none;
+          padding-inline: 0;
+        }
+
+        .sw-hero {
+          padding-block: 0 10pt;
+        }
+
+        .sw-hero-rule {
+          display: flex !important;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 16pt;
+          padding-block-start: 8pt;
+        }
+
+        .sw-hero-rule > div:first-child {
+          flex: 1 1 60%;
+        }
+
+        .sw-ledger {
+          flex: 0 0 36%;
+        }
+
+        .sw-h1 {
+          font-size: 20pt;
+        }
+
+        .sw-role {
+          font-size: 10.5pt;
+          margin-block-end: 5pt;
+        }
+
+        .sw-prose,
+        .sw-meta-line {
+          font-size: 9pt;
+          margin-block-end: 4pt;
+        }
+
+        .sw-ledger-row {
+          padding-block: 4pt;
+        }
+
+        .sw-ledger-val {
+          font-size: 10pt;
+        }
+
+        .sw-sec {
+          padding-block: 0 10pt;
+        }
+
+        .sw-sec-head {
+          padding-block: 6pt 6pt;
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+
+        .sw-sec-title {
+          font-size: 12pt;
+        }
+
+        [data-project],
+        [data-project][hidden] {
+          display: grid !important;
+          grid-template-columns: 1.8rem 11rem minmax(0, 1fr) auto;
+          gap: 8pt;
+          padding-block: 5pt;
+          padding-inline: 0;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .sw-xp-row {
+          display: grid;
+          grid-template-columns: 11rem minmax(0, 1fr);
+          gap: 10pt;
+          padding-block: 6pt;
+        }
+
+        .sw-xp-meta {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .sw-xp-role {
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+
+        .sw-bullets li {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .sw-stack-grid {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          gap: 10pt;
+        }
+
+        .sw-stack-col {
+          flex: 1 1 46%;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .sw-cert-grid {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          gap: 4pt 14pt;
+        }
+
+        .sw-cert-row {
+          flex: 1 1 45%;
+          padding-block: 3pt;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .sw-link {
+          text-decoration: none;
+        }
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <nav aria-label="Main">
-    <div class="nav-inner">
-      <span class="brand">iuri.silva <b>~/data-analyst</b></span>
-      <div class="nav-links">
-        <a href="#about">About</a>
+  <header class="sw-topbar">
+    <div class="sw-wrap sw-topbar-inner">
+      <a class="sw-wordmark" href="#top">Iuri Silva</a>
+      <nav class="sw-nav" aria-label="Primary sections">
+        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Stack</a>
-        <a href="#journey">Journey</a>
-        <a href="#certifications">Certs</a>
-        <a href="#contact">Contact</a>
+        <a href="#stack">Stack</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
+      <div class="sw-topbar-actions">
+        <button type="button" id="theme-toggle" class="sw-theme-btn" aria-label="Toggle color scheme">
+          <svg id="theme-icon-sun" class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" id="top-pdf-btn" class="sw-btn-primary">
+          <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
       </div>
-      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
-    </div>
-  </nav>
-
-  <header class="hero container">
-    <p class="eyebrow">// Barreiro, Portugal · open to hybrid &amp; remote</p>
-    <h1>Iuri Silva</h1>
-    <p class="role"><strong>Data Analyst</strong> at Konecta Iberia. I turn messy operational data into
-      systems people actually use: Sheets and Apps Script pipelines, Power BI models, and internal
-      platforms built end-to-end.</p>
-    <p class="print-contact">
-      iurisilvaparticular@gmail.com &nbsp;·&nbsp; linkedin.com/in/itsiurisilva &nbsp;·&nbsp; github.com/itsiurisilva &nbsp;·&nbsp; Setúbal, Portugal
-    </p>
-    <div class="hero-actions">
-      <button class="btn" id="download-cv-btn" type="button">⬇ Download CV (PDF)</button>
-      <a class="btn ghost" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/itsiurisilva" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="mailto:iurisilvaparticular@gmail.com">Email</a>
-    </div>
-
-    <div class="kpi-strip" role="list" aria-label="Highlights">
-      <div class="kpi" role="listitem"><div class="v"><em>8</em> EU markets</div><div class="l">reporting coverage built</div></div>
-      <div class="kpi" role="listitem"><div class="v">Sheets <em>→</em> BI</div><div class="l">Apps Script glue, every time</div></div>
-      <div class="kpi" role="listitem"><div class="v"><em>10+</em> tools</div><div class="l">internal platforms shipped</div></div>
-      <div class="kpi" role="listitem"><div class="v"><em>4</em> LOBs</div><div class="l">back office · inbound · sales · support</div></div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content">
+    <header id="top" class="sw-wrap sw-hero">
+      <div class="sw-hero-rule">
+        <div>
+          <h1 class="sw-h1">Iuri Silva</h1>
+          <p class="sw-role">Data Analyst &amp; BI Systems Engineer — Power BI, WFM, Forecasting &amp; Automation</p>
+          <p class="sw-prose">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
+          <p class="sw-prose">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
+          <p class="sw-meta-line">Konecta Iberia (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
+          <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Setúbal, Portugal</p>
+          <div class="sw-actions">
+            <button type="button" id="hero-pdf-btn" class="sw-btn-primary">
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download CV (PDF)</span>
+            </button>
+            <button type="button" id="copy-email-btn" class="sw-link">
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="1"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy email</span>
+            </button>
+            <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            <a class="sw-link" href="https://github.com/itsiurisilva" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
 
-    <section id="about" class="fade-in">
-      <div class="sec-head"><span class="tag">01</span><h2>About</h2></div>
-      <p class="lede">I'm a Data Analyst who starts with the problem, not the dashboard: what's actually
-        going wrong here, and what data would prove it? That habit of digging until the real issue
-        surfaces, then building whatever's needed to fix it, comes from an engineering background
-        (Arduino, PLCs at <strong>ETLA</strong>) as much as from Apps Script pipelines and Power BI models at <strong>Konecta</strong>.</p>
-      <p class="lede">If a process is manual, I ask why it still is. If the data to answer that doesn't
-        exist yet, I build the pipeline that creates it.</p>
+        <div class="sw-ledger" aria-label="Scope and impact ledger">
+          <div class="sw-ledger-row">
+            <span class="sw-ledger-label">Enterprise BI &amp; WFM scope</span>
+            <span class="sw-ledger-val tabnums">6 accounts · 8 EU markets</span>
+          </div>
+          <div class="sw-ledger-row">
+            <span class="sw-ledger-label">Apps Script, TS &amp; Python shipped</span>
+            <span class="sw-ledger-val tabnums">20+ operational web apps</span>
+          </div>
+          <div class="sw-ledger-row">
+            <span class="sw-ledger-label">Erlang-C &amp; live Five9/Genesys</span>
+            <span class="sw-ledger-val tabnums">14 market queues</span>
+          </div>
+          <div class="sw-ledger-row">
+            <span class="sw-ledger-label">Operations community led</span>
+            <span class="sw-ledger-val tabnums">835 ambassadors</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="work" class="sw-wrap sw-sec" aria-labelledby="work-heading">
+      <div class="sw-sec-head">
+        <div class="sw-sec-title-wrap">
+          <span class="sw-sec-num tabnums">01</span>
+          <h2 id="work-heading" class="sw-sec-title">Selected Work</h2>
+        </div>
+        <div class="sw-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="sw-filter-btn" data-filter="all" aria-pressed="true">All (7)</button>
+          <button type="button" class="sw-filter-btn" data-filter="bi" aria-pressed="false">BI &amp; Data (2)</button>
+          <button type="button" class="sw-filter-btn" data-filter="opensource" aria-pressed="false">Open Source (3)</button>
+          <button type="button" class="sw-filter-btn" data-filter="osint" aria-pressed="false">OSINT &amp; Systems (2)</button>
+        </div>
+      </div>
+
+      <div class="sw-index-list">
+        <article class="sw-index-row" data-project data-category="bi">
+          <div class="sw-row-num tabnums">01</div>
+          <div>
+            <h3 class="sw-row-title">DatA by MrDatA</h3>
+            <div class="sw-row-vis">Personal suite · 19 modular apps</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Clean-room modular BPO and WFM platform unifying Erlang-C scheduling, attendance, multi-model forecasting (WAPE, Bias, SHAP), QA scorecards, service CRM, ETL setup studio, gross margin P&amp;L, and drill-across BI.</p>
+            <div class="sw-row-stack">TypeScript · PostgreSQL 16 · Python · Erlang C · Power BI</div>
+            <details class="sw-details">
+              <summary class="disclosure-summary">
+                <span>Inspect 6 operational domains</span>
+                <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <ul class="sw-details-list">
+                <li>WFM Schedules &amp; Attendance — Erlang-C auto-sizing, statutory rest packs, shift consolidation</li>
+                <li>Forecasting — Rolling multi-model backtest with WAPE, Bias, and SHAP explainability</li>
+                <li>Quality &amp; Coaching — 5-section QA scorecards, CSAT surveys, and signed coaching action plans</li>
+                <li>ETL Pipeline Studio — Strict CSV/XLSX schema contracts, quarantine replay, and email polling</li>
+                <li>Service CRM — Customer 360 timelines, SLA tracking, and soft-masked PII controls</li>
+                <li>Executive BI — Cross-module drill-across metrics, MBR packs, and Power BI star schema exports</li>
+              </ul>
+            </details>
+          </div>
+          <div class="sw-row-links">
+            <span class="sw-quiet-note">Private suite</span>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="bi">
+          <div class="sw-row-num tabnums">02</div>
+          <div>
+            <h3 class="sw-row-title">PBI-Visual-Kit</h3>
+            <div class="sw-row-vis">Power BI SDK · 3 custom visuals</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Power BI Custom Visuals SDK package enforcing VertiPaq exact weighted totals, full-number display, and reusable TMDL visual indicators for executive and interval operations boards.</p>
+            <div class="sw-row-stack">TypeScript · SVG · Power BI API v5.11 · TMDL</div>
+            <details class="sw-details">
+              <summary class="disclosure-summary">
+                <span>Inspect packaged .pbiviz visuals</span>
+                <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <ul class="sw-details-list">
+                <li>WFM Executive KPI Card (.pbiviz) — Matrix-bound weighted KPI card with period deltas and target progress</li>
+                <li>WFM Interval Heatmap (.pbiviz) — Auto-fitting interval grid with dynamic contrast and cross-filtering</li>
+                <li>WFM Workload Mix Board (.pbiviz) — Workload distribution board pairing full totals with 100% stacked bars</li>
+              </ul>
+            </details>
+          </div>
+          <div class="sw-row-links">
+            <span class="sw-quiet-note">Private SDK kit</span>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="osint">
+          <div class="sw-row-num tabnums">03</div>
+          <div>
+            <h3 class="sw-row-title">OSINT &amp; Telemetry Research</h3>
+            <div class="sw-row-vis">Personal research · Hardware &amp; Data</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Self-hosted multi-layer geospatial monitoring (12+ live aviation, maritime AIS, satellite, earthquake, weather radar, and 20,000 public camera feeds), passive ESP32-S3 RF and hardware telemetry streaming framed JSON over USB-C to Python and SQLite consoles (alongside TinyUSB MSC microSD firmware and Arduino/PLC robotics, 19/20 grade at ETLA), and an 80,000-block early Bitcoin Core forensics pipeline exporting normalized datasets for SQL and Power BI.</p>
+            <div class="sw-row-stack">TypeScript · Docker · MapLibre · Python · SQLite · Bitcoin Core · Esplora API · C++ · ESP32-S3 · PlatformIO · TinyUSB · Arduino · PLCs</div>
+            <details class="sw-details">
+              <summary class="disclosure-summary">
+                <span>Inspect 3 research tracks (Geospatial, Embedded RF &amp; Hardware, On-Chain Forensics)</span>
+                <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <ul class="sw-details-list">
+                <li>Geospatial Intelligence — Containerized MapLibre web monitor aggregating 12+ live public feeds and 20,000 open traffic cameras</li>
+                <li>Embedded RF &amp; Hardware Telemetry — ESP32-S3 passive Wi-Fi/BLE capture streaming framed JSON over USB-C to a Python/SQLite console, TinyUSB MSC microSD firmware, and ETLA Arduino/PLC robotics (19/20 grade)</li>
+                <li>On-Chain Forensics Pipeline — Syncs Bitcoin blocks 0 to 80,000 into SQLite, classifies early miner signatures, traces coinbase spends via Esplora, and exports normalized tables for SQL and Power BI</li>
+              </ul>
+            </details>
+          </div>
+          <div class="sw-row-links">
+            <span class="sw-quiet-note">Private research</span>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="opensource">
+          <div class="sw-row-num tabnums">04</div>
+          <div>
+            <h3 class="sw-row-title">sDeck</h3>
+            <div class="sw-row-vis">Open source · 14 stars</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Self-hosted DIY Stream Deck and OBS overlay server running locally over Wi-Fi to trigger PC macros, audio, Spotify, Twitch, and OBS Studio v5 scenes from any phone or tablet with PIN pairing.</p>
+            <div class="sw-row-stack">JavaScript · Node.js · OBS WebSocket v5 · Spotify API</div>
+          </div>
+          <div class="sw-row-links">
+            <a class="sw-link" href="https://github.com/itsiurisilva/sDeck" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            <a class="sw-link" href="https://itsiurisilva.github.io/sDeck/" target="_blank" rel="noopener">
+              <span>Docs</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="opensource">
+          <div class="sw-row-num tabnums">05</div>
+          <div>
+            <h3 class="sw-row-title">WinTaskIT</h3>
+            <div class="sw-row-vis">Open source · v1 release</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Lightweight, zero-admin Windows utility that sends selected apps and PWAs to the system tray on minimize with per-app media session controls.</p>
+            <div class="sw-row-stack">C# · .NET 8 · WinForms</div>
+          </div>
+          <div class="sw-row-links">
+            <a class="sw-link" href="https://github.com/itsiurisilva/WinTaskIT" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            <a class="sw-link" href="https://itsiurisilva.github.io/WinTaskIT/" target="_blank" rel="noopener">
+              <span>Live site</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="opensource">
+          <div class="sw-row-num tabnums">06</div>
+          <div>
+            <h3 class="sw-row-title">YTVLC</h3>
+            <div class="sw-row-vis">Open source · 1 star</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Minimal desktop media utility that streams and downloads YouTube playback directly through VLC with low CPU and memory overhead.</p>
+            <div class="sw-row-stack">Python · Tkinter · FFmpeg</div>
+          </div>
+          <div class="sw-row-links">
+            <a class="sw-link" href="https://github.com/itsiurisilva/YTVLC" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="sw-index-row" data-project data-category="osint">
+          <div class="sw-row-num tabnums">07</div>
+          <div>
+            <h3 class="sw-row-title">F2F / GlobalSend</h3>
+            <div class="sw-row-vis">Systems · Rust P2P · &lt; 10 MB RAM</div>
+          </div>
+          <div>
+            <p class="sw-row-desc">Native Windows peer-to-peer file-sharing daemon and CLI built on iroh QUIC UDP hole-punching, TLS 1.3, Ed25519 node identity, and BLAKE3 verified chunked streaming.</p>
+            <div class="sw-row-stack">Rust · iroh QUIC · TLS 1.3 · BLAKE3</div>
+          </div>
+          <div class="sw-row-links">
+            <span class="sw-quiet-note">Private binary</span>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="experience" class="fade-in">
-      <div class="sec-head"><span class="tag">02</span><h2>Experience</h2></div>
-
-      <article class="xp current">
-        <div class="xp-head">
-          <div><div class="xp-title">Data Analyst</div><div class="xp-org">Konecta Iberia, multi-project</div></div>
-          <div class="xp-date">Sep 2025 &ndash; Present</div>
+    <section id="experience" class="sw-wrap sw-sec" aria-labelledby="experience-heading">
+      <div class="sw-sec-head">
+        <div class="sw-sec-title-wrap">
+          <span class="sw-sec-num tabnums">02</span>
+          <h2 id="experience-heading" class="sw-sec-title">Experience</h2>
         </div>
-        <ul>
-          <li><strong>Own the full delivery pipeline:</strong> raw data into Sheets, automated and glued together with Apps Script, delivered as whatever format the audience actually opens, whether that's Looker Studio, a custom HTML dashboard, or Power BI.</li>
-          <li><strong>Diagnosed unreliable reporting:</strong> traced inconsistent numbers across brands and campaigns back to duplicated, conflicting calculation logic, then rebuilt the Power BI semantic model (star schema, unified logic layer) so every team reads from the same source of truth.</li>
-          <li><strong>Went beyond Sheets when the problem needed it:</strong> engineered custom Python and Apps Script scrapers for client sources with no API or usable export, and contributed to pushing the heaviest campaigns toward a centralized <strong>BigQuery</strong> warehouse once spreadsheets stopped scaling.</li>
-          <li><strong>Found the operational gaps, shipped the fix:</strong> no SLA visibility → built a supervisor call-request system; no scalable way to certify agents → built a timed technical-assessment platform; no audit trail on coaching → built an action-plan tool with digital signatures. Each one taken end-to-end, from spotting the problem to running in production.</li>
-          <li><strong>Uncovered blind spots in workforce planning:</strong> built Erlang-C-based WFM and capacity dashboards from Genesys Cloud and Five9 data to give supervisors visibility they didn't have across 14 market queues.</li>
-          <li><strong>Closed the real-time gap:</strong> supervisors had no live read on team status, so I designed and built a wall-mounted ops dashboard, including custom logic to make the raw event data trustworthy in the first place.</li>
-        </ul>
-      </article>
+      </div>
 
-      <article class="xp">
-        <div class="xp-head">
-          <div><div class="xp-title">Training Specialist &amp; People Manager</div><div class="xp-org">Konecta</div></div>
-          <div class="xp-date">Feb 2025 &ndash; Sep 2025</div>
-        </div>
-        <ul>
-          <li>Established the training framework for a new energy-services program, setting the standard for future intakes.</li>
-          <li>Implemented data-driven performance evaluation and coaching, bridging Operations and Quality.</li>
-        </ul>
-      </article>
+      <div>
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">Sep 2025 – Present</div>
+            <div class="sw-xp-org">Konecta Iberia · Multi-Account BI &amp; WFM</div>
+            <div class="sw-xp-stack">Power BI (PBIP/PBIR/TMDL) · DAX · Microsoft Fabric (KQL) · Python · Google Apps Script (clasp) · BigQuery · Five9 SOAP · Genesys Cloud</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Data Analyst</h3>
+            <ul class="sw-bullets">
+              <li><strong>Medallion Power BI Semantic Architecture:</strong> Built Bronze-to-Gold star-schema semantic models (12 canonical Gold tables, unified DAX layer, PII masking at the model boundary) automated via Python, TOM/MCP modeling scripts, and offline PBIR visual builders with automated unittest checks.</li>
+              <li><strong>Real-Time Telemetry &amp; Microsoft Fabric Streaming:</strong> Built a hybrid Five9 Supervisor SOAP Web Services -&gt; Google Apps Script -&gt; Microsoft Fabric Eventhouse (KQL) / Eventstream pipeline powering 1080p operations floor TVs (35s live polling, zero-PII queue counts) and real-time dashboards.</li>
+              <li><strong>Python Forecasting &amp; Erlang-C WFM Engineering:</strong> Built a local Python multi-model contact-center volume forecasting engine (P50/P90 intervals, WAPE/Bias backtesting, SHAP explainability) plus automated weekly Erlang-C headcount and shift-mix recommendations across Genesys Cloud and Five9 (14 market queues).</li>
+              <li><strong>Operational Web Apps &amp; Margin P&amp;L Automation:</strong> Shipped 20+ internal web apps across 6 enterprise accounts (retail, insurance, FMCG, automotive, travel, internal ops) — billing &amp; gross margin calculators, WFM shift-bidding hubs, attendance analyzers, QA/CSAT scorecards, coaching action plans with digital signatures, and recruitment trackers backed by automated test suites (165/165 ETL tests).</li>
+            </ul>
+            <details class="sw-details">
+              <summary class="disclosure-summary">
+                <span>Show 2 additional automation bullets (Executive Decks &amp; Scrapers)</span>
+                <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <ul class="sw-bullets" style="margin-block-start: 0.45rem;">
+                <li><strong>Automated Executive Decks (MBR / QBR / Annual):</strong> Built Python ADOMD-to-PowerPoint (python-pptx) generators querying open Power BI models directly, alongside Google Slides automation syncing Gold-layer KPIs into 16-slide monthly client decks.</li>
+                <li><strong>Scrapers &amp; Warehouse Migration:</strong> Engineered custom Python and Apps Script scrapers for API-less client portals and led migration of heavy operational campaigns from spreadsheets toward centralized BigQuery storage.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
 
-      <article class="xp">
-        <div class="xp-head">
-          <div><div class="xp-title">Career Transition: Data Analytics</div><div class="xp-org">Self-directed</div></div>
-          <div class="xp-date">Nov 2024 &ndash; Feb 2025</div>
-        </div>
-        <ul>
-          <li>Completed the <strong>Google Data Analytics Professional Certificate</strong>; intensive Python, R and SQL practice with portfolio projects on GitHub.</li>
-        </ul>
-      </article>
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">Feb 2025 – Sep 2025</div>
+            <div class="sw-xp-org">Konecta</div>
+            <div class="sw-xp-stack">Training Operations · KPI Coaching · Quality Alignment</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Training Specialist &amp; People Manager</h3>
+            <ul class="sw-bullets">
+              <li>Established the training framework for a new energy-services program, setting standardized onboarding benchmarks for subsequent cohorts.</li>
+              <li>Implemented data-driven performance evaluation and structured coaching loops bridging Operations and Quality.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="xp">
-        <div class="xp-head">
-          <div><div class="xp-title">Corporate Trainer</div><div class="xp-org">Foundever (Airbnb Global)</div></div>
-          <div class="xp-date">Sep 2023 &ndash; Oct 2024</div>
-        </div>
-        <ul>
-          <li>Designed and delivered hybrid training programs across multiple geographies; measured outcomes through feedback loops and performance metrics.</li>
-        </ul>
-      </article>
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">Nov 2024 – Feb 2025</div>
+            <div class="sw-xp-org">Self-Directed</div>
+            <div class="sw-xp-stack">SQL · Python · R · Google Data Analytics</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Career Transition: Data Analytics</h3>
+            <ul class="sw-bullets">
+              <li>Completed the Google Data Analytics Professional Certificate alongside intensive SQL, Python, and R analytical portfolio builds.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="xp">
-        <div class="xp-head">
-          <div><div class="xp-title">Team Coordinator</div><div class="xp-org">Foundever (Airbnb Milan)</div></div>
-          <div class="xp-date">Sep 2022 &ndash; Sep 2023</div>
-        </div>
-        <ul>
-          <li>Coordinated a community of 835 ambassadors; led QA initiatives on bug identification and data sampling.</li>
-        </ul>
-      </article>
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">Sep 2023 – Oct 2024</div>
+            <div class="sw-xp-org">Foundever (Airbnb Global)</div>
+            <div class="sw-xp-stack">Global Training · Feedback Loops · Cohort Metrics</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Corporate Trainer</h3>
+            <ul class="sw-bullets">
+              <li>Designed and delivered hybrid training programs across multiple geographies, tracking outcomes through structured feedback loops and performance KPIs.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="xp">
-        <div class="xp-head">
-          <div><div class="xp-title">Earlier Roles</div><div class="xp-org">Airbnb · SPIE Nederland</div></div>
-          <div class="xp-date">2018 &ndash; 2022</div>
-        </div>
-        <ul>
-          <li><strong>Senior Case Manager (Airbnb, 2019–2022):</strong> resolved high-priority conflict cases requiring rapid information synthesis.</li>
-          <li><strong>E&amp;I Technician (SPIE, 2018–2019):</strong> electronics &amp; instrumentation maintenance at DOW Chemical.</li>
-        </ul>
-      </article>
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">Sep 2022 – Sep 2023</div>
+            <div class="sw-xp-org">Foundever (Airbnb Milan)</div>
+            <div class="sw-xp-stack">Community Operations · QA Sampling · Bug Triage</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Team Coordinator</h3>
+            <ul class="sw-bullets">
+              <li>Coordinated a community of 835 ambassadors and led QA initiatives on bug identification and operational data sampling.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sw-xp-row">
+          <div class="sw-xp-meta">
+            <div class="sw-xp-date tabnums">2018 – 2022</div>
+            <div class="sw-xp-org">Airbnb (2019–2022) · SPIE Nederland at DOW Chemical (2018–2019)</div>
+            <div class="sw-xp-stack">Conflict Synthesis · Industrial Electronics · Instrumentation</div>
+          </div>
+          <div>
+            <h3 class="sw-xp-role">Senior Case Manager &amp; E&amp;I Technician</h3>
+            <ul class="sw-bullets">
+              <li><strong>Senior Case Manager (Airbnb):</strong> Resolved high-priority escalations requiring rapid synthesis across incomplete operational records.</li>
+              <li><strong>E&amp;I Technician (SPIE Nederland):</strong> Performed electronics and instrumentation maintenance at DOW Chemical industrial facilities.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="projects" class="fade-in">
-      <div class="sec-head"><span class="tag">03</span><h2>Projects</h2></div>
-      <div class="grid">
-        <div class="card">
-          <h3>sDeck: Self-Hosted Stream Deck</h3>
-          <p class="tech">JAVASCRIPT · SELF-HOSTED · OBS/TWITCH</p>
-          <p>DIY Stream Deck that runs fully local on the network, triggering app shortcuts, volume and macros, plus OBS Studio and Twitch controls, from any device on the Wi-Fi.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva/sDeck" target="_blank" rel="noopener">Repository →</a></p>
+    <section id="stack" class="sw-wrap sw-sec" aria-labelledby="stack-heading">
+      <div class="sw-sec-head">
+        <div class="sw-sec-title-wrap">
+          <span class="sw-sec-num tabnums">03</span>
+          <h2 id="stack-heading" class="sw-sec-title">Technical Stack</h2>
         </div>
-        <div class="card">
-          <h3>YTVLC: Media Player</h3>
-          <p class="tech">PYTHON · TKINTER · FFMPEG</p>
-          <p>Lightweight desktop app to stream and download media via API. Low CPU/RAM footprint, ad-free.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva/YTVLC" target="_blank" rel="noopener">Repository →</a></p>
+      </div>
+
+      <div class="sw-stack-grid">
+        <div class="sw-stack-col">
+          <h3>BI, Modeling &amp; Real-Time Analytics</h3>
+          <p>Power BI (PBIP, PBIR, TMDL), DAX, Power Query M, ADOMD / TOM Automation, Power BI Custom Visuals SDK, Microsoft Fabric (Eventhouse KQL, Eventstream / Azure Event Hubs), Looker Studio, Tableau, Excel / Google Sheets</p>
         </div>
-        <div class="card">
-          <h3>OpenAI Companion</h3>
-          <p class="tech">PYTHON · OPENAI API · MOBILE</p>
-          <p>Turns a phone into an AI companion for the PC, with conversational, personalized responses via the OpenAI API.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva/OpenAi-Companion" target="_blank" rel="noopener">Repository →</a></p>
+        <div class="sw-stack-col">
+          <h3>Data Pipelines, Forecasting &amp; Scripting</h3>
+          <p>SQL, BigQuery, PostgreSQL 16, SQLite, Python (pandas, SHAP, python-pptx), R, Google Apps Script (clasp, V8), Automated Testing (Node, unittest), Web Scraping, DBeaver</p>
         </div>
-        <div class="card">
-          <h3>WinTaskIT</h3>
-          <p class="tech">C# · WINDOWS · SYSTEM UTILITY</p>
-          <p>Sends chosen app windows to the system tray instead of the taskbar on minimize, with per-app media controls. No admin rights required.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva/WinTaskIT" target="_blank" rel="noopener">Repository →</a></p>
+        <div class="sw-stack-col">
+          <h3>Enterprise Integrations &amp; Ops Connectors</h3>
+          <p>Five9 (Supervisor SOAP API &amp; Scheduled Exports), Genesys Cloud API, Salesforce (Service Presence &amp; CRM), Microsoft Dynamics 365, SharePoint Online, Microsoft Teams, Google Workspace (Gmail, Drive, Slides, Forms, Google Chat Webhooks), Erlang C, Jira, Confluence, Slack</p>
         </div>
-        <div class="card">
-          <h3>Discord Social-Deduction Bot</h3>
-          <p class="tech">PYTHON · DISCORD.PY · PM2/DEBIAN</p>
-          <p>A "Mr. White" party-game bot with role logic and game-state management, self-hosted on Linux with process supervision.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva" target="_blank" rel="noopener">GitHub →</a></p>
-        </div>
-        <div class="card">
-          <h3>Etla-Bot: Robotics</h3>
-          <p class="tech">C++ · ARDUINO · ELECTRONICS</p>
-          <p>Robotics project with obstacle detection, motor control and audio playback. Final grade: 19/20.</p>
-          <p class="links"><a href="https://drive.google.com/file/d/1vKq0xm7wGG_XNJZDICJFy7IAd8KrHFIT/view?usp=drive_link" target="_blank" rel="noopener">Demo video →</a></p>
-        </div>
-        <div class="card">
-          <h3>This Portfolio</h3>
-          <p class="tech">HTML5 · CSS3 · JS · PRINT-TO-CV</p>
-          <p>Single-file site with a print stylesheet: the same page renders as a clean A4 CV via Ctrl+P.</p>
-          <p class="links"><a href="https://github.com/itsiurisilva/itsiurisilva.cv" target="_blank" rel="noopener">Source →</a></p>
+        <div class="sw-stack-col">
+          <h3>Systems, Web &amp; Embedded Engineering</h3>
+          <p>TypeScript, Node.js, Rust (iroh QUIC, BLAKE3), C# / .NET 8 (WinForms, WebView2), Docker, HTML5 / CSS3, Electron, C++ (ESP32-S3, PlatformIO, Arduino), Raspberry Pi, PLC / TIA Portal</p>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="fade-in">
-      <div class="sec-head"><span class="tag">04</span><h2>Technical Stack</h2></div>
-      <div class="grid">
-        <div class="card skill-group">
-          <h3><span class="dot"></span>Data &amp; Code</h3>
-          <div class="tags">
-            <span class="tag-chip">SQL</span><span class="tag-chip">BigQuery</span><span class="tag-chip">Python / pandas</span>
-            <span class="tag-chip">R</span><span class="tag-chip">Google Apps Script</span><span class="tag-chip">Web Scraping</span>
-            <span class="tag-chip">HTML/JS</span><span class="tag-chip">DBeaver</span>
-          </div>
+    <section id="credentials" class="sw-wrap sw-sec" aria-labelledby="credentials-heading">
+      <div class="sw-sec-head">
+        <div class="sw-sec-title-wrap">
+          <span class="sw-sec-num tabnums">04</span>
+          <h2 id="credentials-heading" class="sw-sec-title">Verified Credentials</h2>
         </div>
-        <div class="card skill-group">
-          <h3><span class="dot"></span>BI &amp; Visualization</h3>
-          <div class="tags">
-            <span class="tag-chip">Power BI</span><span class="tag-chip">DAX</span><span class="tag-chip">Power Query M</span>
-            <span class="tag-chip">Tableau</span><span class="tag-chip">Looker Studio</span><span class="tag-chip">Excel / Sheets</span>
+      </div>
+
+      <div class="sw-cert-grid">
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">COPC® High Performance Management Techniques: Certified Professional Manager</div>
+            <div class="sw-cert-org">COPC Inc., 2026</div>
           </div>
+          <a class="sw-link" href="https://pdf.credential.net/s981sk9d_1771781704356.pdf" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
         </div>
-        <div class="card skill-group">
-          <h3><span class="dot"></span>Ops Platforms</h3>
-          <div class="tags">
-            <span class="tag-chip">Genesys Cloud API</span><span class="tag-chip">Five9</span><span class="tag-chip">Salesforce / CRM</span>
-            <span class="tag-chip">Jira</span><span class="tag-chip">Confluence</span><span class="tag-chip">Slack</span>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Google Data Analytics Specialization</div>
+            <div class="sw-cert-org">Coursera / Google</div>
           </div>
+          <a class="sw-link" href="https://www.coursera.org/account/accomplishments/specialization/1E0WHCJU2RTX" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
         </div>
-        <div class="card skill-group">
-          <h3><span class="dot"></span>Engineering &amp; IoT</h3>
-          <div class="tags">
-            <span class="tag-chip">Arduino</span><span class="tag-chip">Raspberry Pi</span><span class="tag-chip">PLC / TIA Portal</span>
-            <span class="tag-chip">LabVIEW</span><span class="tag-chip">MATLAB</span>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Data Analysis with R Programming</div>
+            <div class="sw-cert-org">Coursera / Google</div>
           </div>
+          <a class="sw-link" href="https://www.coursera.org/account/accomplishments/records/OWSKG4E83WLE" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">AI in Education: Leveraging ChatGPT for Teaching</div>
+            <div class="sw-cert-org">UPenn</div>
+          </div>
+          <a class="sw-link" href="https://www.coursera.org/account/accomplishments/verify/FHQF6QU9FN48" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Generative AI for Educators</div>
+            <div class="sw-cert-org">Google Skillshop</div>
+          </div>
+          <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/DVQHrUG2pLpENCxqYo5nKxSo" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Chromebooks for Educators</div>
+            <div class="sw-cert-org">Google Skillshop</div>
+          </div>
+          <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/nfbi6joa6PGtVexrgHv59c4U" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Premium Teaching &amp; Learning Features</div>
+            <div class="sw-cert-org">Google Skillshop</div>
+          </div>
+          <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/zZxqW4RQzKm9S3qWsZejXVGv" target="_blank" rel="noopener">
+            <span>Verify</span>
+            <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Introduction to Programming Using Python</div>
+            <div class="sw-cert-org">Certification</div>
+          </div>
+          <span class="sw-quiet-note">Issued</span>
+        </div>
+        <div class="sw-cert-row">
+          <div>
+            <div class="sw-cert-name">Google Sheets: Advanced Topics</div>
+            <div class="sw-cert-org">Certification</div>
+          </div>
+          <span class="sw-quiet-note">Issued</span>
         </div>
       </div>
     </section>
-
-    <section id="journey" class="fade-in">
-      <div class="sec-head"><span class="tag">05</span><h2>Journey</h2></div>
-      <div class="tl">
-        <div class="tl-item">
-          <span class="tl-year">AGE 8</span>
-          <h3>The spark</h3>
-          <p>A school visit to ABB in the Netherlands. I fell for the logic behind the screen and started making things move in Flash.</p>
-        </div>
-        <div class="tl-item">
-          <span class="tl-year">AGE 12</span>
-          <h3>Hardware DIY</h3>
-          <p>A kids' programming course led me to MSP430 microcontrollers salvaged from Texas Instruments calculators for my first mini-games.</p>
-        </div>
-        <div class="tl-item">
-          <span class="tl-year">AGE 16</span>
-          <h3>ETLA</h3>
-          <p>Escola Tecnológica do Litoral Alentejano, moving from microcontrollers to industrial automation with Arduino, Raspberry Pi, and PLCs.</p>
-        </div>
-        <div class="tl-item">
-          <span class="tl-year">NOW</span>
-          <h3>The builder</h3>
-          <p>Same instinct, bigger systems: if a process is manual, repetitive or opaque, I build the tool that fixes it.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="certifications" class="fade-in">
-      <div class="sec-head"><span class="tag">06</span><h2>Certifications</h2></div>
-      <ul class="cert-list">
-        <li><span>COPC® High Performance Management Techniques: Certified Professional Manager <span style="color:var(--muted); font-size:.85em;">(COPC Inc., 2026)</span></span> <a href="https://pdf.credential.net/s981sk9d_1771781704356.pdf" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Google Data Analytics Specialization <a href="https://www.coursera.org/account/accomplishments/specialization/1E0WHCJU2RTX" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Data Analysis with R Programming <a href="https://www.coursera.org/account/accomplishments/records/OWSKG4E83WLE" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Introduction to Programming Using Python</li>
-        <li>Google Sheets: Advanced Topics</li>
-        <li>AI in Education: Leveraging ChatGPT for Teaching (UPenn) <a href="https://www.coursera.org/account/accomplishments/verify/FHQF6QU9FN48" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Generative AI for Educators (Google) <a href="https://skillshop.exceedlms.com/student/award/DVQHrUG2pLpENCxqYo5nKxSo" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Chromebooks for Educators (Google) <a href="https://skillshop.exceedlms.com/student/award/nfbi6joa6PGtVexrgHv59c4U" target="_blank" rel="noopener">VERIFY</a></li>
-        <li>Premium Teaching &amp; Learning Features <a href="https://skillshop.exceedlms.com/student/award/zZxqW4RQzKm9S3qWsZejXVGv" target="_blank" rel="noopener">VERIFY</a></li>
-      </ul>
-    </section>
-
-    <section id="contact" class="fade-in">
-      <div class="sec-head"><span class="tag">07</span><h2>Contact</h2></div>
-      <div class="contact-box">
-        <p>Interested in data engineering, automation, or BI work? I usually reply within a day.</p>
-        <div class="contact-actions">
-          <a class="btn" href="mailto:iurisilvaparticular@gmail.com">Send email</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer>
-    <p>Iuri Silva © 2026. Built with logic and curiosity.</p>
-    <p class="egg">// bored? <a id="snake-button">play snake</a></p>
+  <footer class="sw-wrap sw-footer">
+    <span>iurisilvaparticular@gmail.com · Setúbal, Portugal · &copy; 2026 Iuri Silva</span>
+    <div class="sw-actions">
+      <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
+        <span>LinkedIn</span>
+        <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+      <a class="sw-link" href="https://github.com/itsiurisilva" target="_blank" rel="noopener">
+        <span>GitHub</span>
+        <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+    </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Back to top">↑</button>
-
-  <div id="snake-modal" role="dialog" aria-label="Snake game">
-    <div id="snake-modal-content">
-      <div class="bar"><span>SNAKE · arrow keys</span><span id="snake-modal-close" style="cursor:pointer;">✕</span></div>
-      <canvas id="snake-canvas" width="400" height="400"></canvas>
-    </div>
-  </div>
+  <div id="action-toast" class="sw-toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    // Theme toggle (persisted): defaults to light unless the visitor has explicitly chosen dark before
-    const toggleBtn = document.getElementById('theme-toggle');
-    if (localStorage.getItem('theme') === 'dark') {
-      document.body.classList.add('dark-mode');
-    }
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    });
+    (function () {
+      'use strict';
 
-    // Download CV → print the page itself; @media print reflows it into a clean A4 CV
-    // Download CV → print the page itself; @media print reflows it into a clean A4 CV.
-    // Wait for webfonts to finish loading first, or the print/PDF can fall back to
-    // system fonts mid-render and look "unstyled".
-    document.getElementById('download-cv-btn').addEventListener('click', () => {
-      const doPrint = () => window.print();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(doPrint).catch(doPrint);
-      } else {
-        doPrint();
+      var metaScheme = document.querySelector('meta[name="color-scheme"]');
+      var themeBtn = document.getElementById('theme-toggle');
+      var sunIcon = document.getElementById('theme-icon-sun');
+      var moonIcon = document.getElementById('theme-icon-moon');
+      var mqlDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function getSystemScheme() {
+        return mqlDark && mqlDark.matches ? 'dark' : 'light';
       }
-    });
 
-    // Reveal on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      function getStoredScheme() {
+        try {
+          var v = localStorage.getItem('color-scheme');
+          return v === 'light' || v === 'dark' ? v : null;
+        } catch (_) {
+          return null;
+        }
+      }
 
-    // Back to top
-    const topBtn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => {
-      topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
-    }, { passive: true });
-    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      function getRenderedScheme() {
+        return getStoredScheme() || getSystemScheme();
+      }
 
-    // ---- Snake (footer easter egg) ----
-    const snakeModal = document.getElementById('snake-modal');
-    const cvs = document.getElementById('snake-canvas');
-    const ctx = cvs.getContext('2d');
-    const box = 20;
-    let snake = [], food = {}, d = "RIGHT", snakeInterval;
+      function syncThemeUI() {
+        var stored = getStoredScheme();
+        var rendered = stored || getSystemScheme();
+        if (metaScheme) {
+          metaScheme.content = stored || 'light dark';
+        }
+        if (stored) {
+          document.documentElement.dataset.colorScheme = stored;
+        } else {
+          delete document.documentElement.dataset.colorScheme;
+        }
+        if (sunIcon && moonIcon && themeBtn) {
+          var isDark = rendered === 'dark';
+          sunIcon.hidden = !isDark;
+          moonIcon.hidden = isDark;
+          themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+          themeBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+      }
 
-    document.getElementById('snake-button').onclick = () => { snakeModal.style.display = 'block'; startSnake(); };
-    document.getElementById('snake-modal-close').onclick = () => { snakeModal.style.display = 'none'; clearInterval(snakeInterval); };
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = getRenderedScheme();
+          var target = current === 'dark' ? 'light' : 'dark';
+          var sys = getSystemScheme();
+          try {
+            if (target === sys) {
+              localStorage.removeItem('color-scheme');
+            } else {
+              localStorage.setItem('color-scheme', target);
+            }
+          } catch (_) {
+            document.documentElement.dataset.colorScheme = target;
+          }
+          syncThemeUI();
+        });
+      }
 
-    function startSnake() {
-      snake = [{ x: 9 * box, y: 10 * box }];
-      food = { x: Math.floor(Math.random() * 19 + 1) * box, y: Math.floor(Math.random() * 19 + 1) * box };
-      d = "RIGHT";
-      clearInterval(snakeInterval);
-      snakeInterval = setInterval(drawSnake, 100);
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (snakeModal.style.display !== 'block') return;
-      const k = event.key;
-      if (k === "ArrowLeft" && d !== "RIGHT") d = "LEFT";
-      else if (k === "ArrowUp" && d !== "DOWN") d = "UP";
-      else if (k === "ArrowRight" && d !== "LEFT") d = "RIGHT";
-      else if (k === "ArrowDown" && d !== "UP") d = "DOWN";
-      if (k.startsWith("Arrow")) event.preventDefault();
-    });
-
-    function drawSnake() {
-      ctx.fillStyle = "#0B0F16";
-      ctx.fillRect(0, 0, cvs.width, cvs.height);
-      snake.forEach((s, i) => {
-        ctx.fillStyle = i === 0 ? "#5C9BF0" : "#2E5FA3";
-        ctx.fillRect(s.x, s.y, box - 1, box - 1);
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'color-scheme' || e.key === null) {
+          syncThemeUI();
+        }
       });
-      ctx.fillStyle = "#E8A33D";
-      ctx.fillRect(food.x, food.y, box - 1, box - 1);
 
-      let x = snake[0].x, y = snake[0].y;
-      if (d === "LEFT") x -= box; if (d === "UP") y -= box;
-      if (d === "RIGHT") x += box; if (d === "DOWN") y += box;
-
-      if (x === food.x && y === food.y) {
-        food = { x: Math.floor(Math.random() * 19 + 1) * box, y: Math.floor(Math.random() * 19 + 1) * box };
-      } else { snake.pop(); }
-
-      if (x < 0 || x >= cvs.width || y < 0 || y >= cvs.height || snake.some(s => s.x === x && s.y === y)) {
-        clearInterval(snakeInterval);
-        snakeModal.style.display = 'none';
-        return;
+      if (mqlDark && mqlDark.addEventListener) {
+        mqlDark.addEventListener('change', syncThemeUI);
       }
-      snake.unshift({ x, y });
-    }
+
+      syncThemeUI();
+
+      // Project filtering
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.sw-filter-btn'));
+      var projectRows = Array.prototype.slice.call(document.querySelectorAll('[data-project]'));
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          projectRows.forEach(function (row) {
+            var match = selected === 'all' || row.getAttribute('data-category') === selected;
+            row.hidden = !match;
+          });
+        });
+      });
+
+      // Print-to-PDF handling
+      function printCV() {
+        var runPrint = function () { window.print(); };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(runPrint).catch(runPrint);
+        } else {
+          runPrint();
+        }
+      }
+
+      var topPdfBtn = document.getElementById('top-pdf-btn');
+      var heroPdfBtn = document.getElementById('hero-pdf-btn');
+      if (topPdfBtn) topPdfBtn.addEventListener('click', printCV);
+      if (heroPdfBtn) heroPdfBtn.addEventListener('click', printCV);
+
+      // Ensure details disclosures expand on print and restore after
+      var detailsBeforePrint = [];
+      window.addEventListener('beforeprint', function () {
+        detailsBeforePrint = [];
+        document.querySelectorAll('details').forEach(function (d) {
+          detailsBeforePrint.push([d, d.open]);
+          d.open = true;
+        });
+      });
+      window.addEventListener('afterprint', function () {
+        detailsBeforePrint.forEach(function (entry) {
+          entry[0].open = entry[1];
+        });
+      });
+
+      // Copy email with non-blocking toast
+      var toast = document.getElementById('action-toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2600);
+      }
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = 'iurisilvaparticular@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () { showToast('Copied ' + email); },
+              function () { showToast('Email: ' + email); }
+            );
+          } else {
+            showToast('Email: ' + email);
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>

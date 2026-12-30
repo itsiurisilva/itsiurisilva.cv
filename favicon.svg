@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0D1117" />
+  <rect width="64" height="6" fill="#0F4C81" />
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+    font-size="30"
+    font-weight="800"
+    letter-spacing="-1">IS</text>
+</svg>

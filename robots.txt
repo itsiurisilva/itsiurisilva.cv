@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itsiurisilva.github.io/itsiurisilva.cv/sitemap.xml
