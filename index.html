@@ -52,6 +52,7 @@
         "@id": "https://itsiurisilva.github.io/itsiurisilva.cv/#profile",
         "url": "https://itsiurisilva.github.io/itsiurisilva.cv/",
         "name": "Iuri Silva — Senior Data Analyst & POC",
+        "inLanguage": ["en", "pt-PT", "es"],
         "dateModified": "2026-12-30",
         "mainEntity": {
           "@id": "https://itsiurisilva.github.io/itsiurisilva.cv/#person"
@@ -77,6 +78,7 @@
           "addressLocality": "Setúbal",
           "addressCountry": "PT"
         },
+        "knowsLanguage": ["English", "Portuguese", "Spanish"],
         "sameAs": [
           "https://www.linkedin.com/in/itsiurisilva/",
           "https://github.com/itsiurisilva"
@@ -336,7 +338,8 @@
           color: CanvasText;
         }
         .sw-btn-primary,
-        .sw-theme-btn {
+        .sw-theme-btn,
+        .sw-lang-switch {
           border: 1px solid ButtonText;
         }
       }
@@ -379,7 +382,7 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem 1.5rem;
+        gap: 0.75rem 1.25rem;
         padding-block: 0.7rem;
         min-block-size: 3.25rem;
       }
@@ -467,10 +470,44 @@
         text-underline-offset: 0.25em;
       }
 
-      @media (max-width: 40rem) {
+      @media (max-width: 44rem) {
         .sw-nav {
           display: none;
         }
+      }
+
+      .sw-lang-switch {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--rule);
+      }
+
+      .sw-lang-btn {
+        appearance: none;
+        background: transparent;
+        color: var(--muted);
+        border: 0;
+        padding: 0.44rem 0.52rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .sw-lang-btn + .sw-lang-btn {
+        border-inline-start: 1px solid var(--rule);
+      }
+
+      .sw-lang-btn:hover {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
+
+      .sw-lang-btn[aria-pressed="true"] {
+        background: var(--btn-bg);
+        color: var(--btn-ink);
       }
 
       .sw-theme-btn {
@@ -1158,6 +1195,7 @@
         .sw-topbar,
         .sw-actions,
         .sw-emblem-strip,
+        .sw-lang-switch,
         .sw-filters,
         .sw-toast,
         .disclosure-summary {
@@ -1353,18 +1391,23 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
   <header class="sw-topbar">
     <div class="sw-wrap sw-topbar-inner">
       <a class="sw-wordmark" href="#top">Iuri Silva</a>
       <nav class="sw-nav" aria-label="Primary sections">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#stack">Stack</a>
-        <a href="#credentials">Credentials</a>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#stack" data-i18n="navStack">Stack</a>
+        <a href="#credentials" data-i18n="navCredentials">Credentials</a>
       </nav>
       <div class="sw-topbar-actions">
+        <div class="sw-lang-switch" role="group" aria-label="Language">
+          <button type="button" class="sw-lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="sw-lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+          <button type="button" class="sw-lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
         <button type="button" id="theme-toggle" class="sw-theme-btn" aria-label="Toggle color scheme">
           <svg id="theme-icon-sun" class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <circle cx="12" cy="12" r="5"></circle>
@@ -1387,7 +1430,7 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Download PDF</span>
+          <span data-i18n="topPdf">Download PDF</span>
         </button>
       </div>
     </div>
@@ -1398,10 +1441,10 @@
       <div class="sw-hero-rule">
         <div>
           <h1 class="sw-h1">Iuri Silva</h1>
-          <p class="sw-role">Senior Data Analyst &amp; POC — Power BI, WFM, Fabric &amp; Automation</p>
-          <p class="sw-prose">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
-          <p class="sw-prose">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
-          <p class="sw-meta-line">Konecta Iberia · POC (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
+          <p class="sw-role" data-i18n="heroRole">Senior Data Analyst &amp; POC — Power BI, WFM, Fabric &amp; Automation</p>
+          <p class="sw-prose" data-i18n="heroIntro1">I architect end-to-end BI semantic models, real-time contact-center telemetry, forecasting engines, and operational web apps across 6 enterprise accounts and 8 EU markets.</p>
+          <p class="sw-prose" data-i18n="heroIntro2">If a reporting process is manual or numbers conflict across teams, I trace the logic to the source, rebuild the pipeline with automated tests, and ship the tool that replaces the spreadsheet.</p>
+          <p class="sw-meta-line" data-i18n="heroMeta">Konecta Iberia · POC (Sep 2025 – Present) · Setúbal, Portugal · Hybrid &amp; Remote (EU)</p>
           <p class="print-contact">iurisilvaparticular@gmail.com · linkedin.com/in/itsiurisilva · github.com/itsiurisilva · Setúbal, Portugal</p>
           <div class="sw-actions">
             <button type="button" id="hero-pdf-btn" class="sw-btn-primary">
@@ -1410,14 +1453,14 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Download CV (PDF)</span>
+              <span data-i18n="heroPdf">Download CV (PDF)</span>
             </button>
             <button type="button" id="copy-email-btn" class="sw-link">
               <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="1"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <span>Copy email</span>
+              <span data-i18n="copyEmail">Copy email</span>
             </button>
             <a class="sw-link" href="https://www.linkedin.com/in/itsiurisilva/" target="_blank" rel="noopener">
               <span>LinkedIn</span>
@@ -1432,20 +1475,20 @@
 
         <div class="sw-ledger" aria-label="Scope and impact ledger">
           <div class="sw-ledger-row">
-            <span class="sw-ledger-label">Enterprise BI &amp; WFM scope</span>
-            <span class="sw-ledger-val tabnums">6 accounts · 8 EU markets</span>
+            <span class="sw-ledger-label" data-i18n="kpi1Label">Enterprise BI &amp; WFM scope</span>
+            <span class="sw-ledger-val tabnums" data-i18n="kpi1Val">6 accounts · 8 EU markets</span>
           </div>
           <div class="sw-ledger-row">
-            <span class="sw-ledger-label">Apps Script, TS &amp; Python shipped</span>
-            <span class="sw-ledger-val tabnums">20+ operational web apps</span>
+            <span class="sw-ledger-label" data-i18n="kpi2Label">Apps Script, TS &amp; Python shipped</span>
+            <span class="sw-ledger-val tabnums" data-i18n="kpi2Val">20+ operational web apps</span>
           </div>
           <div class="sw-ledger-row">
-            <span class="sw-ledger-label">Erlang-C &amp; live Five9/Genesys</span>
-            <span class="sw-ledger-val tabnums">14 market queues</span>
+            <span class="sw-ledger-label" data-i18n="kpi3Label">Erlang-C &amp; live Five9/Genesys</span>
+            <span class="sw-ledger-val tabnums" data-i18n="kpi3Val">14 market queues</span>
           </div>
           <div class="sw-ledger-row">
-            <span class="sw-ledger-label">Operations community led</span>
-            <span class="sw-ledger-val tabnums">835 ambassadors</span>
+            <span class="sw-ledger-label" data-i18n="kpi4Label">Operations community led</span>
+            <span class="sw-ledger-val tabnums" data-i18n="kpi4Val">835 ambassadors</span>
           </div>
         </div>
       </div>
@@ -1456,8 +1499,8 @@
             <img src="assets/copc-badge.png" alt="COPC Certified Professional Manager badge" width="36" height="36" class="sw-emblem-img" />
           </span>
           <span class="sw-emblem-body">
-            <span class="sw-emblem-title">COPC® Certified Manager</span>
-            <span class="sw-emblem-meta tabnums">COPC Inc. · 2026</span>
+            <span class="sw-emblem-title" data-i18n="emb1Title">COPC® Certified Manager</span>
+            <span class="sw-emblem-meta tabnums" data-i18n="emb1Meta">COPC Inc. · 2026</span>
           </span>
           <svg class="sw-emblem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </a>
@@ -1472,8 +1515,8 @@
             </svg>
           </span>
           <span class="sw-emblem-body">
-            <span class="sw-emblem-title">Google Data Analytics</span>
-            <span class="sw-emblem-meta">Google · Specialization</span>
+            <span class="sw-emblem-title" data-i18n="emb2Title">Google Data Analytics</span>
+            <span class="sw-emblem-meta" data-i18n="emb2Meta">Google · Specialization</span>
           </span>
           <svg class="sw-emblem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </a>
@@ -1488,8 +1531,8 @@
             </svg>
           </span>
           <span class="sw-emblem-body">
-            <span class="sw-emblem-title">Data Analysis with R</span>
-            <span class="sw-emblem-meta">Google · Certificate</span>
+            <span class="sw-emblem-title" data-i18n="emb3Title">Data Analysis with R</span>
+            <span class="sw-emblem-meta" data-i18n="emb3Meta">Google · Certificate</span>
           </span>
           <svg class="sw-emblem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </a>
@@ -1516,8 +1559,8 @@
             </svg>
           </span>
           <span class="sw-emblem-body">
-            <span class="sw-emblem-title">AI in Education</span>
-            <span class="sw-emblem-meta">University of Pennsylvania</span>
+            <span class="sw-emblem-title" data-i18n="emb4Title">AI in Education</span>
+            <span class="sw-emblem-meta" data-i18n="emb4Meta">University of Pennsylvania</span>
           </span>
           <svg class="sw-emblem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </a>
@@ -1532,8 +1575,8 @@
             </svg>
           </span>
           <span class="sw-emblem-body">
-            <span class="sw-emblem-title">Generative AI</span>
-            <span class="sw-emblem-meta">Google · Certificate</span>
+            <span class="sw-emblem-title" data-i18n="emb5Title">Generative AI</span>
+            <span class="sw-emblem-meta" data-i18n="emb5Meta">Google · Certificate</span>
           </span>
           <svg class="sw-emblem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </a>
@@ -1544,76 +1587,76 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">01</span>
-          <h2 id="work-heading" class="sw-sec-title">Selected Work</h2>
+          <h2 id="work-heading" class="sw-sec-title" data-i18n="secWorkTitle">Selected Work</h2>
         </div>
         <div class="sw-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="sw-filter-btn" data-filter="all" aria-pressed="true">All (7)</button>
-          <button type="button" class="sw-filter-btn" data-filter="bi" aria-pressed="false">BI &amp; Data (2)</button>
-          <button type="button" class="sw-filter-btn" data-filter="opensource" aria-pressed="false">Open Source (3)</button>
-          <button type="button" class="sw-filter-btn" data-filter="osint" aria-pressed="false">OSINT &amp; Systems (2)</button>
+          <button type="button" class="sw-filter-btn" data-filter="all" aria-pressed="true" data-i18n="filterAll">All (7)</button>
+          <button type="button" class="sw-filter-btn" data-filter="bi" aria-pressed="false" data-i18n="filterBi">BI &amp; Data (2)</button>
+          <button type="button" class="sw-filter-btn" data-filter="opensource" aria-pressed="false" data-i18n="filterOss">Open Source (3)</button>
+          <button type="button" class="sw-filter-btn" data-filter="osint" aria-pressed="false" data-i18n="filterOsint">OSINT &amp; Systems (2)</button>
         </div>
       </div>
 
       <article class="sw-crown-jewel" data-project data-category="bi">
         <div class="sw-crown-head">
           <div>
-            <div class="sw-crown-kicker tabnums">01 · Flagship Architecture</div>
+            <div class="sw-crown-kicker tabnums" data-i18n="crownKicker">01 · Flagship Architecture</div>
             <h3 class="sw-crown-title">DatA by MrDatA</h3>
-            <p class="sw-crown-sub">Clean-room 19-repository BPO, WFM, CRM &amp; BI operations suite</p>
+            <p class="sw-crown-sub" data-i18n="crownSub">Clean-room 19-repository BPO, WFM, CRM &amp; BI operations suite</p>
           </div>
-          <div class="sw-crown-stats tabnums">19 Active Builds · 18 UI Apps + Core Backend · Dual Runtime (GAS + PostgreSQL 16)</div>
+          <div class="sw-crown-stats tabnums" data-i18n="crownStats">19 Active Builds · 18 UI Apps + Core Backend · Dual Runtime (GAS + PostgreSQL 16)</div>
         </div>
 
-        <p class="sw-crown-summary">Modular enterprise operations suite designed to run either as standalone Google Apps Script + Google Sheets apps or unified inside a Strict TypeScript + PostgreSQL 16 multi-user server with MVCC sessions, OIDC SSO, TOTP MFA, 15 RBAC role presets, and 59-route cross-module sync.</p>
+        <p class="sw-crown-summary" data-i18n="crownSummary">Modular enterprise operations suite designed to run either as standalone Google Apps Script + Google Sheets apps or unified inside a Strict TypeScript + PostgreSQL 16 multi-user server with MVCC sessions, OIDC SSO, TOTP MFA, 15 RBAC role presets, and 59-route cross-module sync.</p>
 
         <div class="sw-crown-grid">
           <div class="sw-crown-group">
-            <h4>Workforce, Forecasting &amp; Margin (4 Builds)</h4>
+            <h4 data-i18n="crownG1">Workforce, Forecasting &amp; Margin (4 Builds)</h4>
             <ul class="sw-crown-list">
-              <li><code>DatA-Schedules</code> — Erlang-C auto-sizing, statutory rest packs, 2-week planner &amp; .ics portal</li>
-              <li><code>DatA-Attendance</code> — Punch/break consolidation, immutable corrections, overtime tiers &amp; ACT registry</li>
-              <li><code>DatA-Forecast</code> — Python multi-model rolling backtest (WAPE, Bias, MAE, RMSE, SHAP) &amp; P50/P90</li>
-              <li><code>DatA-Margin</code> — Account revenue, billable sync, HR roster cost engine &amp; gross margin P&amp;L</li>
+              <li data-i18n-html="d1"><code>DatA-Schedules</code> — Erlang-C auto-sizing, statutory rest packs, 2-week planner &amp; .ics portal</li>
+              <li data-i18n-html="d2"><code>DatA-Attendance</code> — Punch/break consolidation, immutable corrections, overtime tiers &amp; ACT registry</li>
+              <li data-i18n-html="d3"><code>DatA-Forecast</code> — Python multi-model rolling backtest (WAPE, Bias, MAE, RMSE, SHAP) &amp; P50/P90</li>
+              <li data-i18n-html="d4"><code>DatA-Margin</code> — Account revenue, billable sync, HR roster cost engine &amp; gross margin P&amp;L</li>
             </ul>
           </div>
 
           <div class="sw-crown-group">
-            <h4>Quality, People &amp; Service CRM (7 Builds)</h4>
+            <h4 data-i18n="crownG2">Quality, People &amp; Service CRM (7 Builds)</h4>
             <ul class="sw-crown-list">
-              <li><code>DatA-Quality</code> — 5-section QA scorecard, CSAT/NQS surveys, 72h coaching SLA &amp; agent sign-off</li>
-              <li><code>DatA-Pulse</code> — 4-tier RBAC monthly PIPs, 1:1 coachings, ISO 9001 CAPA &amp; e-signatures</li>
-              <li><code>DatA-Recruit</code> — Multi-language hiring batches, candidate lifecycle (Sourced to Hired) &amp; gap analytics</li>
-              <li><code>DatA-Academy</code> — Training wave/nesting hub, trainer costs &amp; 40h/year statutory training ledger</li>
-              <li><code>DatA-HR</code> — Employee contracts, statutory leave verification, payroll lock &amp; HR case queue</li>
-              <li><code>DatA-Escalations</code> — Customer callback escalation &amp; ISO 18295 root-cause SLA queue</li>
-              <li><code>DatA-CRM</code> — Customer 360, cases, two-way SMTP/IMAP, document vault, AUX states &amp; soft-masked PII</li>
+              <li data-i18n-html="d5"><code>DatA-Quality</code> — 5-section QA scorecard, CSAT/NQS surveys, 72h coaching SLA &amp; agent sign-off</li>
+              <li data-i18n-html="d6"><code>DatA-Pulse</code> — 4-tier RBAC monthly PIPs, 1:1 coachings, ISO 9001 CAPA &amp; e-signatures</li>
+              <li data-i18n-html="d7"><code>DatA-Recruit</code> — Multi-language hiring batches, candidate lifecycle (Sourced to Hired) &amp; gap analytics</li>
+              <li data-i18n-html="d8"><code>DatA-Academy</code> — Training wave/nesting hub, trainer costs &amp; 40h/year statutory training ledger</li>
+              <li data-i18n-html="d9"><code>DatA-HR</code> — Employee contracts, statutory leave verification, payroll lock &amp; HR case queue</li>
+              <li data-i18n-html="d10"><code>DatA-Escalations</code> — Customer callback escalation &amp; ISO 18295 root-cause SLA queue</li>
+              <li data-i18n-html="d11"><code>DatA-CRM</code> — Customer 360, cases, two-way SMTP/IMAP, document vault, AUX states &amp; soft-masked PII</li>
             </ul>
           </div>
 
           <div class="sw-crown-group">
-            <h4>ETL Pipelines, Semantic BI &amp; Ops Hubs (4 Builds)</h4>
+            <h4 data-i18n="crownG3">ETL Pipelines, Semantic BI &amp; Ops Hubs (4 Builds)</h4>
             <ul class="sw-crown-list">
-              <li><code>DatA-Pipeline</code> — Data Analyst ETL Setup Studio (CSV/XLSX/HTML contracts, email poller, quarantine replay)</li>
-              <li><code>DatA-Reporting</code> — Cross-app drill-across BI, weighted KPI catalog, MBR decks &amp; Power BI Star Schema</li>
-              <li><code>DatA-Atrium</code> — Operations Floor Command Hub, CRM AUX pulse, Profiles 360 &amp; Floor Calendar</li>
-              <li><code>DatA-MyDatA</code> — Role-adaptive daily hub (My Shift punch/break, personal KPIs, tasks, approvals &amp; growth)</li>
+              <li data-i18n-html="d12"><code>DatA-Pipeline</code> — Data Analyst ETL Setup Studio (CSV/XLSX/HTML contracts, email poller, quarantine replay)</li>
+              <li data-i18n-html="d13"><code>DatA-Reporting</code> — Cross-app drill-across BI, weighted KPI catalog, MBR decks &amp; Power BI Star Schema</li>
+              <li data-i18n-html="d14"><code>DatA-Atrium</code> — Operations Floor Command Hub, CRM AUX pulse, Profiles 360 &amp; Floor Calendar</li>
+              <li data-i18n-html="d15"><code>DatA-MyDatA</code> — Role-adaptive daily hub (My Shift punch/break, personal KPIs, tasks, approvals &amp; growth)</li>
             </ul>
           </div>
 
           <div class="sw-crown-group">
-            <h4>Governance, Routing, Core &amp; Docs (4 Builds)</h4>
+            <h4 data-i18n="crownG4">Governance, Routing, Core &amp; Docs (4 Builds)</h4>
             <ul class="sw-crown-list">
-              <li><code>DatA-Domus</code> — Admin identity/RBAC (15 role presets), DPA gates, error monitor &amp; GDPR 72h SLA</li>
-              <li><code>DatA-Transitus</code> — 59-route 4-lane cross-module sync, ingestion &amp; dispatch (Email/Slack/Teams/Webhook)</li>
-              <li><code>DatA-Core</code> — Strict TypeScript + PostgreSQL 16 server, MVCC, 409 locks, SSE, OIDC/TOTP &amp; GAS bridge</li>
-              <li><code>DatA-Help</code> — Bilingual (EN + PT-PT) resource center, generated PDF manuals (reportlab) &amp; 1-click onboarding</li>
+              <li data-i18n-html="d16"><code>DatA-Domus</code> — Admin identity/RBAC (15 role presets), DPA gates, error monitor &amp; GDPR 72h SLA</li>
+              <li data-i18n-html="d17"><code>DatA-Transitus</code> — 59-route 4-lane cross-module sync, ingestion &amp; dispatch (Email/Slack/Teams/Webhook)</li>
+              <li data-i18n-html="d18"><code>DatA-Core</code> — Strict TypeScript + PostgreSQL 16 server, MVCC, 409 locks, SSE, OIDC/TOTP &amp; GAS bridge</li>
+              <li data-i18n-html="d19"><code>DatA-Help</code> — Bilingual (EN + PT-PT) resource center, generated PDF manuals (reportlab) &amp; 1-click onboarding</li>
             </ul>
           </div>
         </div>
 
         <div class="sw-crown-foot">
           <span class="sw-row-stack" style="margin-block-start: 0;">TypeScript · PostgreSQL 16 · Python · Google Apps Script · Erlang C · Power BI Star Schema · Docker</span>
-          <span class="sw-quiet-note">Private suite · Architecture walkthrough on request</span>
+          <span class="sw-quiet-note" data-i18n="crownNote">Private suite · Architecture walkthrough on request</span>
         </div>
       </article>
 
@@ -1622,51 +1665,51 @@
           <div class="sw-row-num tabnums">02</div>
           <div>
             <h3 class="sw-row-title">PBI-Visual-Kit</h3>
-            <div class="sw-row-vis">Power BI SDK · 3 custom visuals</div>
+            <div class="sw-row-vis" data-i18n="p2Vis">Power BI SDK · 3 custom visuals</div>
           </div>
           <div>
-            <p class="sw-row-desc">Power BI Custom Visuals SDK package enforcing VertiPaq exact weighted totals, full-number display, and reusable TMDL visual indicators for executive and interval operations boards.</p>
+            <p class="sw-row-desc" data-i18n="p2Desc">Power BI Custom Visuals SDK package enforcing VertiPaq exact weighted totals, full-number display, and reusable TMDL visual indicators for executive and interval operations boards.</p>
             <div class="sw-row-stack">TypeScript · SVG · Power BI API v5.11 · TMDL</div>
             <details class="sw-details">
               <summary class="disclosure-summary">
-                <span>Inspect packaged .pbiviz visuals</span>
+                <span data-i18n="p2Summary">Inspect packaged .pbiviz visuals</span>
                 <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <ul class="sw-details-list">
-                <li>WFM Executive KPI Card (.pbiviz) — Matrix-bound weighted KPI card with period deltas and target progress</li>
-                <li>WFM Interval Heatmap (.pbiviz) — Auto-fitting interval grid with dynamic contrast and cross-filtering</li>
-                <li>WFM Workload Mix Board (.pbiviz) — Workload distribution board pairing full totals with 100% stacked bars</li>
+                <li data-i18n="p2B1">WFM Executive KPI Card (.pbiviz) — Matrix-bound weighted KPI card with period deltas and target progress</li>
+                <li data-i18n="p2B2">WFM Interval Heatmap (.pbiviz) — Auto-fitting interval grid with dynamic contrast and cross-filtering</li>
+                <li data-i18n="p2B3">WFM Workload Mix Board (.pbiviz) — Workload distribution board pairing full totals with 100% stacked bars</li>
               </ul>
             </details>
           </div>
           <div class="sw-row-links">
-            <span class="sw-quiet-note">Private SDK kit</span>
+            <span class="sw-quiet-note" data-i18n="p2Note">Private SDK kit</span>
           </div>
         </article>
 
         <article class="sw-index-row" data-project data-category="osint">
           <div class="sw-row-num tabnums">03</div>
           <div>
-            <h3 class="sw-row-title">OSINT &amp; Telemetry Research</h3>
-            <div class="sw-row-vis">Personal research · Hardware &amp; Data</div>
+            <h3 class="sw-row-title" data-i18n="p3Title">OSINT &amp; Telemetry Research</h3>
+            <div class="sw-row-vis" data-i18n="p3Vis">Personal research · Hardware &amp; Data</div>
           </div>
           <div>
-            <p class="sw-row-desc">Self-hosted multi-layer geospatial monitoring (12+ live aviation, maritime AIS, satellite, earthquake, weather radar, and 20,000 public camera feeds), passive ESP32-S3 RF and hardware telemetry streaming framed JSON over USB-C to Python and SQLite consoles (alongside TinyUSB MSC microSD firmware and Arduino/PLC robotics, 19/20 grade at ETLA), and an 80,000-block early Bitcoin Core forensics pipeline exporting normalized datasets for SQL and Power BI.</p>
+            <p class="sw-row-desc" data-i18n="p3Desc">Self-hosted multi-layer geospatial monitoring (12+ live aviation, maritime AIS, satellite, earthquake, weather radar, and 20,000 public camera feeds), passive ESP32-S3 RF and hardware telemetry streaming framed JSON over USB-C to Python and SQLite consoles (alongside TinyUSB MSC microSD firmware and Arduino/PLC robotics, 19/20 grade at ETLA), and an 80,000-block early Bitcoin Core forensics pipeline exporting normalized datasets for SQL and Power BI.</p>
             <div class="sw-row-stack">TypeScript · Docker · MapLibre · Python · SQLite · Bitcoin Core · Esplora API · C++ · ESP32-S3 · PlatformIO · TinyUSB · Arduino · PLCs</div>
             <details class="sw-details">
               <summary class="disclosure-summary">
-                <span>Inspect 3 research tracks (Geospatial, Embedded RF &amp; Hardware, On-Chain Forensics)</span>
+                <span data-i18n="p3Summary">Inspect 3 research tracks (Geospatial, Embedded RF &amp; Hardware, On-Chain Forensics)</span>
                 <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <ul class="sw-details-list">
-                <li>Geospatial Intelligence — Containerized MapLibre web monitor aggregating 12+ live public feeds and 20,000 open traffic cameras</li>
-                <li>Embedded RF &amp; Hardware Telemetry — ESP32-S3 passive Wi-Fi/BLE capture streaming framed JSON over USB-C to a Python/SQLite console, TinyUSB MSC microSD firmware, and ETLA Arduino/PLC robotics (19/20 grade)</li>
-                <li>On-Chain Forensics Pipeline — Syncs Bitcoin blocks 0 to 80,000 into SQLite, classifies early miner signatures, traces coinbase spends via Esplora, and exports normalized tables for SQL and Power BI</li>
+                <li data-i18n="p3B1">Geospatial Intelligence — Containerized MapLibre web monitor aggregating 12+ live public feeds and 20,000 open traffic cameras</li>
+                <li data-i18n="p3B2">Embedded RF &amp; Hardware Telemetry — ESP32-S3 passive Wi-Fi/BLE capture streaming framed JSON over USB-C to a Python/SQLite console, TinyUSB MSC microSD firmware, and ETLA Arduino/PLC robotics (19/20 grade)</li>
+                <li data-i18n="p3B3">On-Chain Forensics Pipeline — Syncs Bitcoin blocks 0 to 80,000 into SQLite, classifies early miner signatures, traces coinbase spends via Esplora, and exports normalized tables for SQL and Power BI</li>
               </ul>
             </details>
           </div>
           <div class="sw-row-links">
-            <span class="sw-quiet-note">Private research</span>
+            <span class="sw-quiet-note" data-i18n="p3Note">Private research</span>
           </div>
         </article>
 
@@ -1674,10 +1717,10 @@
           <div class="sw-row-num tabnums">04</div>
           <div>
             <h3 class="sw-row-title">sDeck</h3>
-            <div class="sw-row-vis">Open source · 14 stars</div>
+            <div class="sw-row-vis" data-i18n="p4Vis">Open source · 14 stars</div>
           </div>
           <div>
-            <p class="sw-row-desc">Self-hosted DIY Stream Deck and OBS overlay server running locally over Wi-Fi to trigger PC macros, audio, Spotify, Twitch, and OBS Studio v5 scenes from any phone or tablet with PIN pairing.</p>
+            <p class="sw-row-desc" data-i18n="p4Desc">Self-hosted DIY Stream Deck and OBS overlay server running locally over Wi-Fi to trigger PC macros, audio, Spotify, Twitch, and OBS Studio v5 scenes from any phone or tablet with PIN pairing.</p>
             <div class="sw-row-stack">JavaScript · Node.js · OBS WebSocket v5 · Spotify API</div>
           </div>
           <div class="sw-row-links">
@@ -1686,7 +1729,7 @@
               <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
             <a class="sw-link" href="https://itsiurisilva.github.io/sDeck/" target="_blank" rel="noopener">
-              <span>Docs</span>
+              <span data-i18n="p4Docs">Docs</span>
               <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
           </div>
@@ -1696,10 +1739,10 @@
           <div class="sw-row-num tabnums">05</div>
           <div>
             <h3 class="sw-row-title">WinTaskIT</h3>
-            <div class="sw-row-vis">Open source · v1 release</div>
+            <div class="sw-row-vis" data-i18n="p5Vis">Open source · v1 release</div>
           </div>
           <div>
-            <p class="sw-row-desc">Lightweight, zero-admin Windows utility that sends selected apps and PWAs to the system tray on minimize with per-app media session controls.</p>
+            <p class="sw-row-desc" data-i18n="p5Desc">Lightweight, zero-admin Windows utility that sends selected apps and PWAs to the system tray on minimize with per-app media session controls.</p>
             <div class="sw-row-stack">C# · .NET 8 · WinForms</div>
           </div>
           <div class="sw-row-links">
@@ -1708,7 +1751,7 @@
               <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
             <a class="sw-link" href="https://itsiurisilva.github.io/WinTaskIT/" target="_blank" rel="noopener">
-              <span>Live site</span>
+              <span data-i18n="p5Live">Live site</span>
               <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
           </div>
@@ -1718,10 +1761,10 @@
           <div class="sw-row-num tabnums">06</div>
           <div>
             <h3 class="sw-row-title">YTVLC</h3>
-            <div class="sw-row-vis">Open source · 1 star</div>
+            <div class="sw-row-vis" data-i18n="p6Vis">Open source · 1 star</div>
           </div>
           <div>
-            <p class="sw-row-desc">Minimal desktop media utility that streams and downloads YouTube playback directly through VLC with low CPU and memory overhead.</p>
+            <p class="sw-row-desc" data-i18n="p6Desc">Minimal desktop media utility that streams and downloads YouTube playback directly through VLC with low CPU and memory overhead.</p>
             <div class="sw-row-stack">Python · Tkinter · FFmpeg</div>
           </div>
           <div class="sw-row-links">
@@ -1736,14 +1779,14 @@
           <div class="sw-row-num tabnums">07</div>
           <div>
             <h3 class="sw-row-title">F2F / GlobalSend</h3>
-            <div class="sw-row-vis">Systems · Rust P2P · &lt; 10 MB RAM</div>
+            <div class="sw-row-vis" data-i18n="p7Vis">Systems · Rust P2P · &lt; 10 MB RAM</div>
           </div>
           <div>
-            <p class="sw-row-desc">Native Windows peer-to-peer file-sharing daemon and CLI built on iroh QUIC UDP hole-punching, TLS 1.3 (via ring), Ed25519 mutual-allowlist node identity, and BLAKE3 verified chunked streaming.</p>
+            <p class="sw-row-desc" data-i18n="p7Desc">Native Windows peer-to-peer file-sharing daemon and CLI built on iroh QUIC UDP hole-punching, TLS 1.3 (via ring), Ed25519 mutual-allowlist node identity, and BLAKE3 verified chunked streaming.</p>
             <div class="sw-row-stack">Rust · iroh QUIC · TLS 1.3 (ring) · Ed25519 · BLAKE3</div>
           </div>
           <div class="sw-row-links">
-            <span class="sw-quiet-note">Private binary</span>
+            <span class="sw-quiet-note" data-i18n="p7Note">Private binary</span>
           </div>
         </article>
       </div>
@@ -1753,33 +1796,33 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">02</span>
-          <h2 id="experience-heading" class="sw-sec-title">Experience</h2>
+          <h2 id="experience-heading" class="sw-sec-title" data-i18n="secXpTitle">Experience</h2>
         </div>
       </div>
 
       <div>
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
-            <div class="sw-xp-date tabnums">Sep 2025 – Present</div>
-            <div class="sw-xp-org">Konecta Iberia · Multi-Account BI &amp; WFM</div>
+            <div class="sw-xp-date tabnums" data-i18n="xp1Date">Sep 2025 – Present</div>
+            <div class="sw-xp-org" data-i18n="xp1Org">Konecta Iberia · Multi-Account BI &amp; WFM</div>
             <div class="sw-xp-stack">Power BI (PBIP/PBIR/TMDL) · DAX · Microsoft Fabric (KQL) · Python · Google Apps Script (clasp) · BigQuery · Five9 SOAP · Genesys Cloud</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Senior Data Analyst &amp; POC</h3>
+            <h3 class="sw-xp-role" data-i18n="xp1Role">Senior Data Analyst &amp; POC</h3>
             <ul class="sw-bullets">
-              <li><strong>Medallion Power BI Semantic Architecture:</strong> Built Bronze-to-Gold star-schema semantic models (12 canonical Gold tables, unified DAX layer, PII masking at the model boundary) automated via Python, TOM/MCP modeling scripts, and offline PBIR visual builders with automated unittest checks.</li>
-              <li><strong>Real-Time Telemetry &amp; Microsoft Fabric Streaming:</strong> Built a hybrid Five9 Supervisor SOAP Web Services -&gt; Google Apps Script -&gt; Microsoft Fabric Eventhouse (KQL) / Eventstream pipeline powering 1080p operations floor TVs (35s live polling, zero-PII queue counts) and real-time dashboards.</li>
-              <li><strong>Python Forecasting &amp; Erlang-C WFM Engineering:</strong> Built a local Python multi-model contact-center volume forecasting engine (P50/P90 intervals, WAPE/Bias backtesting, SHAP explainability) plus automated weekly Erlang-C headcount and shift-mix recommendations across Genesys Cloud and Five9 (14 market queues).</li>
-              <li><strong>Operational Web Apps &amp; Margin P&amp;L Automation:</strong> Shipped 20+ internal web apps across 6 enterprise accounts (retail, insurance, FMCG, automotive, travel, internal ops) — billing &amp; gross margin calculators, WFM shift-bidding hubs, attendance analyzers, QA/CSAT scorecards, coaching action plans with digital signatures, and recruitment trackers backed by automated test suites (165/165 ETL tests).</li>
+              <li data-i18n-html="xp1B1"><strong>Medallion Power BI Semantic Architecture:</strong> Built Bronze-to-Gold star-schema semantic models (12 canonical Gold tables, unified DAX layer, PII masking at the model boundary) automated via Python, TOM/MCP modeling scripts, and offline PBIR visual builders with automated unittest checks.</li>
+              <li data-i18n-html="xp1B2"><strong>Real-Time Telemetry &amp; Microsoft Fabric Streaming:</strong> Built a hybrid Five9 Supervisor SOAP Web Services -&gt; Google Apps Script -&gt; Microsoft Fabric Eventhouse (KQL) / Eventstream pipeline powering 1080p operations floor TVs (35s live polling, zero-PII queue counts) and real-time dashboards.</li>
+              <li data-i18n-html="xp1B3"><strong>Python Forecasting &amp; Erlang-C WFM Engineering:</strong> Built a local Python multi-model contact-center volume forecasting engine (P50/P90 intervals, WAPE/Bias backtesting, SHAP explainability) plus automated weekly Erlang-C headcount and shift-mix recommendations across Genesys Cloud and Five9 (14 market queues).</li>
+              <li data-i18n-html="xp1B4"><strong>Operational Web Apps &amp; Margin P&amp;L Automation:</strong> Shipped 20+ internal web apps across 6 enterprise accounts (retail, insurance, FMCG, automotive, travel, internal ops) — billing &amp; gross margin calculators, WFM shift-bidding hubs, attendance analyzers, QA/CSAT scorecards, coaching action plans with digital signatures, and recruitment trackers backed by automated test suites (165/165 ETL tests).</li>
             </ul>
             <details class="sw-details">
               <summary class="disclosure-summary">
-                <span>Show 2 additional automation bullets (Executive Decks &amp; Scrapers)</span>
+                <span data-i18n="xp1Summary">Show 2 additional automation bullets (Executive Decks &amp; Scrapers)</span>
                 <svg class="inline-svg chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <ul class="sw-bullets" style="margin-block-start: 0.45rem;">
-                <li><strong>Automated Executive Decks (MBR / QBR / Annual):</strong> Built Python ADOMD-to-PowerPoint (python-pptx) generators querying open Power BI models directly, alongside Google Slides automation syncing Gold-layer KPIs into 16-slide monthly client decks.</li>
-                <li><strong>Scrapers &amp; Warehouse Migration:</strong> Engineered custom Python and Apps Script scrapers for API-less client portals and led migration of heavy operational campaigns from spreadsheets toward centralized BigQuery storage.</li>
+                <li data-i18n-html="xp1E1"><strong>Automated Executive Decks (MBR / QBR / Annual):</strong> Built Python ADOMD-to-PowerPoint (python-pptx) generators querying open Power BI models directly, alongside Google Slides automation syncing Gold-layer KPIs into 16-slide monthly client decks.</li>
+                <li data-i18n-html="xp1E2"><strong>Scrapers &amp; Warehouse Migration:</strong> Engineered custom Python and Apps Script scrapers for API-less client portals and led migration of heavy operational campaigns from spreadsheets toward centralized BigQuery storage.</li>
               </ul>
             </details>
           </div>
@@ -1787,57 +1830,57 @@
 
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
-            <div class="sw-xp-date tabnums">Feb 2025 – Sep 2025</div>
+            <div class="sw-xp-date tabnums" data-i18n="xp2Date">Feb 2025 – Sep 2025</div>
             <div class="sw-xp-org">Konecta</div>
             <div class="sw-xp-stack">Training Operations · KPI Coaching · Quality Alignment</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Training Specialist &amp; People Manager</h3>
+            <h3 class="sw-xp-role" data-i18n="xp2Role">Training Specialist &amp; People Manager</h3>
             <ul class="sw-bullets">
-              <li>Established the training framework for a new energy-services program, setting standardized onboarding benchmarks for subsequent cohorts.</li>
-              <li>Implemented data-driven performance evaluation and structured coaching loops bridging Operations and Quality.</li>
+              <li data-i18n="xp2B1">Established the training framework for a new energy-services program, setting standardized onboarding benchmarks for subsequent cohorts.</li>
+              <li data-i18n="xp2B2">Implemented data-driven performance evaluation and structured coaching loops bridging Operations and Quality.</li>
             </ul>
           </div>
         </article>
 
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
-            <div class="sw-xp-date tabnums">Nov 2024 – Feb 2025</div>
-            <div class="sw-xp-org">Self-Directed</div>
+            <div class="sw-xp-date tabnums" data-i18n="xp3Date">Nov 2024 – Feb 2025</div>
+            <div class="sw-xp-org" data-i18n="xp3Org">Self-Directed</div>
             <div class="sw-xp-stack">SQL · Python · R · Google Data Analytics</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Career Transition: Data Analytics</h3>
+            <h3 class="sw-xp-role" data-i18n="xp3Role">Career Transition: Data Analytics</h3>
             <ul class="sw-bullets">
-              <li>Completed the Google Data Analytics Professional Certificate alongside intensive SQL, Python, and R analytical portfolio builds.</li>
+              <li data-i18n="xp3B1">Completed the Google Data Analytics Professional Certificate alongside intensive SQL, Python, and R analytical portfolio builds.</li>
             </ul>
           </div>
         </article>
 
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
-            <div class="sw-xp-date tabnums">Sep 2023 – Oct 2024</div>
+            <div class="sw-xp-date tabnums" data-i18n="xp4Date">Sep 2023 – Oct 2024</div>
             <div class="sw-xp-org">Foundever (Airbnb Global)</div>
             <div class="sw-xp-stack">Global Training · Feedback Loops · Cohort Metrics</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Corporate Trainer</h3>
+            <h3 class="sw-xp-role" data-i18n="xp4Role">Corporate Trainer</h3>
             <ul class="sw-bullets">
-              <li>Designed and delivered hybrid training programs across multiple geographies, tracking outcomes through structured feedback loops and performance KPIs.</li>
+              <li data-i18n="xp4B1">Designed and delivered hybrid training programs across multiple geographies, tracking outcomes through structured feedback loops and performance KPIs.</li>
             </ul>
           </div>
         </article>
 
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
-            <div class="sw-xp-date tabnums">Sep 2022 – Sep 2023</div>
+            <div class="sw-xp-date tabnums" data-i18n="xp5Date">Sep 2022 – Sep 2023</div>
             <div class="sw-xp-org">Foundever (Airbnb Milan)</div>
             <div class="sw-xp-stack">Community Operations · QA Sampling · Bug Triage</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Team Coordinator</h3>
+            <h3 class="sw-xp-role" data-i18n="xp5Role">Team Coordinator</h3>
             <ul class="sw-bullets">
-              <li>Coordinated a community of 835 ambassadors and led QA initiatives on bug identification and operational data sampling.</li>
+              <li data-i18n="xp5B1">Coordinated a community of 835 ambassadors and led QA initiatives on bug identification and operational data sampling.</li>
             </ul>
           </div>
         </article>
@@ -1845,14 +1888,14 @@
         <article class="sw-xp-row">
           <div class="sw-xp-meta">
             <div class="sw-xp-date tabnums">2018 – 2022</div>
-            <div class="sw-xp-org">Airbnb (2019–2022) · SPIE Nederland at DOW Chemical (2018–2019)</div>
+            <div class="sw-xp-org" data-i18n="xp6Org">Airbnb (2019–2022) · SPIE Nederland at DOW Chemical (2018–2019)</div>
             <div class="sw-xp-stack">Conflict Synthesis · Industrial Electronics · Instrumentation</div>
           </div>
           <div>
-            <h3 class="sw-xp-role">Senior Case Manager &amp; E&amp;I Technician</h3>
+            <h3 class="sw-xp-role" data-i18n="xp6Role">Senior Case Manager &amp; E&amp;I Technician</h3>
             <ul class="sw-bullets">
-              <li><strong>Senior Case Manager (Airbnb):</strong> Resolved high-priority escalations requiring rapid synthesis across incomplete operational records.</li>
-              <li><strong>E&amp;I Technician (SPIE Nederland):</strong> Performed electronics and instrumentation maintenance at DOW Chemical industrial facilities.</li>
+              <li data-i18n-html="xp6B1"><strong>Senior Case Manager (Airbnb):</strong> Resolved high-priority escalations requiring rapid synthesis across incomplete operational records.</li>
+              <li data-i18n-html="xp6B2"><strong>E&amp;I Technician (SPIE Nederland):</strong> Performed electronics and instrumentation maintenance at DOW Chemical industrial facilities.</li>
             </ul>
           </div>
         </article>
@@ -1863,25 +1906,25 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">03</span>
-          <h2 id="stack-heading" class="sw-sec-title">Technical Stack</h2>
+          <h2 id="stack-heading" class="sw-sec-title" data-i18n="secStackTitle">Technical Stack</h2>
         </div>
       </div>
 
       <div class="sw-stack-grid">
         <div class="sw-stack-col">
-          <h3>BI, Modeling &amp; Real-Time Analytics</h3>
+          <h3 data-i18n="stack1Title">BI, Modeling &amp; Real-Time Analytics</h3>
           <p>Power BI (PBIP, PBIR, TMDL), DAX, Power Query M, ADOMD / TOM Automation, Power BI Custom Visuals SDK, Microsoft Fabric (Eventhouse KQL, Eventstream / Azure Event Hubs), Looker Studio, Tableau, Excel / Google Sheets</p>
         </div>
         <div class="sw-stack-col">
-          <h3>Data Pipelines, Forecasting &amp; Scripting</h3>
+          <h3 data-i18n="stack2Title">Data Pipelines, Forecasting &amp; Scripting</h3>
           <p>SQL, BigQuery, PostgreSQL 16, SQLite, Python (pandas, SHAP, python-pptx), R, Google Apps Script (clasp, V8), Automated Testing (Node, unittest), Web Scraping, DBeaver</p>
         </div>
         <div class="sw-stack-col">
-          <h3>Enterprise Integrations &amp; Ops Connectors</h3>
+          <h3 data-i18n="stack3Title">Enterprise Integrations &amp; Ops Connectors</h3>
           <p>Five9 (Supervisor SOAP API &amp; Scheduled Exports), Genesys Cloud API, Salesforce (Service Presence &amp; CRM), Microsoft Dynamics 365, SharePoint Online, Microsoft Teams, Google Workspace (Gmail, Drive, Slides, Forms, Google Chat Webhooks), Erlang C, Jira, Confluence, Slack</p>
         </div>
         <div class="sw-stack-col">
-          <h3>Systems, Web &amp; Embedded Engineering</h3>
+          <h3 data-i18n="stack4Title">Systems, Web &amp; Embedded Engineering</h3>
           <p>TypeScript, Node.js, Rust (iroh QUIC, BLAKE3), C# / .NET 8 (WinForms, WebView2), Docker, HTML5 / CSS3, Electron, C++ (ESP32-S3, PlatformIO, Arduino), Raspberry Pi, PLC / TIA Portal</p>
         </div>
       </div>
@@ -1891,94 +1934,94 @@
       <div class="sw-sec-head">
         <div class="sw-sec-title-wrap">
           <span class="sw-sec-num tabnums">04</span>
-          <h2 id="credentials-heading" class="sw-sec-title">Verified Credentials</h2>
+          <h2 id="credentials-heading" class="sw-sec-title" data-i18n="secCertTitle">Verified Credentials</h2>
         </div>
       </div>
 
       <div class="sw-cert-grid">
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">COPC® High Performance Management Techniques: Certified Professional Manager</div>
+            <div class="sw-cert-name" data-i18n="cert1Name">COPC® High Performance Management Techniques: Certified Professional Manager</div>
             <div class="sw-cert-org">COPC Inc., 2026</div>
           </div>
           <a class="sw-link" href="https://pdf.credential.net/s981sk9d_1771781704356.pdf" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Google Data Analytics Specialization</div>
+            <div class="sw-cert-name" data-i18n="cert2Name">Google Data Analytics Specialization</div>
             <div class="sw-cert-org">Google</div>
           </div>
           <a class="sw-link" href="https://www.coursera.org/account/accomplishments/specialization/1E0WHCJU2RTX" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Data Analysis with R Programming</div>
+            <div class="sw-cert-name" data-i18n="cert3Name">Data Analysis with R Programming</div>
             <div class="sw-cert-org">Google</div>
           </div>
           <a class="sw-link" href="https://www.coursera.org/account/accomplishments/records/OWSKG4E83WLE" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">AI in Education: Leveraging ChatGPT for Teaching</div>
-            <div class="sw-cert-org">University of Pennsylvania</div>
+            <div class="sw-cert-name" data-i18n="cert4Name">AI in Education: Leveraging ChatGPT for Teaching</div>
+            <div class="sw-cert-org" data-i18n="cert4Org">University of Pennsylvania</div>
           </div>
           <a class="sw-link" href="https://www.coursera.org/account/accomplishments/verify/FHQF6QU9FN48" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Generative AI for Educators</div>
+            <div class="sw-cert-name" data-i18n="cert5Name">Generative AI for Educators</div>
             <div class="sw-cert-org">Google</div>
           </div>
           <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/DVQHrUG2pLpENCxqYo5nKxSo" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Chromebooks for Educators</div>
+            <div class="sw-cert-name" data-i18n="cert6Name">Chromebooks for Educators</div>
             <div class="sw-cert-org">Google</div>
           </div>
           <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/nfbi6joa6PGtVexrgHv59c4U" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Premium Teaching &amp; Learning Features</div>
+            <div class="sw-cert-name" data-i18n="cert7Name">Premium Teaching &amp; Learning Features</div>
             <div class="sw-cert-org">Google</div>
           </div>
           <a class="sw-link" href="https://skillshop.exceedlms.com/student/award/zZxqW4RQzKm9S3qWsZejXVGv" target="_blank" rel="noopener">
-            <span>Verify</span>
+            <span data-i18n="certVerify">Verify</span>
             <svg class="inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Introduction to Programming Using Python</div>
-            <div class="sw-cert-org">Certification</div>
+            <div class="sw-cert-name" data-i18n="cert8Name">Introduction to Programming Using Python</div>
+            <div class="sw-cert-org" data-i18n="cert8Org">Certification</div>
           </div>
-          <span class="sw-quiet-note">Issued</span>
+          <span class="sw-quiet-note" data-i18n="certIssued">Issued</span>
         </div>
         <div class="sw-cert-row">
           <div>
-            <div class="sw-cert-name">Google Sheets: Advanced Topics</div>
-            <div class="sw-cert-org">Certification</div>
+            <div class="sw-cert-name" data-i18n="cert9Name">Google Sheets: Advanced Topics</div>
+            <div class="sw-cert-org" data-i18n="cert9Org">Certification</div>
           </div>
-          <span class="sw-quiet-note">Issued</span>
+          <span class="sw-quiet-note" data-i18n="certIssued">Issued</span>
         </div>
       </div>
     </section>
@@ -2004,6 +2047,364 @@
     (function () {
       'use strict';
 
+      var I18N = {
+        pt: {
+          langAttr: 'pt-PT',
+          pageTitle: 'Iuri Silva | Analista de Dados Sénior & POC — Power BI, WFM, Fabric & Python',
+          metaDescription: 'Iuri Silva — Analista de Dados Sénior e POC em Portugal (Híbrido e Remoto UE). Power BI (PBIP, PBIR, TMDL, DAX), Microsoft Fabric (KQL), previsão em Python, automação Google Apps Script, suite DatA de 19 builds, Five9, Genesys Cloud e Salesforce em 8 mercados da UE.',
+          copiedToast: 'E-mail copiado: ',
+          emailToast: 'E-mail: ',
+          switchToLight: 'Mudar para tema claro',
+          switchToDark: 'Mudar para tema escuro',
+          skipLink: 'Saltar para o conteúdo principal',
+          navWork: 'Projetos',
+          navExperience: 'Experiência',
+          navStack: 'Stack',
+          navCredentials: 'Credenciais',
+          topPdf: 'Descarregar PDF',
+          heroRole: 'Analista de Dados Sénior & POC — Power BI, WFM, Fabric & Automação',
+          heroIntro1: 'Desenho e implemento modelos semânticos de BI de ponta a ponta, telemetria em tempo real para contact centers, motores de previsão e aplicações web operacionais em 6 contas empresariais e 8 mercados da UE.',
+          heroIntro2: 'Quando um processo de reporte é manual ou os números divergem entre equipas, investigo a lógica na origem, reconstruo o pipeline com testes automatizados e entrego a ferramenta que substitui a folha de cálculo.',
+          heroMeta: 'Konecta Iberia · POC (Set 2025 – Presente) · Setúbal, Portugal · Híbrido & Remoto (UE)',
+          heroPdf: 'Descarregar CV (PDF)',
+          copyEmail: 'Copiar e-mail',
+          kpi1Label: 'Âmbito BI & WFM empresarial',
+          kpi1Val: '6 contas · 8 mercados UE',
+          kpi2Label: 'Apps Script, TS & Python em produção',
+          kpi2Val: '20+ apps web operacionais',
+          kpi3Label: 'Erlang-C & Five9/Genesys ao vivo',
+          kpi3Val: '14 filas de mercado',
+          kpi4Label: 'Comunidade de operações gerida',
+          kpi4Val: '835 embaixadores',
+          emb1Title: 'COPC® Certified Manager',
+          emb1Meta: 'COPC Inc. · 2026',
+          emb2Title: 'Google Data Analytics',
+          emb2Meta: 'Google · Especialização',
+          emb3Title: 'Análise de Dados com R',
+          emb3Meta: 'Google · Certificado',
+          emb4Title: 'IA na Educação',
+          emb4Meta: 'Universidade da Pensilvânia',
+          emb5Title: 'IA Generativa',
+          emb5Meta: 'Google · Certificado',
+          secWorkTitle: 'Trabalho Selecionado',
+          filterAll: 'Todos (7)',
+          filterBi: 'BI & Dados (2)',
+          filterOss: 'Código Aberto (3)',
+          filterOsint: 'OSINT & Sistemas (2)',
+          crownKicker: '01 · Arquitetura Principal',
+          crownSub: 'Suite modular clean-room de 19 repositórios para BPO, WFM, CRM & BI',
+          crownStats: '19 Builds Ativos · 18 Apps UI + Servidor Central · Duplo Runtime (GAS + PostgreSQL 16)',
+          crownSummary: 'Plataforma modular de operações desenhada para correr de forma autónoma em Google Apps Script + Google Sheets ou unificada num servidor multiutilizador em Strict TypeScript + PostgreSQL 16 com sessões MVCC, OIDC SSO, TOTP MFA, 15 perfis RBAC e sincronização de 59 rotas entre módulos.',
+          crownG1: 'Workforce, Previsão & Margem (4 Builds)',
+          d1: '<code>DatA-Schedules</code> — Dimensionamento automático Erlang-C, descansos legais, planeador de 2 semanas &amp; portal .ics',
+          d2: '<code>DatA-Attendance</code> — Consolidação de picagens e pausas, correções imutáveis, horas extra/noturnas &amp; registo ACT',
+          d3: '<code>DatA-Forecast</code> — Backtesting multi-modelo em Python (WAPE, Bias, MAE, RMSE, SHAP) &amp; cenários P50/P90',
+          d4: '<code>DatA-Margin</code> — Receita por conta, sincronização faturável, custo de equipa RH &amp; P&amp;L de margem bruta',
+          crownG2: 'Qualidade, Pessoas & CRM de Serviço (7 Builds)',
+          d5: '<code>DatA-Quality</code> — Grelha QA de 5 secções, inquéritos CSAT/NQS, SLA de coaching 72h &amp; assinatura do agente',
+          d6: '<code>DatA-Pulse</code> — PIPs mensais RBAC em 4 níveis, coachings 1:1, CAPA ISO 9001 &amp; assinaturas digitais',
+          d7: '<code>DatA-Recruit</code> — Pedidos de recrutamento multilingue, ciclo de candidatos (Sourced a Hired) &amp; análise de lacunas',
+          d8: '<code>DatA-Academy</code> — Gestão de turmas e nesting, custos de formadores &amp; registo legal de 40h/ano',
+          d9: '<code>DatA-HR</code> — Contratos de colaboradores, validação de férias/baixas, fecho salarial &amp; fila de casos RH',
+          d10: '<code>DatA-Escalations</code> — Escalações de retorno ao cliente &amp; fila SLA de causa raiz ISO 18295',
+          d11: '<code>DatA-CRM</code> — Customer 360, casos, e-mail bidirecional SMTP/IMAP, cofre documental, estados AUX &amp; PII mascarado',
+          crownG3: 'Pipelines ETL, BI Semântico & Centros Operacionais (4 Builds)',
+          d12: '<code>DatA-Pipeline</code> — Estúdio ETL para Analistas (contratos CSV/XLSX/HTML, polling de e-mail &amp; replay de quarentena)',
+          d13: '<code>DatA-Reporting</code> — BI transversal drill-across, catálogo KPI ponderado, decks MBR &amp; Star Schema Power BI',
+          d14: '<code>DatA-Atrium</code> — Centro de Comando Operacional, pulso AUX CRM, Perfis 360 &amp; Calendário de Piso',
+          d15: '<code>DatA-MyDatA</code> — Portal diário adaptativo (picagem de turno, KPIs pessoais, tarefas, aprovações &amp; evolução)',
+          crownG4: 'Governança, Encaminhamento, Core & Documentação (4 Builds)',
+          d16: '<code>DatA-Domus</code> — Identidade admin/RBAC (15 perfis), controlos DPA, monitor de erros &amp; SLA RGPD 72h',
+          d17: '<code>DatA-Transitus</code> — Sincronização em 4 vias e 59 rotas, ingestão &amp; envio (E-mail/Slack/Teams/Webhook)',
+          d18: '<code>DatA-Core</code> — Servidor Strict TypeScript + PostgreSQL 16, MVCC, bloqueios 409, SSE, OIDC/TOTP &amp; ponte GAS',
+          d19: '<code>DatA-Help</code> — Centro de recursos bilingue (EN + PT-PT), manuais PDF (reportlab) &amp; onboarding em 1 clique',
+          crownNote: 'Suite privada · Demonstração técnica sob pedido',
+          p2Vis: 'Power BI SDK · 3 visuais próprios',
+          p2Desc: 'Pacote Power BI Custom Visuals SDK que impõe totais ponderados exatos no VertiPaq, números completos sem abreviações e indicadores visuais reutilizáveis em TMDL para quadros executivos e de intervalos.',
+          p2Summary: 'Ver os 3 visuais .pbiviz empacotados',
+          p2B1: 'WFM Executive KPI Card (.pbiviz) — Cartão KPI ponderado por matriz com variações de período e progresso face à meta',
+          p2B2: 'WFM Interval Heatmap (.pbiviz) — Grelha de intervalos autoajustável com contraste dinâmico e filtragem cruzada',
+          p2B3: 'WFM Workload Mix Board (.pbiviz) — Painel de distribuição de carga com totais completos e barras empilhadas a 100%',
+          p2Note: 'SDK privado',
+          p3Title: 'Investigação OSINT & Telemetria',
+          p3Vis: 'Investigação própria · Hardware & Dados',
+          p3Desc: 'Monitorização geoespacial multicamada auto-hospedada (12+ fontes em direto de aviação, tráfego marítimo AIS, satélites, sismos, radar meteorológico e 20.000 câmaras públicas), telemetria RF passiva em ESP32-S3 com envio JSON por USB-C para consolas Python e SQLite (além de firmware USB MSC em TinyUSB e robótica Arduino/PLC, nota 19/20 na ETLA), e um pipeline forense de 80.000 blocos iniciais de Bitcoin Core exportado para SQL e Power BI.',
+          p3Summary: 'Ver 3 frentes de investigação (Geoespacial, RF Embebido & Hardware, Análise On-Chain)',
+          p3B1: 'Inteligência Geoespacial — Monitor web MapLibre em Docker com 12+ feeds públicos em tempo real e 20.000 câmaras de tráfego abertas',
+          p3B2: 'Telemetria RF & Hardware Embebido — Captura passiva Wi-Fi/BLE em ESP32-S3 via JSON por USB-C para consola Python/SQLite, firmware microSD TinyUSB MSC e robótica Arduino/PLC na ETLA (19/20)',
+          p3B3: 'Pipeline Forense On-Chain — Sincroniza blocos Bitcoin 0 a 80.000 em SQLite, classifica assinaturas iniciais de mineração, segue coinbases via Esplora e exporta tabelas normalizadas para SQL e Power BI',
+          p3Note: 'Investigação privada',
+          p4Vis: 'Código aberto · 14 estrelas',
+          p4Desc: 'Stream Deck DIY auto-hospedado e servidor de overlays OBS em rede Wi-Fi local para controlar atalhos de PC, áudio, Spotify, Twitch e cenas do OBS Studio v5 a partir de qualquer telemóvel ou tablet com emparelhamento por PIN.',
+          p4Docs: 'Documentação',
+          p5Vis: 'Código aberto · Versão v1',
+          p5Desc: 'Utilitário Windows leve e sem necessidade de administrador que envia janelas e PWAs selecionadas para a área de notificação ao minimizar, com controlos multimédia por aplicação.',
+          p5Live: 'Site oficial',
+          p6Vis: 'Código aberto · 1 estrela',
+          p6Desc: 'Utilitário desktop minimalista que reproduz e descarrega vídeos do YouTube diretamente no VLC com consumo reduzido de CPU e memória.',
+          p7Vis: 'Sistemas · Rust P2P · < 10 MB RAM',
+          p7Desc: 'Serviço nativo Windows de partilha de ficheiros peer-to-peer e CLI construído sobre iroh QUIC (UDP hole-punching), TLS 1.3 (via ring), identidade Ed25519 por lista mútua autorizada e streaming verificado por BLAKE3.',
+          p7Note: 'Binário privado',
+          secXpTitle: 'Experiência Profissional',
+          xp1Date: 'Set 2025 – Presente',
+          xp1Org: 'Konecta Iberia · BI & WFM Multi-Conta',
+          xp1Role: 'Analista de Dados Sénior & POC',
+          xp1B1: '<strong>Arquitetura Semântica Medallion em Power BI:</strong> Desenvolvi modelos star-schema Bronze-to-Gold (12 tabelas Gold canónicas, camada DAX unificada e mascaramento de PII na fronteira do modelo) automatizados via Python, scripts TOM/MCP e construtores offline PBIR com testes unittest.',
+          xp1B2: '<strong>Telemetria em Tempo Real &amp; Streaming Microsoft Fabric:</strong> Implementei o fluxo híbrido Five9 Supervisor SOAP -&gt; Google Apps Script -&gt; Microsoft Fabric Eventhouse (KQL) / Eventstream para TVs de piso 1080p (atualização a cada 35s sem PII) e painéis operacionais em direto.',
+          xp1B3: '<strong>Previsão em Python &amp; Engenharia WFM Erlang-C:</strong> Criei um motor local em Python de previsão multi-modelo de volume de contactos (intervalos P50/P90, backtesting WAPE/Bias, explicabilidade SHAP) e recomendações semanais automáticas de dimensionamento Erlang-C e turnos em Genesys Cloud e Five9 (14 filas de mercado).',
+          xp1B4: '<strong>Apps Web Operacionais &amp; Automação de Margem P&amp;L:</strong> Entreguei mais de 20 aplicações web internas em 6 contas empresariais (retalho, seguros, FMCG, automóvel, viagens e operações internas) — calculadoras de faturação e margem bruta, portais de planeamento e trocas de turnos, analisadores de assiduidade, scorecards QA/CSAT, planos de ação assinados e controlo de recrutamento validados por suites de testes automatizados (165/165 testes ETL).',
+          xp1Summary: 'Ver mais 2 frentes de automação (Apresentações Executivas & Scrapers)',
+          xp1E1: '<strong>Apresentações Executivas Automatizadas (MBR / QBR / Anual):</strong> Geradores em Python ADOMD-para-PowerPoint (python-pptx) ligados diretamente a modelos Power BI e automação em Google Slides com sincronização de indicadores da camada Gold para decks mensais de 16 diapositivos.',
+          xp1E2: '<strong>Scrapers &amp; Migração para Warehouse:</strong> Extratores personalizados em Python e Apps Script para portais sem API e migração das campanhas de maior volume de folhas de cálculo para armazenamento centralizado em BigQuery.',
+          xp2Date: 'Fev 2025 – Set 2025',
+          xp2Role: 'Especialista de Formação & Gestor de Pessoas',
+          xp2B1: 'Estruturei o modelo de formação para uma nova operação de serviços de energia, definindo referenciais padronizados de integração para turmas seguintes.',
+          xp2B2: 'Implementei avaliação de desempenho orientada a dados e ciclos estruturados de coaching entre Operações e Qualidade.',
+          xp3Date: 'Nov 2024 – Fev 2025',
+          xp3Org: 'Percurso Autodidata',
+          xp3Role: 'Transição de Carreira: Análise de Dados',
+          xp3B1: 'Concluí a Especialização Google Data Analytics em paralelo com projetos intensivos de portfólio em SQL, Python e R.',
+          xp4Date: 'Set 2023 – Out 2024',
+          xp4Role: 'Formador Corporativo',
+          xp4B1: 'Concebi e ministrei programas de formação híbrida em várias geografias, avaliando resultados através de ciclos de feedback e KPIs operacionais.',
+          xp5Date: 'Set 2022 – Set 2023',
+          xp5Role: 'Coordenador de Equipa',
+          xp5B1: 'Coordenei uma comunidade de 835 embaixadores e liderei iniciativas de QA focadas na identificação de falhas e amostragem operacional de dados.',
+          xp6Org: 'Airbnb (2019–2022) · SPIE Nederland na DOW Chemical (2018–2019)',
+          xp6Role: 'Gestor Sénior de Casos & Técnico E&I',
+          xp6B1: '<strong>Gestor Sénior de Casos (Airbnb):</strong> Resolução de escalações críticas com síntese rápida de informação sobre registos operacionais incompletos.',
+          xp6B2: '<strong>Técnico de Eletrónica &amp; Instrumentação (SPIE Nederland):</strong> Manutenção industrial de eletrónica e instrumentação nas instalações da DOW Chemical.',
+          secStackTitle: 'Stack Técnica',
+          stack1Title: 'BI, Modelação & Análise em Tempo Real',
+          stack2Title: 'Pipelines de Dados, Previsão & Scripting',
+          stack3Title: 'Integrações Empresariais & Conectores Ops',
+          stack4Title: 'Sistemas, Web & Engenharia Embebida',
+          secCertTitle: 'Credenciais Verificadas',
+          cert1Name: 'COPC® High Performance Management Techniques: Certified Professional Manager',
+          cert2Name: 'Google Data Analytics Specialization',
+          cert3Name: 'Data Analysis with R Programming',
+          cert4Name: 'AI in Education: Leveraging ChatGPT for Teaching',
+          cert4Org: 'Universidade da Pensilvânia',
+          cert5Name: 'Generative AI for Educators',
+          cert6Name: 'Chromebooks for Educators',
+          cert7Name: 'Premium Teaching & Learning Features',
+          cert8Name: 'Introduction to Programming Using Python',
+          cert8Org: 'Certificação',
+          cert9Name: 'Google Sheets: Advanced Topics',
+          cert9Org: 'Certificação',
+          certVerify: 'Verificar',
+          certIssued: 'Emitido'
+        },
+        es: {
+          langAttr: 'es',
+          pageTitle: 'Iuri Silva | Analista de Datos Sénior y POC — Power BI, WFM, Fabric y Python',
+          metaDescription: 'Iuri Silva — Analista de Datos Sénior y POC en Portugal (Híbrido y Remoto UE). Power BI (PBIP, PBIR, TMDL, DAX), Microsoft Fabric (KQL), pronósticos en Python, automatización Google Apps Script, suite DatA de 19 módulos, Five9, Genesys Cloud y Salesforce en 8 mercados de la UE.',
+          copiedToast: 'Correo copiado: ',
+          emailToast: 'Correo: ',
+          switchToLight: 'Cambiar a tema claro',
+          switchToDark: 'Cambiar a tema oscuro',
+          skipLink: 'Saltar al contenido principal',
+          navWork: 'Proyectos',
+          navExperience: 'Experiencia',
+          navStack: 'Stack',
+          navCredentials: 'Credenciales',
+          topPdf: 'Descargar PDF',
+          heroRole: 'Analista de Datos Sénior y POC — Power BI, WFM, Fabric y Automatización',
+          heroIntro1: 'Diseño y construyo modelos semánticos de BI de extremo a extremo, telemetría en tiempo real para contact centers, motores de pronóstico y aplicaciones web operativas en 6 cuentas empresariales y 8 mercados de la UE.',
+          heroIntro2: 'Si un reporte es manual o las métricas discrepan entre equipos, rastreo la lógica hasta su origen, reconstruyo el pipeline con pruebas automatizadas y despliego la herramienta que sustituye a la hoja de cálculo.',
+          heroMeta: 'Konecta Iberia · POC (Sep 2025 – Actualidad) · Setúbal, Portugal · Híbrido y Remoto (UE)',
+          heroPdf: 'Descargar CV (PDF)',
+          copyEmail: 'Copiar correo',
+          kpi1Label: 'Alcance BI y WFM empresarial',
+          kpi1Val: '6 cuentas · 8 mercados UE',
+          kpi2Label: 'Apps Script, TS y Python en producción',
+          kpi2Val: '20+ apps web operativas',
+          kpi3Label: 'Erlang-C y Five9/Genesys en vivo',
+          kpi3Val: '14 colas de mercado',
+          kpi4Label: 'Comunidad operativa liderada',
+          kpi4Val: '835 embajadores',
+          emb1Title: 'COPC® Certified Manager',
+          emb1Meta: 'COPC Inc. · 2026',
+          emb2Title: 'Google Data Analytics',
+          emb2Meta: 'Google · Especialización',
+          emb3Title: 'Análisis de Datos con R',
+          emb3Meta: 'Google · Certificado',
+          emb4Title: 'IA en Educación',
+          emb4Meta: 'Universidad de Pensilvania',
+          emb5Title: 'IA Generativa',
+          emb5Meta: 'Google · Certificado',
+          secWorkTitle: 'Trabajo Seleccionado',
+          filterAll: 'Todos (7)',
+          filterBi: 'BI y Datos (2)',
+          filterOss: 'Código Abierto (3)',
+          filterOsint: 'OSINT y Sistemas (2)',
+          crownKicker: '01 · Arquitectura Principal',
+          crownSub: 'Suite modular clean-room de 19 repositorios para BPO, WFM, CRM y BI',
+          crownStats: '19 Builds Activos · 18 Apps UI + Servidor Central · Doble Runtime (GAS + PostgreSQL 16)',
+          crownSummary: 'Plataforma modular de operaciones diseñada para ejecutarse de forma independiente en Google Apps Script + Google Sheets o unificada en un servidor multiusuario en Strict TypeScript + PostgreSQL 16 con sesiones MVCC, OIDC SSO, TOTP MFA, 15 perfiles RBAC y sincronización de 59 rutas entre módulos.',
+          crownG1: 'Workforce, Pronóstico y Margen (4 Builds)',
+          d1: '<code>DatA-Schedules</code> — Dimensionamiento Erlang-C, descansos legales, planificador de 2 semanas y portal .ics',
+          d2: '<code>DatA-Attendance</code> — Consolidación de fichajes y pausas, correcciones inmutables, horas extra/nocturnas y registro ACT',
+          d3: '<code>DatA-Forecast</code> — Backtesting multimodelo en Python (WAPE, Bias, MAE, RMSE, SHAP) y escenarios P50/P90',
+          d4: '<code>DatA-Margin</code> — Ingresos por cuenta, sincronización facturable, coste de plantilla RR. HH. y P&amp;L de margen bruto',
+          crownG2: 'Calidad, Personas y CRM de Servicio (7 Builds)',
+          d5: '<code>DatA-Quality</code> — Scorecard QA de 5 secciones, encuestas CSAT/NQS, SLA de coaching 72h y firma del agente',
+          d6: '<code>DatA-Pulse</code> — PIPs mensuales RBAC en 4 niveles, coachings 1:1, CAPA ISO 9001 y firmas digitales',
+          d7: '<code>DatA-Recruit</code> — Solicitudes de contratación multilingüe, ciclo de candidatos (Sourced a Hired) y brechas de cobertura',
+          d8: '<code>DatA-Academy</code> — Gestión de formaciones y nesting, costes de formadores y registro legal de 40h/año',
+          d9: '<code>DatA-HR</code> — Contratos de empleados, validación de permisos/bajas, cierre de nómina y cola de casos RR. HH.',
+          d10: '<code>DatA-Escalations</code> — Escalaciones de devolución de llamada y cola SLA de causa raíz ISO 18295',
+          d11: '<code>DatA-CRM</code> — Customer 360, casos, correo bidireccional SMTP/IMAP, bóveda documental, estados AUX y PII enmascarado',
+          crownG3: 'Pipelines ETL, BI Semántico y Centros Operativos (4 Builds)',
+          d12: '<code>DatA-Pipeline</code> — Estudio ETL para Analistas (contratos CSV/XLSX/HTML, polling de correo y replay de cuarentena)',
+          d13: '<code>DatA-Reporting</code> — BI transversal drill-across, catálogo KPI ponderado, decks MBR y Star Schema Power BI',
+          d14: '<code>DatA-Atrium</code> — Centro de Mando Operativo, pulso AUX CRM, Perfiles 360 y Calendario de Planta',
+          d15: '<code>DatA-MyDatA</code> — Portal diario adaptativo (fichaje de turno, KPIs personales, tareas, aprobaciones y desarrollo)',
+          crownG4: 'Gobernanza, Enrutamiento, Core y Documentación (4 Builds)',
+          d16: '<code>DatA-Domus</code> — Identidad admin/RBAC (15 perfiles), controles DPA, monitor de errores y SLA RGPD 72h',
+          d17: '<code>DatA-Transitus</code> — Sincronización en 4 carriles y 59 rutas, ingesta y envío (Email/Slack/Teams/Webhook)',
+          d18: '<code>DatA-Core</code> — Servidor Strict TypeScript + PostgreSQL 16, MVCC, bloqueos 409, SSE, OIDC/TOTP y puente GAS',
+          d19: '<code>DatA-Help</code> — Centro de recursos bilingüe (EN + PT-PT), manuales PDF (reportlab) y onboarding en 1 clic',
+          crownNote: 'Suite privada · Demostración técnica bajo solicitud',
+          p2Vis: 'Power BI SDK · 3 visuales propios',
+          p2Desc: 'Paquete Power BI Custom Visuals SDK que garantiza totales ponderados exactos en VertiPaq, cifras completas sin abreviaturas e indicadores visuales reutilizables en TMDL para cuadros ejecutivos y por intervalos.',
+          p2Summary: 'Ver los 3 visuales .pbiviz empaquetados',
+          p2B1: 'WFM Executive KPI Card (.pbiviz) — Tarjeta KPI ponderada por matriz con deltas de período y avance hacia el objetivo',
+          p2B2: 'WFM Interval Heatmap (.pbiviz) — Matriz horaria autoajustable con contraste dinámico y filtrado cruzado',
+          p2B3: 'WFM Workload Mix Board (.pbiviz) — Panel de distribución de carga con totales completos y barras apiladas al 100%',
+          p2Note: 'SDK privado',
+          p3Title: 'Investigación OSINT y Telemetría',
+          p3Vis: 'Investigación propia · Hardware y Datos',
+          p3Desc: 'Monitorización geoespacial multicapa autoalojada (12+ fuentes en vivo de aviación, tráfico marítimo AIS, satélites, terremotos, radar meteorológico y 20.000 cámaras públicas), telemetría RF pasiva en ESP32-S3 transmitiendo JSON por USB-C a consolas Python y SQLite (junto con firmware microSD USB MSC en TinyUSB y robótica Arduino/PLC, calificación 19/20 en ETLA), y un pipeline forense de 80.000 bloques iniciales de Bitcoin Core exportado para SQL y Power BI.',
+          p3Summary: 'Ver 3 líneas de investigación (Geoespacial, RF Embebido y Hardware, Análisis On-Chain)',
+          p3B1: 'Inteligencia Geoespacial — Monitor web MapLibre en Docker con 12+ feeds públicos en vivo y 20.000 cámaras de tráfico abiertas',
+          p3B2: 'Telemetría RF y Hardware Embebido — Captura pasiva Wi-Fi/BLE en ESP32-S3 vía JSON por USB-C a consola Python/SQLite, firmware microSD TinyUSB MSC y robótica Arduino/PLC en ETLA (19/20)',
+          p3B3: 'Pipeline Forense On-Chain — Sincroniza bloques Bitcoin 0 a 80.000 en SQLite, clasifica firmas iniciales de minería, rastrea coinbases vía Esplora y exporta tablas normalizadas para SQL y Power BI',
+          p3Note: 'Investigación privada',
+          p4Vis: 'Código abierto · 14 estrellas',
+          p4Desc: 'Stream Deck DIY autoalojado y servidor de overlays OBS en red Wi-Fi local para activar macros de PC, audio, Spotify, Twitch y escenas de OBS Studio v5 desde cualquier móvil o tableta con emparejamiento por PIN.',
+          p4Docs: 'Documentación',
+          p5Vis: 'Código abierto · Versión v1',
+          p5Desc: 'Utilidad ligera para Windows sin permisos de administrador que envía ventanas y PWAs seleccionadas a la bandeja del sistema al minimizar, con controles multimedia por aplicación.',
+          p5Live: 'Sitio web',
+          p6Vis: 'Código abierto · 1 estrella',
+          p6Desc: 'Utilidad de escritorio minimalista que reproduce y descarga vídeos de YouTube directamente en VLC con mínimo consumo de CPU y memoria.',
+          p7Vis: 'Sistemas · Rust P2P · < 10 MB RAM',
+          p7Desc: 'Servicio nativo de Windows para compartir archivos peer-to-peer y CLI construido sobre iroh QUIC (UDP hole-punching), TLS 1.3 (vía ring), identidad Ed25519 por lista blanca mutua y streaming verificado con BLAKE3.',
+          p7Note: 'Binario privado',
+          secXpTitle: 'Experiencia Profesional',
+          xp1Date: 'Sep 2025 – Actualidad',
+          xp1Org: 'Konecta Iberia · BI y WFM Multicuenta',
+          xp1Role: 'Analista de Datos Sénior y POC',
+          xp1B1: '<strong>Arquitectura Semántica Medallion en Power BI:</strong> Construí modelos star-schema Bronze-to-Gold (12 tablas Gold canónicas, capa DAX unificada y enmascaramiento de PII en la frontera del modelo) automatizados con Python, scripts TOM/MCP y constructores offline PBIR con pruebas unittest.',
+          xp1B2: '<strong>Telemetría en Tiempo Real y Streaming Microsoft Fabric:</strong> Implementé el flujo híbrido Five9 Supervisor SOAP -&gt; Google Apps Script -&gt; Microsoft Fabric Eventhouse (KQL) / Eventstream para pantallas de planta 1080p (sondeo cada 35s sin PII) y cuadros operativos en vivo.',
+          xp1B3: '<strong>Pronósticos en Python e Ingeniería WFM Erlang-C:</strong> Desarrollé un motor local en Python de pronóstico multimodelo de volumen (intervalos P50/P90, backtesting WAPE/Bias y explicabilidad SHAP) junto a recomendaciones semanales automáticas de dimensionamiento Erlang-C y turnos en Genesys Cloud y Five9 (14 colas de mercado).',
+          xp1B4: '<strong>Apps Web Operativas y Automatización de Margen P&amp;L:</strong> Desplegué más de 20 aplicaciones web internas en 6 cuentas empresariales (retail, seguros, gran consumo, automoción, viajes y operaciones internas) — calculadoras de facturación y margen bruto, portales de planificación y turnos, analizadores de asistencia, scorecards QA/CSAT, planes de acción firmados y seguimiento de selección validados con suites de pruebas automatizadas (165/165 tests ETL).',
+          xp1Summary: 'Ver 2 líneas adicionales de automatización (Presentaciones Ejecutivas y Scrapers)',
+          xp1E1: '<strong>Presentaciones Ejecutivas Automatizadas (MBR / QBR / Anual):</strong> Generadores en Python ADOMD-a-PowerPoint (python-pptx) conectados directamente a modelos Power BI y automatización en Google Slides sincronizando KPIs Gold en decks mensuales de 16 diapositivas.',
+          xp1E2: '<strong>Scrapers y Migración a Warehouse:</strong> Extractores a medida en Python y Apps Script para portales sin API y migración de las campañas de mayor volumen desde hojas de cálculo hacia almacenamiento centralizado en BigQuery.',
+          xp2Date: 'Feb 2025 – Sep 2025',
+          xp2Role: 'Especialista de Formación y Gestor de Personas',
+          xp2B1: 'Establecí el marco formativo para una nueva operación de servicios energéticos, fijando estándares de incorporación para futuras promociones.',
+          xp2B2: 'Implanté evaluación de desempeño basada en datos y ciclos de coaching conectando Operaciones y Calidad.',
+          xp3Date: 'Nov 2024 – Feb 2025',
+          xp3Org: 'Formación Autodirigida',
+          xp3Role: 'Transición Profesional: Análisis de Datos',
+          xp3B1: 'Completé la Especialización Google Data Analytics junto a proyectos intensivos de portafolio en SQL, Python y R.',
+          xp4Date: 'Sep 2023 – Oct 2024',
+          xp4Role: 'Formador Corporativo',
+          xp4B1: 'Diseñé e impartí programas de formación híbrida en múltiples geografías, midiendo resultados mediante bucles de feedback y KPIs operativos.',
+          xp5Date: 'Sep 2022 – Sep 2023',
+          xp5Role: 'Coordinador de Equipo',
+          xp5B1: 'Coordiné una comunidad de 835 embajadores y lideré iniciativas de QA sobre detección de errores y muestreo operativo de datos.',
+          xp6Org: 'Airbnb (2019–2022) · SPIE Nederland en DOW Chemical (2018–2019)',
+          xp6Role: 'Gestor Sénior de Casos y Técnico E&I',
+          xp6B1: '<strong>Gestor Sénior de Casos (Airbnb):</strong> Resolución de escalaciones críticas con síntesis rápida sobre registros operativos incompletos.',
+          xp6B2: '<strong>Técnico de Electrónica e Instrumentación (SPIE Nederland):</strong> Mantenimiento industrial de electrónica e instrumentación en instalaciones de DOW Chemical.',
+          secStackTitle: 'Stack Técnica',
+          stack1Title: 'BI, Modelado y Analítica en Tiempo Real',
+          stack2Title: 'Pipelines de Datos, Pronóstico y Scripting',
+          stack3Title: 'Integraciones Empresariales y Conectores Ops',
+          stack4Title: 'Sistemas, Web e Ingeniería Embebida',
+          secCertTitle: 'Credenciales Verificadas',
+          cert1Name: 'COPC® High Performance Management Techniques: Certified Professional Manager',
+          cert2Name: 'Google Data Analytics Specialization',
+          cert3Name: 'Data Analysis with R Programming',
+          cert4Name: 'AI in Education: Leveraging ChatGPT for Teaching',
+          cert4Org: 'Universidad de Pensilvania',
+          cert5Name: 'Generative AI for Educators',
+          cert6Name: 'Chromebooks for Educators',
+          cert7Name: 'Premium Teaching & Learning Features',
+          cert8Name: 'Introduction to Programming Using Python',
+          cert8Org: 'Certificación',
+          cert9Name: 'Google Sheets: Advanced Topics',
+          cert9Org: 'Certificación',
+          certVerify: 'Verificar',
+          certIssued: 'Emitido'
+        }
+      };
+
+      var EN_CACHE = {
+        langAttr: 'en',
+        pageTitle: document.title,
+        metaDescription: (document.querySelector('meta[name="description"]') || {}).content || '',
+        copiedToast: 'Copied ',
+        emailToast: 'Email: ',
+        switchToLight: 'Switch to light theme',
+        switchToDark: 'Switch to dark theme',
+        text: {},
+        html: {}
+      };
+
+      var textEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+      var htmlEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]'));
+
+      textEls.forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (k && !(k in EN_CACHE.text)) {
+          EN_CACHE.text[k] = el.textContent;
+        }
+      });
+
+      htmlEls.forEach(function (el) {
+        var k = el.getAttribute('data-i18n-html');
+        if (k && !(k in EN_CACHE.html)) {
+          EN_CACHE.html[k] = el.innerHTML;
+        }
+      });
+
+      var currentLang = 'en';
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll('.sw-lang-btn'));
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).toLowerCase();
+        if (s === 'pt' || s === 'pt-pt') return 'pt';
+        if (s === 'es' || s === 'es-es') return 'es';
+        if (s === 'en') return 'en';
+        return null;
+      }
+
+      function getInitialLang() {
+        try {
+          if (window.location && window.location.search) {
+            var q = new URLSearchParams(window.location.search).get('lang');
+            var qNorm = normalizeLang(q);
+            if (qNorm) return qNorm;
+          }
+        } catch (_) {}
+        try {
+          var stored = normalizeLang(localStorage.getItem('cv-lang'));
+          if (stored) return stored;
+        } catch (_) {}
+        return 'en';
+      }
+
+      function getActiveStrings() {
+        return currentLang === 'en' ? EN_CACHE : I18N[currentLang];
+      }
+
+      // Color scheme toggle (2-state Modern Web Guidance pattern)
       var metaScheme = document.querySelector('meta[name="color-scheme"]');
       var themeBtn = document.getElementById('theme-toggle');
       var sunIcon = document.getElementById('theme-icon-sun');
@@ -2030,6 +2431,7 @@
       function syncThemeUI() {
         var stored = getStoredScheme();
         var rendered = stored || getSystemScheme();
+        var strs = getActiveStrings();
         if (metaScheme) {
           metaScheme.content = stored || 'light dark';
         }
@@ -2042,10 +2444,68 @@
           var isDark = rendered === 'dark';
           sunIcon.hidden = !isDark;
           moonIcon.hidden = isDark;
-          themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-          themeBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+          var label = isDark ? strs.switchToLight : strs.switchToDark;
+          themeBtn.setAttribute('aria-label', label);
+          themeBtn.setAttribute('title', label);
         }
       }
+
+      function applyLanguage(lang, persistAndSyncUrl) {
+        var next = normalizeLang(lang) || 'en';
+        currentLang = next;
+        var dict = next === 'en' ? null : I18N[next];
+
+        document.documentElement.lang = dict ? dict.langAttr : EN_CACHE.langAttr;
+        document.title = dict ? dict.pageTitle : EN_CACHE.pageTitle;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.content = dict ? dict.metaDescription : EN_CACHE.metaDescription;
+        }
+
+        textEls.forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          el.textContent = dict ? dict[k] : EN_CACHE.text[k];
+        });
+
+        htmlEls.forEach(function (el) {
+          var k = el.getAttribute('data-i18n-html');
+          el.innerHTML = dict ? dict[k] : EN_CACHE.html[k];
+        });
+
+        langButtons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === next ? 'true' : 'false');
+        });
+
+        if (persistAndSyncUrl) {
+          try {
+            if (next === 'en') {
+              localStorage.removeItem('cv-lang');
+            } else {
+              localStorage.setItem('cv-lang', next);
+            }
+          } catch (_) {}
+
+          try {
+            if (window.history && window.history.replaceState && window.location && window.location.protocol !== 'file:') {
+              var url = new URL(window.location.href);
+              if (next === 'en') {
+                url.searchParams.delete('lang');
+              } else {
+                url.searchParams.set('lang', next);
+              }
+              window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            }
+          } catch (_) {}
+        }
+
+        syncThemeUI();
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'), true);
+        });
+      });
 
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
@@ -2069,13 +2529,17 @@
         if (e.key === 'color-scheme' || e.key === null) {
           syncThemeUI();
         }
+        if (e.key === 'cv-lang' || e.key === null) {
+          applyLanguage(getInitialLang(), false);
+        }
       });
 
       if (mqlDark && mqlDark.addEventListener) {
         mqlDark.addEventListener('change', syncThemeUI);
       }
 
-      syncThemeUI();
+      // Initialize theme and language
+      applyLanguage(getInitialLang(), false);
 
       // Project filtering
       var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.sw-filter-btn'));
@@ -2141,13 +2605,14 @@
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           var email = 'iurisilvaparticular@gmail.com';
+          var strs = getActiveStrings();
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(
-              function () { showToast('Copied ' + email); },
-              function () { showToast('Email: ' + email); }
+              function () { showToast(strs.copiedToast + email); },
+              function () { showToast(strs.emailToast + email); }
             );
           } else {
-            showToast('Email: ' + email);
+            showToast(strs.emailToast + email);
           }
         });
       }
